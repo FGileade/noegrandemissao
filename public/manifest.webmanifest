@@ -1,0 +1,35 @@
+{
+  "id": "/",
+  "name": "Noé: A Grande Missão",
+  "short_name": "Noé Missão",
+  "description": "Jogo de plataforma 2D em Pixel Art HD com 5 mundos, 25 fases e 5 sub-fases secretas.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "theme_color": "#101210",
+  "background_color": "#04151f",
+  "lang": "pt-BR",
+  "categories": ["games", "adventure"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -4,6 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#101210" />
+  <meta name="description" content="Jogo de plataforma 2D em Pixel Art HD com 5 mundos, 25 fases e 5 sub-fases secretas." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Noé Missão" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>Noé: A Grande Missão</title>
   <style>
     :root {
@@ -55,10 +63,10 @@
       display: none !important;
     }
 
-    /* Landscape Xbox shell (mobile/tablet landscape or PC toggle) */
+    /* Landscape Xbox shell (slimmer side pads without sticks/triggers = bigger 16:9 game!) */
     .console-shell.mode-landscape {
-      grid-template-columns: minmax(154px, 196px) minmax(0, 1fr) minmax(154px, 196px);
-      grid-template-rows: 32px minmax(0, 1fr);
+      grid-template-columns: minmax(126px, 158px) minmax(0, 1fr) minmax(126px, 158px);
+      grid-template-rows: 30px minmax(0, 1fr);
       gap: 4px 6px;
       padding: max(4px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
     }
@@ -219,31 +227,10 @@
       border-color: var(--focus-ring);
       background: #107C10;
     }
-    .xb-shoulder { min-width: 44px; min-height: 36px; height: 42px; flex: 1; }
-    .xb-center { min-width: 58px; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 11px; }
-
-    .stick-base {
-      position: relative;
-      width: 68px;
-      height: 68px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 35% 35%, #2a2f2a, #0e100e);
-      border: 2px solid #365036;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
-      flex-shrink: 0;
-    }
-    .stick-nub {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 30% 30%, #465046, #1b1f1b);
-      border: 2px solid #6b7d6b;
-      pointer-events: none;
-    }
-    .stick-base.active .stick-nub { border-color: var(--focus-ring); }
+    .xb-shoulder { min-width: 56px; min-height: 36px; height: 42px; width: 100%; }
+    .xb-center { min-width: 58px; height: 26px; padding: 0 12px; border-radius: 999px; font-size: 11px; }
+    .xb-center.install-chip { background: #107C10; border-color: #4ade80; color: #fff; }
+    .xb-center.hidden { display: none !important; }
 
     .dpad {
       display: grid;
@@ -258,17 +245,17 @@
 
     .abxy-diamond {
       display: grid;
-      grid-template-columns: repeat(3, 48px);
-      grid-template-rows: repeat(3, 48px);
+      grid-template-columns: repeat(3, 46px);
+      grid-template-rows: repeat(3, 46px);
       gap: 2px;
       place-items: center;
       flex-shrink: 0;
     }
     .abxy-btn {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 999px;
-      font-size: 18px;
+      font-size: 17px;
       color: #fff;
       border-width: 3px;
     }
@@ -278,52 +265,55 @@
     .btn-y { grid-column: 2; grid-row: 1; background: var(--btn-y); border-color: #8a6b0d; color: #111; }
     .abxy-btn.pressed { transform: scale(0.9); filter: brightness(1.3); border-color: #fff; }
 
-    /* Larger ergonomic 56px targets on tall viewports (phones portrait & tablets) */
+    /* Larger ergonomic targets on tall viewports (phones portrait & tablets) */
     @media (min-height: 560px) {
-      .xb-shoulder { height: 48px; font-size: 13px; }
-      .dpad { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); }
-      .dpad .xb-btn { width: 48px; height: 48px; }
-      .abxy-diamond { grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 56px); }
-      .abxy-btn { width: 56px; height: 56px; font-size: 20px; }
-      .stick-base { width: 76px; height: 76px; }
-      .stick-nub { width: 40px; height: 40px; }
+      .xb-shoulder { height: 46px; font-size: 13px; }
+      .dpad { grid-template-columns: repeat(3, 50px); grid-template-rows: repeat(3, 50px); }
+      .dpad .xb-btn { width: 50px; height: 50px; }
+      .abxy-diamond { grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(3, 54px); }
+      .abxy-btn { width: 54px; height: 54px; font-size: 20px; }
     }
 
-    /* Ultra-short landscape (e.g., AI Studio mobile preview ~220-380px tall): zero clipping! */
+    /* Ultra-short landscape (e.g., mobile browser bar / small preview): zero clipping! */
     @media (orientation: landscape) and (max-height: 410px) {
       .console-shell.mode-landscape {
-        grid-template-columns: minmax(176px, 212px) minmax(0, 1fr) minmax(176px, 212px);
+        grid-template-columns: minmax(112px, 138px) minmax(0, 1fr) minmax(112px, 138px);
         grid-template-rows: 26px minmax(0, 1fr);
         gap: 3px 5px;
       }
-      .xb-center { height: 24px; font-size: 10px; }
+      .xb-center { height: 22px; font-size: 10px; }
       .pad-side { padding: 4px; gap: 4px; }
       .xb-shoulder { height: 28px; min-height: 28px; font-size: 11px; border-radius: 6px; }
-      .pad-main {
-        flex-direction: row;
-        justify-content: space-around;
-        align-items: center;
-        gap: 4px;
-      }
-      .stick-base { width: 52px; height: 52px; }
-      .stick-nub { width: 28px; height: 28px; }
-      .dpad { grid-template-columns: repeat(3, 30px); grid-template-rows: repeat(3, 30px); gap: 1px; }
-      .dpad .xb-btn { width: 30px; height: 30px; font-size: 11px; border-width: 1.5px; border-radius: 5px; }
-      .dpad-center { width: 20px; height: 20px; }
-      .abxy-diamond { grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(3, 34px); gap: 1px; }
-      .abxy-btn { width: 34px; height: 34px; font-size: 13px; border-width: 2px; }
+      .dpad { grid-template-columns: repeat(3, 36px); grid-template-rows: repeat(3, 36px); gap: 2px; }
+      .dpad .xb-btn { width: 36px; height: 36px; font-size: 13px; border-width: 1.5px; border-radius: 6px; }
+      .dpad-center { width: 22px; height: 22px; }
+      .abxy-diamond { grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(3, 38px); gap: 2px; }
+      .abxy-btn { width: 38px; height: 38px; font-size: 14px; border-width: 2px; }
     }
 
     /* Slightly smaller portrait pads on very narrow phones */
     @media (max-width: 420px) and (orientation: portrait) {
       .pad-side { padding: 6px 4px; gap: 6px; }
-      .stick-base { width: 64px; height: 64px; }
-      .stick-nub { width: 34px; height: 34px; }
-      .dpad { grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 44px); }
-      .dpad .xb-btn { width: 44px; height: 44px; }
+      .dpad { grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); }
+      .dpad .xb-btn { width: 46px; height: 46px; }
       .abxy-diamond { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); }
       .abxy-btn { width: 48px; height: 48px; font-size: 18px; }
     }
+
+    .offline-badge {
+      position: fixed;
+      bottom: max(8px, env(safe-area-inset-bottom));
+      left: max(8px, env(safe-area-inset-left));
+      z-index: 70;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #b45309;
+      border: 1px solid #fcd34d;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .offline-badge.hidden { display: none !important; }
 
     /* Compact Pause Overlay */
     .overlay {
@@ -382,17 +372,14 @@
     <div class="center-bar">
       <button type="button" class="xb-btn xb-center" data-action="view" aria-label="Mapa">MAPA</button>
       <button type="button" class="xb-btn xb-center" data-action="pause" aria-label="Pausar">PAUSA</button>
+      <button id="installChip" type="button" class="xb-btn xb-center install-chip hidden" aria-label="Instalar aplicativo">INSTALAR</button>
     </div>
 
     <aside class="pad-side pad-left" aria-label="Controles esquerdos">
       <div class="shoulder-row">
-        <button type="button" class="xb-btn xb-shoulder" data-action="lt" aria-label="LT">LT</button>
         <button type="button" class="xb-btn xb-shoulder" data-action="lb" aria-label="LB">LB</button>
       </div>
       <div class="pad-main">
-        <div id="leftStick" class="stick-base" aria-label="Analógico esquerdo">
-          <div class="stick-nub"></div>
-        </div>
         <div class="dpad" aria-label="Direcional">
           <div></div>
           <button type="button" class="xb-btn" data-action="up" aria-label="Cima">▲</button>
@@ -416,7 +403,6 @@
     <aside class="pad-side pad-right" aria-label="Controles direitos">
       <div class="shoulder-row">
         <button type="button" class="xb-btn xb-shoulder" data-action="rb" aria-label="RB">RB</button>
-        <button type="button" class="xb-btn xb-shoulder" data-action="rt" aria-label="RT">RT</button>
       </div>
       <div class="pad-main">
         <div class="abxy-diamond" aria-label="Botões de ação">
@@ -424,9 +410,6 @@
           <button type="button" class="xb-btn abxy-btn btn-x" data-action="x" aria-label="X">X</button>
           <button type="button" class="xb-btn abxy-btn btn-b" data-action="b" aria-label="B">B</button>
           <button type="button" class="xb-btn abxy-btn btn-a" data-action="a" aria-label="A">A</button>
-        </div>
-        <div id="rightStick" class="stick-base" aria-label="Analógico direito">
-          <div class="stick-nub"></div>
         </div>
       </div>
     </aside>
@@ -439,6 +422,8 @@
     <div class="pause-card" role="dialog" aria-modal="true" aria-label="Pausa">
       <h2 class="pause-title">PAUSA</h2>
       <button id="resumeBtn" type="button" class="ui-btn primary" data-gp-item>Continuar</button>
+      <button id="fullscreenBtn" type="button" class="ui-btn" data-gp-item>Tela Cheia</button>
+      <button id="installAppBtn" type="button" class="ui-btn primary hidden" data-gp-item>Instalar App</button>
       <button id="goMapBtn" type="button" class="ui-btn" data-gp-item>Mapa</button>
       <button id="goArkBtn" type="button" class="ui-btn" data-gp-item>Arca</button>
       <button id="restartBtn" type="button" class="ui-btn" data-gp-item>Reiniciar</button>
@@ -446,6 +431,20 @@
       <button id="toggleHapticBtn" type="button" class="ui-btn" data-gp-item>Vibração: Suave</button>
     </div>
   </div>
+
+  <!-- iOS Safari Install Guide -->
+  <div id="iosInstallOverlay" class="overlay hidden">
+    <div class="pause-card" role="dialog" aria-modal="true" aria-label="Instalar no iOS">
+      <h2 class="pause-title">Instalar no iPhone/iPad</h2>
+      <p style="margin:0; font-size:13px; line-height:1.45; color:#d1fae5; text-align:center;">
+        1. Toque em <strong>Compartilhar</strong> na barra do Safari.<br />
+        2. Role e toque em <strong>Adicionar à Tela de Início</strong>.
+      </p>
+      <button id="closeIosGuideBtn" type="button" class="ui-btn primary">Fechar</button>
+    </div>
+  </div>
+
+  <div id="offlineBadge" class="offline-badge hidden">Offline — usando cache local</div>
 
   <script>
     (() => {
@@ -834,56 +833,6 @@
         btn.addEventListener('lostpointercapture', rel);
       });
 
-      // Virtual left analog stick
-      const ls = document.getElementById('leftStick');
-      const lNub = ls.querySelector('.stick-nub');
-      let lsId = null;
-      let lsDir = { up: false, down: false, left: false, right: false };
-      function resetLs() {
-        lsId = null;
-        ls.classList.remove('active');
-        lNub.style.transform = 'translate(0px, 0px)';
-        Object.keys(lsDir).forEach((d) => { if (lsDir[d]) { lsDir[d] = false; onActionUp(d); } });
-      }
-      ls.addEventListener('pointerdown', (e) => {
-        e.preventDefault(); lsId = e.pointerId; ls.setPointerCapture(e.pointerId); ls.classList.add('active');
-      });
-      ls.addEventListener('pointermove', (e) => {
-        if (e.pointerId !== lsId) return;
-        const r = ls.getBoundingClientRect();
-        const maxR = r.width * 0.34;
-        let dx = e.clientX - (r.left + r.width / 2);
-        let dy = e.clientY - (r.top + r.height / 2);
-        const dist = Math.hypot(dx, dy);
-        if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
-        lNub.style.transform = `translate(${dx}px, ${dy}px)`;
-        const nx = dx / maxR, ny = dy / maxR, dz = settings.deadzone;
-        const next = { left: nx < -dz, right: nx > dz, up: ny < -dz, down: ny > dz };
-        Object.keys(next).forEach((d) => {
-          if (next[d] && !lsDir[d]) { lsDir[d] = true; onActionDown(d); }
-          else if (!next[d] && lsDir[d]) { lsDir[d] = false; onActionUp(d); }
-        });
-      });
-      ls.addEventListener('pointerup', resetLs);
-      ls.addEventListener('pointercancel', resetLs);
-
-      // Visual right stick
-      const rs = document.getElementById('rightStick');
-      const rNub = rs.querySelector('.stick-nub');
-      let rsId = null;
-      rs.addEventListener('pointerdown', (e) => { e.preventDefault(); rsId = e.pointerId; rs.setPointerCapture(e.pointerId); rs.classList.add('active'); });
-      rs.addEventListener('pointermove', (e) => {
-        if (e.pointerId !== rsId) return;
-        const r = rs.getBoundingClientRect(), maxR = r.width * 0.32;
-        let dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        const dist = Math.hypot(dx, dy);
-        if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
-        rNub.style.transform = `translate(${dx}px, ${dy}px)`;
-      });
-      const resetRs = () => { rsId = null; rs.classList.remove('active'); rNub.style.transform = 'translate(0px, 0px)'; };
-      rs.addEventListener('pointerup', resetRs);
-      rs.addEventListener('pointercancel', resetRs);
-
       // Pause buttons
       document.getElementById('pauseFab').addEventListener('click', () => setPaused(!paused));
       document.getElementById('resumeBtn').addEventListener('click', () => setPaused(false));
@@ -968,6 +917,121 @@
       window.addEventListener('pointerdown', unlockIframeAudio, { passive: true });
       window.addEventListener('keydown', unlockIframeAudio, { passive: true });
       window.addEventListener('touchstart', unlockIframeAudio, { passive: true });
+
+      // --- Fullscreen Auto-Start & Toggle ---
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const isInstalledPWA = () =>
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.navigator.standalone === true;
+      const isFullscreenActive = () =>
+        !!(document.fullscreenElement || document.webkitFullscreenElement);
+
+      function syncFullscreenBtn() {
+        if (fullscreenBtn) {
+          fullscreenBtn.textContent = isFullscreenActive() ? 'Sair da Tela Cheia' : 'Tela Cheia';
+        }
+      }
+      function requestGameFullscreen() {
+        if (isFullscreenActive() || isInstalledPWA()) return;
+        const el = document.documentElement;
+        const fn = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (!fn) return;
+        try {
+          const p = fn.call(el, { navigationUI: 'hide' });
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              syncFullscreenBtn();
+              try { screen.orientation?.lock?.('landscape').catch(() => {}); } catch {}
+            }).catch(() => {});
+          }
+        } catch {}
+      }
+      function toggleFullscreen() {
+        if (isFullscreenActive()) {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) try { exit.call(document); } catch {}
+        } else {
+          requestGameFullscreen();
+        }
+      }
+      fullscreenBtn.addEventListener('click', () => { toggleFullscreen(); setPaused(false); });
+      document.addEventListener('fullscreenchange', syncFullscreenBtn);
+      document.addEventListener('webkitfullscreenchange', syncFullscreenBtn);
+
+      // Automatically enter fullscreen on the very first user gesture (required by browsers)
+      let autoFsTried = false;
+      function onFirstGestureFullscreen() {
+        if (autoFsTried) return;
+        autoFsTried = true;
+        requestGameFullscreen();
+      }
+      window.addEventListener('pointerdown', onFirstGestureFullscreen, { passive: true, once: true });
+      window.addEventListener('touchstart', onFirstGestureFullscreen, { passive: true, once: true });
+      window.addEventListener('keydown', onFirstGestureFullscreen, { passive: true, once: true });
+      // Also trigger from iframe pointer/key events so tapping inside the map/game starts fullscreen!
+      frame.addEventListener('load', () => {
+        try {
+          frame.contentWindow.addEventListener('pointerdown', onFirstGestureFullscreen, { passive: true, once: true });
+          frame.contentWindow.addEventListener('touchstart', onFirstGestureFullscreen, { passive: true, once: true });
+        } catch {}
+      });
+
+      // --- PWA Install Prompt (Chromium + iOS Safari) & Offline Indicator ---
+      const installChip = document.getElementById('installChip');
+      const installAppBtn = document.getElementById('installAppBtn');
+      const iosOverlay = document.getElementById('iosInstallOverlay');
+      const closeIosGuideBtn = document.getElementById('closeIosGuideBtn');
+      const offlineBadge = document.getElementById('offlineBadge');
+      let deferredInstallPrompt = null;
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+
+      function syncInstallUI() {
+        const installed = isInstalledPWA();
+        const show = !installed && (!!deferredInstallPrompt || isIOS);
+        if (installChip) installChip.classList.toggle('hidden', !show);
+        if (installAppBtn) installAppBtn.classList.toggle('hidden', !show);
+      }
+      async function triggerInstall() {
+        if (deferredInstallPrompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') deferredInstallPrompt = null;
+          } catch {}
+          syncInstallUI();
+        } else if (isIOS && iosOverlay) {
+          iosOverlay.classList.remove('hidden');
+        }
+      }
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        syncInstallUI();
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        syncInstallUI();
+      });
+      if (installChip) installChip.addEventListener('click', triggerInstall);
+      if (installAppBtn) installAppBtn.addEventListener('click', () => { triggerInstall(); setPaused(false); });
+      if (closeIosGuideBtn) closeIosGuideBtn.addEventListener('click', () => iosOverlay.classList.add('hidden'));
+
+      function syncOnline() {
+        if (offlineBadge) offlineBadge.classList.toggle('hidden', navigator.onLine !== false);
+      }
+      window.addEventListener('online', syncOnline);
+      window.addEventListener('offline', syncOnline);
+      syncOnline();
+      syncInstallUI();
+      syncFullscreenBtn();
+
+      // Register Service Worker for offline play & PWA installability
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
 
       window.addEventListener('message', (e) => {
         if (e.data && e.data.type === 'gileade-haptic' && e.data.event) vibrate(e.data.event);

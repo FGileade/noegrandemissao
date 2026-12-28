@@ -48,6 +48,15 @@ const ROUTES = {
 const app = express();
 app.disable('x-powered-by');
 
+app.get('/manifest.webmanifest', (_req, res) => {
+  res.type('application/manifest+json');
+  res.sendFile(path.join(__dirname, 'public', 'manifest.webmanifest'));
+});
+app.get('/sw.js', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Service-Worker-Allowed', '/');
+  res.sendFile(path.join(__dirname, 'public', 'sw.js'));
+});
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/stitch_no_a_grande', express.static(STITCH_DIR));
 app.use('/src/assets/images', express.static(path.join(__dirname, 'src', 'assets', 'images')));
