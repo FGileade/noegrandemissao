@@ -149,8 +149,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       box-shadow: inset 0 2px 0 rgba(255, 219, 170, 0.3), 0 4px 0 #251105;
     }
   </style>
+  <script src="/game_core.js"></script>
 </head>
-<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-dark-surface text-dark-on-surface min-h-screen flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-screen===min-h-screen">
 
   <!-- Top Game HUD Header -->
   <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-xs">
@@ -743,10 +744,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         // Stun enemies
         st.enemies.forEach(en => {
+          if (en.removed) return;
           if (Math.abs(reachX - en.x) < 66 && Math.abs(player.y - en.y) < 66) {
-            en.stun = 95;
-            en.x += player.dir * 28;
-            playTone(460, 0.08);
+            en.removed = true;
+            if (soundEnabled && window.NoeCore) NoeCore.sfx('stomp');
           }
         });
 
@@ -754,7 +755,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (st.boss && !st.boss.calmed && Math.abs(reachX - st.boss.x) < 96 && Math.abs(player.y - st.boss.y) < 96) {
           if (st.boss.stun <= 0) {
             st.boss.hp--; st.boss.stun = 42;
-            playTone(500, 0.12);
+            if (soundEnabled && window.NoeCore) NoeCore.sfx('bossHit');
             if (st.boss.hp <= 0) {
               st.boss.calmed = true;
               document.getElementById('toastBanner').textContent = 'Urso Territorial acalmado! Resgate o Pinguim!';
@@ -782,28 +783,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (player.staffTimer > 0) player.staffTimer--;
         if (player.dashTimer > 0) player.dashTimer--;
 
-        // Horizontal movement (with ice friction if slippery)
-        const moveAccel = st.slippery ? 0.55 : 1.1;
-        const maxSpd = player.dashTimer > 0 ? 7.8 : 4.2;
-        if (keys['ArrowLeft'] || keys['KeyA']) {
-          player.vx = Math.max(-maxSpd, player.vx - moveAccel);
-          player.dir = -1;
-        } else if (keys['ArrowRight'] || keys['KeyD']) {
-          player.vx = Math.min(maxSpd, player.vx + moveAccel);
-          player.dir = 1;
-        } else {
-          player.vx *= st.slippery ? 0.93 : 0.72;
-          if (Math.abs(player.vx) < 0.08) player.vx = 0;
-        }
+        // Horizontal movement (smooth momentum + silky ice feel when slippery)
+        const m4Dir = (keys['ArrowLeft'] || keys['KeyA']) ? -1 : ((keys['ArrowRight'] || keys['KeyD']) ? 1 : 0);
+        if (m4Dir !== 0) player.dir = m4Dir;
+        if (player.dashTimer > 0) player.vx = player.dir * 7.8;
+        else if (window.NoeCore) player.vx = NoeCore.stepHorizontal(player.vx, m4Dir, { onGround: player.onGround, isSnow: !!st.slippery, maxSpeed: 4.1, running: !!(keys['ShiftLeft'] || keys['ShiftRight']) });
+        else player.vx = m4Dir * 4.2;
 
         // Wind & Blizzard shelter check
         const inShelter = st.puzzles.some(pz => pz.type === 'shelter' && player.x + player.w > pz.x && player.x < pz.x + pz.w);
         if (st.wind && !inShelter && player.dashTimer <= 0) {
-          player.vx += st.wind * 0.16;
+          player.vx += st.wind * 0.14;
         }
 
         player.x = Math.max(0, Math.min(st.worldW - player.w, player.x + player.vx));
-        player.vy += 0.58;
+        const m4JumpHeld = !!(keys['Space'] || keys['ArrowUp'] || keys['KeyW']);
+        const m4JumpJust = m4JumpHeld && !player._prevJump;
+        player._prevJump = m4JumpHeld;
+        if (window.NoeCore) {
+          player._jc = player._jc || { coyote: 0, buffer: 0, vy: player.vy };
+          player._jc.vy = player.vy;
+          if (NoeCore.updateJumpState(player._jc, player.onGround, m4JumpHeld, m4JumpJust, 0.56, -12.8, { maxFall: 13.5 })) { player.onGround = false; playTone(520, 0.08); }
+          player.vy = player._jc.vy;
+        } else {
+          player.vy += 0.58;
+        }
         player.y += player.vy;
         player.onGround = false;
 
@@ -853,7 +857,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         // Collectibles
         grains.forEach(g => {
           if (!g.got && Math.abs(player.x - g.x) < 34 && Math.abs(player.y - g.y) < 42) {
-            g.got = true; playTone(740, 0.05); updateHUD();
+            g.got = true; if (soundEnabled && window.NoeCore) NoeCore.sfx('wheat'); updateHUD();
           }
         });
         scrolls.forEach(s => {
@@ -869,13 +873,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         stones.forEach(s => {
           s.x += s.vx; s.life--;
           st.enemies.forEach(en => {
+            if (en.removed) return;
             if (Math.abs(s.x - (en.x + en.w / 2)) < 36 && Math.abs(s.y - (en.y + en.h / 2)) < 36) {
-              en.stun = 95; s.life = 0; playTone(460, 0.08);
+              en.removed = true; s.life = 0; if (soundEnabled && window.NoeCore) NoeCore.sfx('stomp');
             }
           });
           if (st.boss && !st.boss.calmed && Math.abs(s.x - (st.boss.x + st.boss.w / 2)) < 56 && Math.abs(s.y - (st.boss.y + st.boss.h / 2)) < 56) {
             if (st.boss.stun <= 0) {
-              st.boss.hp--; st.boss.stun = 42; s.life = 0; playTone(500, 0.12);
+              st.boss.hp--; st.boss.stun = 42; s.life = 0; if (soundEnabled && window.NoeCore) NoeCore.sfx('bossHit');
               if (st.boss.hp <= 0) { st.boss.calmed = true; document.getElementById('toastBanner').textContent = 'Urso Territorial acalmado! Resgate o Pinguim!'; }
             }
           }
@@ -884,9 +889,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         // Enemies
         st.enemies.forEach(en => {
+          if (en.removed) return;
           if (en.stun > 0) { en.stun--; return; }
           en.x += en.vx;
           if (en.x < en.minX || en.x > en.maxX) en.vx *= -1;
+          if (window.NoeCore && NoeCore.isStomp(player, en, player.vy)) {
+            en.removed = true;
+            NoeCore.bouncePlayer(player, !!(keys['Space'] || keys['ArrowUp'] || keys['KeyW']));
+            return;
+          }
           if (Math.abs(player.x + player.w / 2 - (en.x + en.w / 2)) < 34 &&
               Math.abs(player.y + player.h / 2 - (en.y + en.h / 2)) < 34) {
             hurtPlayer();
@@ -1040,6 +1051,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         // Enemies (animated sprite sheet)
         st.enemies.forEach(en => {
+          if (en.removed) return;
           const state = en.stun > 0 ? 'stunned' : (Math.floor(tick * 0.14) % 2 === 0 ? 'idle' : 'move');
           if (!drawOp4(en.kind, state, en.x, en.y, en.w, en.h, en.vx < 0)) {
             ctx.fillStyle = '#EF4444'; ctx.fillRect(en.x, en.y, en.w, en.h);
@@ -1047,7 +1059,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
 
         // Boss (4-5)
-        if (st.boss) {
+        if (st.boss && !st.boss.calmed) {
           const b = st.boss;
           const bState = b.calmed || b.stun > 0 ? 'stunned' : (Math.floor(tick * 0.16) % 2 === 0 ? 'idle' : 'attack');
           ctx.save(); if (b.calmed) ctx.globalAlpha = 0.6;
@@ -1106,11 +1118,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       window.addEventListener('keydown', e => {
         keys[e.code] = true;
         if ((e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') && player.onGround) {
-          player.vy = -12.6; playTone(520, 0.08);
+          // jump handled via NoeCore coyote/buffer inside update
         }
         if (e.code === 'KeyE') useStaff();
         if (e.code === 'KeyQ') throwStone();
-        if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { player.dashTimer = 14; playTone(400, 0.06); }
+        if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { player.dashTimer = 14; if (soundEnabled && window.NoeCore) NoeCore.sfx('dash'); }
         if (e.code >= 'Digit1' && e.code <= 'Digit5') initStage(Number(e.code.replace('Digit', '')) - 1);
       });
       window.addEventListener('keyup', e => { keys[e.code] = false; });

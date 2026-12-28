@@ -3,21 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#107C10" />
-  <meta name="description" content="Noé: A Grande Missão — Guie Noé por 5 mundos e resgate os 25 animais para a Arca sem violência. Padrão Gileade Games." />
-  <title>Noé: A Grande Missão — Gileade Games</title>
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Capriola&family=Sometype+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#101210" />
+  <title>Noé: A Grande Missão</title>
   <style>
     :root {
       --shell-bg: #101210;
-      --shell-panel: #161916;
+      --shell-panel: #151815;
       --shell-border: #107C10;
-      --shell-border-dim: #1d4e1d;
       --shell-text: #f3f6f3;
-      --shell-muted: #b4c2b4;
       --btn-a: #1ea83a;
       --btn-b: #d6352e;
       --btn-x: #2573d9;
@@ -35,22 +28,22 @@
       overflow: hidden;
       background: var(--shell-bg);
       color: var(--shell-text);
-      font-family: 'Capriola', system-ui, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       user-select: none;
       -webkit-user-select: none;
       touch-action: none;
     }
 
-    /* Main responsive console layout */
     .console-shell {
       position: fixed;
       inset: 0;
       display: grid;
       background: var(--shell-bg);
+      overflow: hidden;
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     }
 
-    /* Default: Full-bleed 16:9 game only (PC keyboard or physical gamepad) */
+    /* Fullscreen game (PC keyboard or physical gamepad connected) */
     .console-shell.mode-fullscreen {
       grid-template-columns: 1fr;
       grid-template-rows: 1fr;
@@ -58,98 +51,85 @@
     }
     .console-shell.mode-fullscreen .pad-left,
     .console-shell.mode-fullscreen .pad-right,
-    .console-shell.mode-fullscreen .shell-brand-bar {
+    .console-shell.mode-fullscreen .center-bar {
       display: none !important;
     }
 
-    /* Landscape with Xbox shell visible (mobile/tablet landscape or PC optional) */
+    /* Landscape Xbox shell (mobile/tablet landscape or PC toggle) */
     .console-shell.mode-landscape {
-      grid-template-columns: minmax(170px, 210px) 1fr minmax(170px, 210px);
-      grid-template-rows: auto 1fr;
-      gap: 6px;
-      padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      grid-template-columns: minmax(154px, 196px) minmax(0, 1fr) minmax(154px, 196px);
+      grid-template-rows: 32px minmax(0, 1fr);
+      gap: 4px 6px;
+      padding: max(4px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
     }
-    .console-shell.mode-landscape .shell-brand-bar {
-      grid-column: 1 / -1;
-      grid-row: 1;
-    }
+    .console-shell.mode-landscape .center-bar { grid-column: 1 / -1; grid-row: 1; }
     .console-shell.mode-landscape .pad-left { grid-column: 1; grid-row: 2; }
     .console-shell.mode-landscape .screen-slot { grid-column: 2; grid-row: 2; }
     .console-shell.mode-landscape .pad-right { grid-column: 3; grid-row: 2; }
 
-    /* Portrait with Xbox shell visible (phone portrait: game on top, controls below) */
+    /* Portrait Xbox shell (phone portrait: 16:9 game on top, controls below) */
     .console-shell.mode-portrait {
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto minmax(200px, auto) 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: 34px auto minmax(0, 1fr);
       gap: 6px;
-      padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      padding: max(4px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
     }
-    .console-shell.mode-portrait .shell-brand-bar { grid-column: 1 / -1; grid-row: 1; }
+    .console-shell.mode-portrait .center-bar { grid-column: 1 / -1; grid-row: 1; }
     .console-shell.mode-portrait .screen-slot { grid-column: 1 / -1; grid-row: 2; }
     .console-shell.mode-portrait .pad-left { grid-column: 1; grid-row: 3; }
     .console-shell.mode-portrait .pad-right { grid-column: 2; grid-row: 3; }
 
-    /* Top discrete brand & quick actions bar inside shell */
-    .shell-brand-bar {
+    .center-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 4px 10px;
-      background: #0c0e0c;
-      border: 1px solid var(--shell-border-dim);
-      border-radius: 6px;
-      font-size: 11px;
-      color: var(--shell-muted);
-    }
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Sometype Mono', monospace;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: #e7f6e7;
-    }
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--shell-border);
-      box-shadow: 0 0 6px var(--shell-border);
-    }
-    .center-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 10px;
+      min-height: 0;
     }
 
-    /* 16:9 framed screen slot */
     .screen-slot {
       position: relative;
       width: 100%;
       height: 100%;
+      min-width: 0;
+      min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #050705;
+      background: #000;
       overflow: hidden;
+    }
+    .mode-portrait .screen-slot {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
     }
     .frame-16-9 {
       position: relative;
       width: 100%;
+      height: 100%;
       max-width: 100%;
       max-height: 100%;
       aspect-ratio: 16 / 9;
       background: #04151f;
-      border: 2px solid #000;
-      box-shadow: 0 0 0 2px var(--shell-border);
+      border: 2px solid var(--shell-border);
+      border-radius: 6px;
       overflow: hidden;
+    }
+    .mode-landscape .frame-16-9 {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+    }
+    .mode-portrait .frame-16-9 {
+      width: 100%;
+      height: 100%;
     }
     .mode-fullscreen .frame-16-9 {
       width: min(100dvw, calc(100dvh * 16 / 9));
       height: min(100dvh, calc(100dvw * 9 / 16));
-      box-shadow: 0 0 0 1px #192619;
+      border: 0;
+      border-radius: 0;
     }
     #gameFrame {
       width: 100%;
@@ -160,72 +140,64 @@
       image-rendering: pixelated;
       image-rendering: crisp-edges;
     }
-    .quality-light #gameFrame {
-      filter: contrast(1.02);
-      image-rendering: auto;
-    }
 
-    /* Minimal floating corner HUD button when shell is hidden (PC/Gamepad) */
-    .floating-menu-trigger {
+    /* Tiny unobtrusive pause icon on PC / Gamepad */
+    .pause-fab {
       position: fixed;
-      top: max(10px, env(safe-area-inset-top));
-      right: max(10px, env(safe-area-inset-right));
+      top: max(8px, env(safe-area-inset-top));
+      right: max(8px, env(safe-area-inset-right));
       z-index: 40;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      min-height: 36px;
-      background: rgba(16, 18, 16, 0.88);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
       border: 2px solid var(--shell-border);
-      border-radius: 6px;
-      color: var(--shell-text);
-      font-family: 'Sometype Mono', monospace;
-      font-size: 12px;
+      background: rgba(16, 18, 16, 0.78);
+      color: #f3f6f3;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-    }
-    .floating-menu-trigger:hover, .floating-menu-trigger:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      background: #172317;
-    }
-    .console-shell:not(.mode-fullscreen) .floating-menu-trigger {
-      display: none;
-    }
-
-    /* Gamepad / Touch input glyph chip */
-    .glyph-badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 6px;
-      border: 1px solid #355435;
-      border-radius: 4px;
-      background: #0b110b;
-      color: #dcfce7;
-      font-family: 'Sometype Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
+      justify-content: center;
     }
+    .pause-fab:hover, .pause-fab:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      background: rgba(16, 124, 16, 0.9);
+    }
+    .console-shell:not(.mode-fullscreen) .pause-fab { display: none; }
 
-    /* Xbox Shell Side Pads */
+    /* Xbox Shell Pads */
     .pad-side {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      padding: 8px;
+      gap: 6px;
+      padding: 6px;
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
       background: var(--shell-panel);
       border: 2px solid var(--shell-border);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
+    }
+    .pad-main {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 6px;
     }
     .shoulder-row {
       width: 100%;
       display: flex;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
+      flex-shrink: 0;
     }
     .xb-btn {
       display: inline-flex;
@@ -233,13 +205,13 @@
       justify-content: center;
       background: #222622;
       color: #f3f6f3;
-      border: 2px solid #3e4c3e;
+      border: 2px solid #3c4b3c;
       border-radius: 8px;
-      font-family: 'Sometype Mono', monospace;
       font-weight: 700;
+      font-size: 12px;
       cursor: pointer;
       touch-action: none;
-      transition: transform 60ms ease-out, background-color 60ms ease-out, border-color 60ms ease-out;
+      transition: transform 60ms ease-out, background-color 60ms ease-out;
     }
     .xb-btn.pressed {
       transform: scale(0.92);
@@ -247,25 +219,13 @@
       border-color: var(--focus-ring);
       background: #107C10;
     }
-    .xb-shoulder {
-      min-width: 54px;
-      min-height: 48px;
-      flex: 1;
-      font-size: 13px;
-    }
-    .xb-center {
-      min-width: 58px;
-      min-height: 48px;
-      padding: 0 10px;
-      font-size: 11px;
-      border-radius: 999px;
-    }
+    .xb-shoulder { min-width: 44px; min-height: 36px; height: 42px; flex: 1; }
+    .xb-center { min-width: 58px; height: 28px; padding: 0 12px; border-radius: 999px; font-size: 11px; }
 
-    /* Analog Stick */
     .stick-base {
       position: relative;
-      width: 78px;
-      height: 78px;
+      width: 68px;
+      height: 68px;
       border-radius: 999px;
       background: radial-gradient(circle at 35% 35%, #2a2f2a, #0e100e);
       border: 2px solid #365036;
@@ -276,29 +236,27 @@
       flex-shrink: 0;
     }
     .stick-nub {
-      width: 42px;
-      height: 42px;
+      width: 36px;
+      height: 36px;
       border-radius: 999px;
-      background: radial-gradient(circle at 30% 30%, #444d44, #1b1f1b);
+      background: radial-gradient(circle at 30% 30%, #465046, #1b1f1b);
       border: 2px solid #6b7d6b;
       pointer-events: none;
-      transition: transform 40ms ease-out;
     }
-    .stick-base.active .stick-nub {
-      border-color: var(--focus-ring);
-      box-shadow: 0 0 10px rgba(74, 222, 128, 0.45);
-    }
-    .stick-label {
-      position: absolute;
-      bottom: -14px;
-      font-size: 9px;
-      font-family: 'Sometype Mono', monospace;
-      color: var(--shell-muted);
-      letter-spacing: 0.05em;
-    }
+    .stick-base.active .stick-nub { border-color: var(--focus-ring); }
 
-    /* D-Pad */
     .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 44px);
+      grid-template-rows: repeat(3, 44px);
+      gap: 2px;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .dpad .xb-btn { width: 44px; height: 44px; font-size: 14px; padding: 0; }
+    .dpad-center { width: 28px; height: 28px; border-radius: 6px; background: #1a1e1a; border: 1px solid #2e3b2e; }
+
+    .abxy-diamond {
       display: grid;
       grid-template-columns: repeat(3, 48px);
       grid-template-rows: repeat(3, 48px);
@@ -306,62 +264,68 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .dpad .xb-btn {
+    .abxy-btn {
       width: 48px;
       height: 48px;
-      font-size: 16px;
-      padding: 0;
-    }
-    .dpad-center {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      background: #1a1e1a;
-      border: 1px solid #2e3b2e;
-    }
-
-    /* ABXY Diamond (minimum 56x56px!) */
-    .abxy-diamond {
-      display: grid;
-      grid-template-columns: repeat(3, 56px);
-      grid-template-rows: repeat(3, 56px);
-      gap: 2px;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .abxy-btn {
-      width: 56px;
-      height: 56px;
       border-radius: 999px;
-      font-size: 20px;
+      font-size: 18px;
       color: #fff;
       border-width: 3px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
     }
     .btn-a { grid-column: 2; grid-row: 3; background: var(--btn-a); border-color: #116422; }
     .btn-b { grid-column: 3; grid-row: 2; background: var(--btn-b); border-color: #821b17; }
     .btn-x { grid-column: 1; grid-row: 2; background: var(--btn-x); border-color: #144180; }
-    .btn-y { grid-column: 2; grid-row: 1; background: var(--btn-y); border-color: #8a6b0d; color: #111; text-shadow: none; }
-    .abxy-btn.pressed { transform: scale(0.9); filter: brightness(1.35); border-color: #fff; }
+    .btn-y { grid-column: 2; grid-row: 1; background: var(--btn-y); border-color: #8a6b0d; color: #111; }
+    .abxy-btn.pressed { transform: scale(0.9); filter: brightness(1.3); border-color: #fff; }
 
-    /* Slightly compact layout on very narrow portrait phones while preserving 48px/56px hit targets */
+    /* Larger ergonomic 56px targets on tall viewports (phones portrait & tablets) */
+    @media (min-height: 560px) {
+      .xb-shoulder { height: 48px; font-size: 13px; }
+      .dpad { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); }
+      .dpad .xb-btn { width: 48px; height: 48px; }
+      .abxy-diamond { grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 56px); }
+      .abxy-btn { width: 56px; height: 56px; font-size: 20px; }
+      .stick-base { width: 76px; height: 76px; }
+      .stick-nub { width: 40px; height: 40px; }
+    }
+
+    /* Ultra-short landscape (e.g., AI Studio mobile preview ~220-380px tall): zero clipping! */
+    @media (orientation: landscape) and (max-height: 410px) {
+      .console-shell.mode-landscape {
+        grid-template-columns: minmax(176px, 212px) minmax(0, 1fr) minmax(176px, 212px);
+        grid-template-rows: 26px minmax(0, 1fr);
+        gap: 3px 5px;
+      }
+      .xb-center { height: 24px; font-size: 10px; }
+      .pad-side { padding: 4px; gap: 4px; }
+      .xb-shoulder { height: 28px; min-height: 28px; font-size: 11px; border-radius: 6px; }
+      .pad-main {
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        gap: 4px;
+      }
+      .stick-base { width: 52px; height: 52px; }
+      .stick-nub { width: 28px; height: 28px; }
+      .dpad { grid-template-columns: repeat(3, 30px); grid-template-rows: repeat(3, 30px); gap: 1px; }
+      .dpad .xb-btn { width: 30px; height: 30px; font-size: 11px; border-width: 1.5px; border-radius: 5px; }
+      .dpad-center { width: 20px; height: 20px; }
+      .abxy-diamond { grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(3, 34px); gap: 1px; }
+      .abxy-btn { width: 34px; height: 34px; font-size: 13px; border-width: 2px; }
+    }
+
+    /* Slightly smaller portrait pads on very narrow phones */
     @media (max-width: 420px) and (orientation: portrait) {
       .pad-side { padding: 6px 4px; gap: 6px; }
-      .stick-base { width: 66px; height: 66px; }
+      .stick-base { width: 64px; height: 64px; }
       .stick-nub { width: 34px; height: 34px; }
-      .dpad { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); transform: scale(0.92); transform-origin: center; }
-      .abxy-diamond { grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 56px); transform: scale(0.92); transform-origin: center; }
-    }
-    @media (max-height: 440px) and (orientation: landscape) {
-      .console-shell.mode-landscape { grid-template-columns: minmax(156px, 184px) 1fr minmax(156px, 184px); }
-      .pad-side { padding: 4px; gap: 4px; }
-      .stick-base { width: 58px; height: 58px; }
-      .stick-nub { width: 30px; height: 30px; }
-      .dpad { transform: scale(0.86); transform-origin: center; }
-      .abxy-diamond { transform: scale(0.86); transform-origin: center; }
+      .dpad { grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 44px); }
+      .dpad .xb-btn { width: 44px; height: 44px; }
+      .abxy-diamond { grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); }
+      .abxy-btn { width: 48px; height: 48px; font-size: 18px; }
     }
 
-    /* Platform Overlays (Intro, Entry, Pause, Config, Save, Credits) */
+    /* Compact Pause Overlay */
     .overlay {
       position: fixed;
       inset: 0;
@@ -369,583 +333,369 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(5, 8, 5, 0.94);
+      background: rgba(5, 8, 5, 0.86);
       padding: 16px;
     }
     .overlay.hidden { display: none !important; }
-
-    .modal-card {
+    .pause-card {
       width: 100%;
-      max-width: 680px;
-      max-height: calc(100dvh - 32px);
+      max-width: 280px;
       display: flex;
       flex-direction: column;
+      gap: 8px;
+      padding: 16px;
       background: #101510;
       border: 3px solid var(--shell-border);
       border-radius: 10px;
-      box-shadow: 0 0 0 2px #000, 0 18px 40px rgba(0, 0, 0, 0.65);
-      overflow: hidden;
     }
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      background: #0a0f0a;
-      border-bottom: 2px solid var(--shell-border-dim);
-    }
-    .modal-title {
-      margin: 0;
-      font-family: 'Boogaloo', system-ui, sans-serif;
-      font-size: 28px;
-      letter-spacing: 0.03em;
+    .pause-title {
+      margin: 0 0 2px 0;
+      text-align: center;
+      font-size: 18px;
       color: #fde68a;
-    }
-    .modal-body {
-      padding: 16px 18px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    .modal-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 18px;
-      background: #0a0f0a;
-      border-top: 2px solid var(--shell-border-dim);
-      font-size: 12px;
-      color: var(--shell-muted);
-    }
-
-    .ui-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 10px 16px;
-      background: #1c241c;
-      color: var(--shell-text);
-      border: 2px solid #3c543c;
-      border-radius: 8px;
-      font-family: 'Capriola', system-ui, sans-serif;
-      font-size: 15px;
-      cursor: pointer;
-      transition: background-color 80ms ease-out, border-color 80ms ease-out, transform 60ms ease-out;
-    }
-    .ui-btn:hover,
-    .ui-btn:focus-visible,
-    .ui-btn.gp-focus {
-      outline: 3px solid var(--focus-ring);
-      outline-offset: 1px;
-      border-color: var(--focus-ring);
-      background: #1e331e;
-    }
-    .ui-btn.primary {
-      background: #107C10;
-      border-color: #2ecc40;
-      color: #fff;
-      font-weight: 700;
-    }
-    .ui-btn.danger {
-      background: #4b1818;
-      border-color: #dc2626;
-      color: #fee2e2;
-    }
-    .ui-btn:active { transform: scale(0.97); }
-
-    .tabs-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .tab-btn {
-      min-height: 44px;
-      padding: 8px 6px;
-      font-size: 12px;
-    }
-    .tab-btn.active {
-      background: #107C10;
-      border-color: #4ade80;
-      color: #fff;
-      font-weight: 700;
-    }
-
-    .setting-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      background: #151c15;
-      border: 1px solid #2b3f2b;
-      border-radius: 8px;
-    }
-    .slot-card {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px;
-      background: #151c15;
-      border: 2px solid #2b3f2b;
-      border-radius: 8px;
-    }
-    .input-field {
-      width: 100%;
-      min-height: 46px;
-      padding: 10px 12px;
-      background: #0a0e0a;
-      color: var(--shell-text);
-      border: 2px solid #3c543c;
-      border-radius: 6px;
-      font-family: 'Capriola', system-ui, sans-serif;
-      font-size: 14px;
-    }
-    .input-field:focus {
-      outline: 2px solid var(--focus-ring);
-      border-color: var(--focus-ring);
-    }
-
-    /* Intro splash (4s muted) */
-    .intro-box {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      max-width: 520px;
-    }
-    .intro-logo {
-      font-family: 'Boogaloo', system-ui, sans-serif;
-      font-size: clamp(42px, 8vw, 68px);
-      line-height: 1;
-      color: #4ade80;
       letter-spacing: 0.04em;
-      text-shadow: 0 4px 0 #0c4d18;
     }
-    .intro-bar-wrap {
-      width: 240px;
-      height: 8px;
-      background: #1f2b1f;
-      border: 1px solid #365a36;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .intro-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: #4ade80;
-      transition: width 120ms linear;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: max(20px, env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 90;
-      padding: 10px 18px;
-      background: #101510;
-      border: 2px solid #4ade80;
-      border-radius: 8px;
+    .ui-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      background: #1c241c;
       color: #f3f6f3;
+      border: 2px solid #3c543c;
+      border-radius: 8px;
       font-size: 13px;
-      text-align: center;
-      pointer-events: none;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .toast.hidden { display: none; }
+    .ui-btn.primary { background: #107C10; border-color: #4ade80; color: #fff; }
+    .ui-btn:hover, .ui-btn:focus-visible, .ui-btn.gp-focus {
+      outline: 3px solid var(--focus-ring);
+      border-color: var(--focus-ring);
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
   <div id="consoleShell" class="console-shell mode-fullscreen">
-    <!-- Discrete brand & center buttons (visible only when Xbox shell is displayed) -->
-    <div class="shell-brand-bar">
-      <div class="brand-mark">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>GILEADE GAMES</span>
-      </div>
-      <div class="center-controls">
-        <button id="shellViewBtn" type="button" class="xb-btn xb-center" data-action="view" aria-label="Mapa ou dica">VIEW</button>
-        <button id="shellMenuBtn" type="button" class="xb-btn xb-center" data-action="pause" aria-label="Pausar">MENU</button>
-      </div>
-      <span id="shellStatusText" style="font-family:'Sometype Mono',monospace;font-size:10px;">TOQUE</span>
+    <div class="center-bar">
+      <button type="button" class="xb-btn xb-center" data-action="view" aria-label="Mapa">MAPA</button>
+      <button type="button" class="xb-btn xb-center" data-action="pause" aria-label="Pausar">PAUSA</button>
     </div>
 
-    <!-- Left Pad (LB/LT, Left Analog Stick, D-Pad) -->
     <aside class="pad-side pad-left" aria-label="Controles esquerdos">
       <div class="shoulder-row">
         <button type="button" class="xb-btn xb-shoulder" data-action="lt" aria-label="LT">LT</button>
         <button type="button" class="xb-btn xb-shoulder" data-action="lb" aria-label="LB">LB</button>
       </div>
-      <div id="leftStick" class="stick-base" aria-label="Analógico esquerdo">
-        <div class="stick-nub"></div>
-        <span class="stick-label">L-STICK</span>
-      </div>
-      <div class="dpad" aria-label="Direcional">
-        <div></div>
-        <button type="button" class="xb-btn" data-action="up" aria-label="Cima">▲</button>
-        <div></div>
-        <button type="button" class="xb-btn" data-action="left" aria-label="Esquerda">◀</button>
-        <div class="dpad-center" aria-hidden="true"></div>
-        <button type="button" class="xb-btn" data-action="right" aria-label="Direita">▶</button>
-        <div></div>
-        <button type="button" class="xb-btn" data-action="down" aria-label="Baixo">▼</button>
-        <div></div>
+      <div class="pad-main">
+        <div id="leftStick" class="stick-base" aria-label="Analógico esquerdo">
+          <div class="stick-nub"></div>
+        </div>
+        <div class="dpad" aria-label="Direcional">
+          <div></div>
+          <button type="button" class="xb-btn" data-action="up" aria-label="Cima">▲</button>
+          <div></div>
+          <button type="button" class="xb-btn" data-action="left" aria-label="Esquerda">◀</button>
+          <div class="dpad-center" aria-hidden="true"></div>
+          <button type="button" class="xb-btn" data-action="right" aria-label="Direita">▶</button>
+          <div></div>
+          <button type="button" class="xb-btn" data-action="down" aria-label="Baixo">▼</button>
+          <div></div>
+        </div>
       </div>
     </aside>
 
-    <!-- 16:9 Game Frame -->
     <main class="screen-slot">
       <div class="frame-16-9">
-        <iframe id="gameFrame" title="Noé: A Grande Missão" allow="fullscreen; autoplay" tabindex="0"></iframe>
+        <iframe id="gameFrame" src="/mapa-mundos/MapaDeMundos.html" title="Noé: A Grande Missão" allow="fullscreen; autoplay; gamepad" tabindex="0"></iframe>
       </div>
     </main>
 
-    <!-- Right Pad (RB/RT, ABXY Diamond >=56px, Right Analog Stick) -->
     <aside class="pad-side pad-right" aria-label="Controles direitos">
       <div class="shoulder-row">
         <button type="button" class="xb-btn xb-shoulder" data-action="rb" aria-label="RB">RB</button>
         <button type="button" class="xb-btn xb-shoulder" data-action="rt" aria-label="RT">RT</button>
       </div>
-      <div class="abxy-diamond" aria-label="Botões de ação">
-        <button type="button" class="xb-btn abxy-btn btn-y" data-action="y" aria-label="Y — Pedra / Especial">Y</button>
-        <button type="button" class="xb-btn abxy-btn btn-x" data-action="x" aria-label="X — Cajado / Ação">X</button>
-        <button type="button" class="xb-btn abxy-btn btn-b" data-action="b" aria-label="B — Esquivar / Voltar">B</button>
-        <button type="button" class="xb-btn abxy-btn btn-a" data-action="a" aria-label="A — Pular / Confirmar">A</button>
-      </div>
-      <div id="rightStick" class="stick-base" aria-label="Analógico direito">
-        <div class="stick-nub"></div>
-        <span class="stick-label">R-STICK</span>
+      <div class="pad-main">
+        <div class="abxy-diamond" aria-label="Botões de ação">
+          <button type="button" class="xb-btn abxy-btn btn-y" data-action="y" aria-label="Y">Y</button>
+          <button type="button" class="xb-btn abxy-btn btn-x" data-action="x" aria-label="X">X</button>
+          <button type="button" class="xb-btn abxy-btn btn-b" data-action="b" aria-label="B">B</button>
+          <button type="button" class="xb-btn abxy-btn btn-a" data-action="a" aria-label="A">A</button>
+        </div>
+        <div id="rightStick" class="stick-base" aria-label="Analógico direito">
+          <div class="stick-nub"></div>
+        </div>
       </div>
     </aside>
 
-    <!-- Compact corner button when shell is hidden (PC Keyboard / Gamepad connected) -->
-    <button id="floatingMenuBtn" type="button" class="floating-menu-trigger" aria-label="Menu Gileade Games">
-      <span id="activeGlyphBadge" class="glyph-badge">ESC</span>
-      <span>MENU</span>
-    </button>
+    <button id="pauseFab" type="button" class="pause-fab" aria-label="Pausa">⏸</button>
   </div>
 
-  <!-- 1. INTRO SPLASH (4s muted) -->
-  <div id="introOverlay" class="overlay">
-    <div class="intro-box">
-      <div class="intro-logo">GILEADE GAMES</div>
-      <div style="font-size:18px;color:#fde68a;font-family:'Boogaloo',system-ui,sans-serif;letter-spacing:0.04em;">
-        NOÉ: A GRANDE MISSÃO
-      </div>
-      <div style="font-size:12px;color:#b4c2b4;max-width:440px;">
-        Inspirado em Gênesis 6–9. Os desafios de plataforma, mecanismos e colecionáveis são licenças criativas do jogo.
-      </div>
-      <div class="intro-bar-wrap"><div id="introBar" class="intro-bar-fill"></div></div>
-      <button id="skipIntroBtn" type="button" class="ui-btn" data-gp-item>Pular abertura</button>
-    </div>
-  </div>
-
-  <!-- 2. ENTRADA: LOGIN OU CONVIDADO -->
-  <div id="entryOverlay" class="overlay hidden">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
-      <div class="modal-header">
-        <h1 id="entryTitle" class="modal-title">Noé: A Grande Missão</h1>
-        <span class="glyph-badge" data-glyph-role="confirm">ENTER</span>
-      </div>
-      <div class="modal-body">
-        <p style="margin:0;color:#e7f6e7;">
-          Guie Noé pelos 5 mundos e resgate os <strong>25 animais</strong> para a Arca sem violência.
-        </p>
-        <div class="setting-row" style="flex-direction:column;align-items:stretch;">
-          <label for="loginNameInput" style="font-size:13px;color:#dcfce7;">Conta Gileade Games (apelido ou e-mail para salvar nos 3 slots):</label>
-          <input id="loginNameInput" type="text" class="input-field" placeholder="Ex.: Filipe" maxlength="40" />
-          <button id="loginBtn" type="button" class="ui-btn primary" data-gp-item>Entrar e salvar progresso</button>
-        </div>
-        <button id="guestBtn" type="button" class="ui-btn" data-gp-item>Jogar como convidado (sem salvar)</button>
-        <p style="margin:0;font-size:12px;color:#fde68a;">
-          Aviso: no modo convidado o progresso não fica salvo nos slots da conta.
-        </p>
-      </div>
-      <div class="modal-footer">
-        <span>Developed by Gileade HUB</span>
-        <span data-glyph-hint>Setas/WASD • Enter confirmar</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. MENU DE PAUSA -->
+  <!-- Minimal Pause Menu -->
   <div id="pauseOverlay" class="overlay hidden">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
-      <div class="modal-header">
-        <h2 id="pauseTitle" class="modal-title">Jogo Pausado</h2>
-        <span id="sessionBadge" class="glyph-badge">CONVIDADO</span>
-      </div>
-      <div class="modal-body">
-        <button id="resumeBtn" type="button" class="ui-btn primary" data-gp-item>Continuar</button>
-        <button id="openSaveBtn" type="button" class="ui-btn" data-gp-item>Salvar e carregar (3 slots)</button>
-        <button id="saveReturnBtn" type="button" class="ui-btn" data-gp-item>Salvar e retornar à Gileade Games</button>
-        <button id="openConfigBtn" type="button" class="ui-btn" data-gp-item>Configurações</button>
-        <button id="restartStageBtn" type="button" class="ui-btn" data-gp-item>Reiniciar tela atual</button>
-        <button id="goMapBtn" type="button" class="ui-btn" data-gp-item>Mapa de Mundos</button>
-        <button id="goArkBtn" type="button" class="ui-btn" data-gp-item>Tela da Arca</button>
-        <button id="saveExitBtn" type="button" class="ui-btn danger" data-gp-item>Salvar e sair</button>
-      </div>
-      <div class="modal-footer">
-        <span>Vibração interrompida durante a pausa</span>
-        <span data-glyph-hint>Esc / B para voltar</span>
-      </div>
+    <div class="pause-card" role="dialog" aria-modal="true" aria-label="Pausa">
+      <h2 class="pause-title">PAUSA</h2>
+      <button id="resumeBtn" type="button" class="ui-btn primary" data-gp-item>Continuar</button>
+      <button id="goMapBtn" type="button" class="ui-btn" data-gp-item>Mapa</button>
+      <button id="goArkBtn" type="button" class="ui-btn" data-gp-item>Arca</button>
+      <button id="restartBtn" type="button" class="ui-btn" data-gp-item>Reiniciar</button>
+      <button id="toggleShellBtn" type="button" class="ui-btn" data-gp-item>Carcaça: Desligada</button>
+      <button id="toggleHapticBtn" type="button" class="ui-btn" data-gp-item>Vibração: Suave</button>
     </div>
   </div>
-
-  <!-- 4. SLOTS DE SAVE (3 SLOTS) -->
-  <div id="saveOverlay" class="overlay hidden">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
-      <div class="modal-header">
-        <h2 id="saveTitle" class="modal-title">Salvar e Carregar</h2>
-        <button id="closeSaveBtn" type="button" class="ui-btn" style="min-height:38px;padding:6px 12px;" data-gp-item>Voltar</button>
-      </div>
-      <div class="modal-body" id="saveSlotsContainer"></div>
-      <div class="modal-footer">
-        <span id="saveModeNote">Modo convidado: apenas leitura.</span>
-        <span data-glyph-hint>A confirmar • B voltar</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. CONFIGURAÇÕES (4 ABAS) -->
-  <div id="configOverlay" class="overlay hidden">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="configTitle">
-      <div class="modal-header">
-        <h2 id="configTitle" class="modal-title">Configurações</h2>
-        <button id="closeConfigBtn" type="button" class="ui-btn" style="min-height:38px;padding:6px 12px;" data-gp-item>Voltar</button>
-      </div>
-      <div class="modal-body">
-        <div class="tabs-row" role="tablist">
-          <button type="button" class="ui-btn tab-btn active" data-tab="graphics" role="tab">Gráficos</button>
-          <button type="button" class="ui-btn tab-btn" data-tab="controls" role="tab">Controles</button>
-          <button type="button" class="ui-btn tab-btn" data-tab="haptics" role="tab">Vibração</button>
-          <button type="button" class="ui-btn tab-btn" data-tab="platform" role="tab">Plataforma</button>
-        </div>
-
-        <!-- Tab 1: Gráficos -->
-        <section id="tab-graphics" class="tab-panel" style="display:flex;flex-direction:column;gap:10px;">
-          <div class="setting-row">
-            <span>Qualidade gráfica</span>
-            <select id="qualitySelect" class="input-field" style="width:auto;min-width:150px;" data-gp-item>
-              <option value="auto">Automática</option>
-              <option value="high">Alta (Pixel Nítido)</option>
-              <option value="light">Leve (Celular)</option>
-            </select>
-          </div>
-          <div class="setting-row">
-            <span>Mostrar carcaça Xbox no PC</span>
-            <button id="togglePcShellBtn" type="button" class="ui-btn" data-gp-item>Desligada</button>
-          </div>
-          <div class="setting-row">
-            <span>Tela cheia</span>
-            <button id="fullscreenBtn" type="button" class="ui-btn" data-gp-item>Ativar tela cheia</button>
-          </div>
-        </section>
-
-        <!-- Tab 2: Controles -->
-        <section id="tab-controls" class="tab-panel" style="display:none;flex-direction:column;gap:10px;">
-          <div class="setting-row">
-            <span>Controle físico detectado</span>
-            <span id="gamepadInfoText" class="glyph-badge">Nenhum</span>
-          </div>
-          <div class="setting-row">
-            <label for="deadzoneRange">Zona morta do analógico: <strong id="deadzoneVal">0,15</strong></label>
-            <input id="deadzoneRange" type="range" min="0.05" max="0.4" step="0.01" value="0.15" style="width:160px;" />
-          </div>
-          <div id="remapList" style="display:flex;flex-direction:column;gap:6px;"></div>
-          <button id="resetControlsBtn" type="button" class="ui-btn" data-gp-item>Restaurar padrão</button>
-        </section>
-
-        <!-- Tab 3: Vibração -->
-        <section id="tab-haptics" class="tab-panel" style="display:none;flex-direction:column;gap:10px;">
-          <div class="setting-row">
-            <span>Intensidade da vibração</span>
-            <select id="hapticSelect" class="input-field" style="width:auto;min-width:150px;" data-gp-item>
-              <option value="off">Desligada</option>
-              <option value="soft">Suave</option>
-              <option value="strong">Forte</option>
-            </select>
-          </div>
-          <div class="setting-row">
-            <span>Suporte neste aparelho</span>
-            <span id="hapticSupportText" class="glyph-badge">Verificando…</span>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button id="testHapticTapBtn" type="button" class="ui-btn" data-gp-item>Testar toque</button>
-            <button id="testHapticBossBtn" type="button" class="ui-btn" data-gp-item>Testar chefe</button>
-          </div>
-        </section>
-
-        <!-- Tab 4: Plataforma -->
-        <section id="tab-platform" class="tab-panel" style="display:none;flex-direction:column;gap:10px;">
-          <div class="setting-row">
-            <div>
-              <strong>Noé: A Grande Missão</strong><br />
-              <span style="font-size:12px;color:#b4c2b4;">Versão 1.0.0 • Build 28/12/2026 01:30</span>
-            </div>
-            <button id="checkUpdateBtn" type="button" class="ui-btn" data-gp-item>Procurar atualizações</button>
-          </div>
-          <div class="setting-row">
-            <span>Instalar como aplicativo (PWA)</span>
-            <button id="installPwaBtn" type="button" class="ui-btn" data-gp-item>Instalar</button>
-          </div>
-          <div class="setting-row" style="flex-direction:column;align-items:flex-start;">
-            <strong>Créditos &amp; Base Bíblica</strong>
-            <span style="font-size:12px;color:#b4c2b4;">
-              Inspirado em Gênesis 6–9, Salmos 121:1, Isaías 41:10 e Salmos 150:6. Arte e engine próprios. Áudio via Web Audio API.
-            </span>
-          </div>
-          <div class="setting-row">
-            <span>Ajuda e suporte</span>
-            <span style="font-size:12px;color:#dcfce7;">Gileade HUB • Plataforma</span>
-          </div>
-        </section>
-      </div>
-      <div class="modal-footer">
-        <span>LB / RB para trocar de aba</span>
-        <span>Developed by Gileade HUB</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Confirm overwrite dialog (no window.confirm) -->
-  <div id="confirmOverlay" class="overlay hidden">
-    <div class="modal-card" style="max-width:420px;" role="alertdialog" aria-modal="true">
-      <div class="modal-header">
-        <h2 class="modal-title" style="font-size:22px;">Confirmar</h2>
-      </div>
-      <div class="modal-body">
-        <p id="confirmMessage" style="margin:0;"></p>
-        <div style="display:flex;gap:10px;justify-content:flex-end;">
-          <button id="confirmCancelBtn" type="button" class="ui-btn" data-gp-item>Cancelar</button>
-          <button id="confirmOkBtn" type="button" class="ui-btn primary" data-gp-item>Confirmar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script>
     (() => {
-      const APP_VERSION = '1.0.0 (28/12/2026 01:30)';
       const SETTINGS_KEY = 'gg_shell_settings_v1';
-      const SLOTS_KEY = 'gg_save_slots_v1';
-      const SESSION_KEY = 'gg_session_v1';
-      const GAME_PROGRESS_KEY = 'noe_progress';
-
-      const DEFAULT_BINDINGS = {
-        a: { label: 'Confirmar / Pular (A)', gp: 0, key: 'Space', code: 'Space' },
-        b: { label: 'Voltar / Esquivar (B)', gp: 1, key: 'Shift', code: 'ShiftLeft' },
-        x: { label: 'Cajado / Mecanismo (X)', gp: 2, key: 'e', code: 'KeyE' },
-        y: { label: 'Arremessar Pedra (Y)', gp: 3, key: 'q', code: 'KeyQ' },
-        lb: { label: 'Aba anterior (LB)', gp: 4, key: '[', code: 'BracketLeft' },
-        rb: { label: 'Próxima aba (RB)', gp: 5, key: ']', code: 'BracketRight' },
-        lt: { label: 'Ação extra esq. (LT)', gp: 6, key: 'Shift', code: 'ShiftLeft' },
-        rt: { label: 'Ação extra dir. (RT)', gp: 7, key: 'q', code: 'KeyQ' },
-        view: { label: 'Mapa / Dica (View)', gp: 8, key: 'm', code: 'KeyM' },
-        pause: { label: 'Pausar (Menu)', gp: 9, key: 'Escape', code: 'Escape' }
+      const BINDINGS = {
+        a:     { gp: 0, key: ' ',     code: 'Space' },
+        b:     { gp: 1, key: 'Shift', code: 'ShiftLeft' },
+        x:     { gp: 2, key: 'e',     code: 'KeyE' },
+        y:     { gp: 3, key: 'q',     code: 'KeyQ' },
+        lb:    { gp: 4, key: '[',     code: 'BracketLeft' },
+        rb:    { gp: 5, key: ']',     code: 'BracketRight' },
+        lt:    { gp: 6, key: 'Shift', code: 'ShiftLeft' },
+        rt:    { gp: 7, key: 'q',     code: 'KeyQ' },
+        view:  { gp: 8, key: 'm',     code: 'KeyM' },
+        pause: { gp: 9, key: 'Escape',code: 'Escape' }
+      };
+      const DIR_KEYS = {
+        up:    { key: 'ArrowUp',    code: 'ArrowUp' },
+        down:  { key: 'ArrowDown',  code: 'ArrowDown' },
+        left:  { key: 'ArrowLeft',  code: 'ArrowLeft' },
+        right: { key: 'ArrowRight', code: 'ArrowRight' }
+      };
+      const HAPTIC_TABLE = {
+        tap:     { gp: null,                               mobile: 10 },
+        item:    { gp: { d: 80,  weak: 0.4, strong: 0.0 }, mobile: 20 },
+        hit:     { gp: { d: 120, weak: 0.5, strong: 0.4 }, mobile: 40 },
+        damage:  { gp: { d: 220, weak: 0.6, strong: 0.9 }, mobile: 80 },
+        boss:    { gp: { d: 400, weak: 1.0, strong: 1.0 }, mobile: [60, 40, 120] },
+        victory: { gp: { d: 300, weak: 0.5, strong: 0.3 }, mobile: [40, 60, 40] },
+        lowhp:   { gp: { d: 100, weak: 0.0, strong: 0.4 }, mobile: 30 }
       };
 
-      const defaultSettings = {
-        quality: 'auto',
-        pcShell: false,
-        deadzone: 0.15,
-        haptics: 'soft',
-        bindings: JSON.parse(JSON.stringify(DEFAULT_BINDINGS))
-      };
-
-      function loadJSON(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch { return fallback; }
+      const settings = { pcShell: false, haptics: 'soft', deadzone: 0.15 };
+      try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); } catch {}
+      function saveSettings() {
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch {}
       }
-      function saveJSON(key, val) {
-        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
-      }
-
-      const settings = { ...defaultSettings, ...loadJSON(SETTINGS_KEY, {}) };
-      settings.bindings = { ...JSON.parse(JSON.stringify(DEFAULT_BINDINGS)), ...(settings.bindings || {}) };
-
-      let session = loadJSON(SESSION_KEY, { mode: 'guest', name: 'Convidado' });
-      let lastInputType = isTouchDevice() ? 'touch' : 'keyboard';
-      let gamepadConnected = false;
-      let activeGamepadIndex = null;
-      let activeModal = 'intro'; // intro | entry | playing | pause | save | config | confirm
-      let prevModalBeforeConfig = 'pause';
-      let activeTab = 'graphics';
-      let gpFocusIndex = 0;
-      let listeningAction = null;
-      let deferredInstallPrompt = null;
-      let backConfirmUntil = 0;
-      let toastTimer = null;
-      let confirmCallback = null;
-      let prevGpButtons = [];
-      let prevGpDir = { up: false, down: false, left: false, right: false };
-      let currentIframeUrl = '/mapa-mundos/MapaDeMundos.html';
 
       const shellEl = document.getElementById('consoleShell');
       const frame = document.getElementById('gameFrame');
-      const toastEl = document.getElementById('toast');
-      const shellStatusText = document.getElementById('shellStatusText');
-      const activeGlyphBadge = document.getElementById('activeGlyphBadge');
+      const pauseOverlay = document.getElementById('pauseOverlay');
+      const toggleShellBtn = document.getElementById('toggleShellBtn');
+      const toggleHapticBtn = document.getElementById('toggleHapticBtn');
 
-      function isTouchDevice() {
+      let paused = false;
+      let focusIdx = 0;
+      let gamepadConnected = false;
+      let activeGamepadIndex = null;
+      let gamepadBlocked = false;
+      let prevGpButtons = [];
+      let prevGpDir = { up: false, down: false, left: false, right: false };
+      const heldActions = new Set();
+
+      // Inject crisp canvas-first 16:9 CSS into every game screen loaded inside the shell iframe
+      const IFRAME_FIT_CSS = `
+        html, body {
+          margin: 0 !important;
+          padding: 0 !important;
+          width: 100vw !important;
+          height: 100vh !important;
+          min-height: 0 !important;
+          overflow: hidden !important;
+          background: #04151f !important;
+        }
+        body > header {
+          position: fixed !important;
+          top: 4px !important;
+          left: 6px !important;
+          right: 6px !important;
+          max-width: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          z-index: 20 !important;
+          pointer-events: none !important;
+          gap: 4px !important;
+          transform: scale(0.84);
+          transform-origin: top left;
+          width: calc((100vw - 12px) / 0.84) !important;
+        }
+        body > header button,
+        body > header a {
+          pointer-events: auto !important;
+        }
+        body > main {
+          position: fixed !important;
+          inset: 0 !important;
+          max-width: none !important;
+          width: 100vw !important;
+          height: 100vh !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          display: block !important;
+        }
+        body > main > div.aspect-video,
+        body > main > div:has(canvas) {
+          position: fixed !important;
+          inset: 0 !important;
+          width: 100vw !important;
+          height: 100vh !important;
+          border: 0 !important;
+          border-radius: 0 !important;
+          box-shadow: none !important;
+          aspect-ratio: auto !important;
+          background: #04151f !important;
+        }
+        canvas#mapCanvas,
+        canvas#arkCanvas,
+        canvas#gameCanvas {
+          position: fixed !important;
+          inset: 0 !important;
+          width: 100vw !important;
+          height: 100vh !important;
+          object-fit: contain !important;
+          z-index: 0 !important;
+          background: #04151f !important;
+        }
+        #toastBanner {
+          z-index: 10 !important;
+          top: 40px !important;
+          transform: translateX(-50%) scale(0.84) !important;
+          transform-origin: top center !important;
+        }
+        /* Hide duplicate on-canvas touch buttons & stage switcher bar inside the Xbox shell */
+        #floatingTouch,
+        body > main > nav[aria-label^="Fases"] {
+          display: none !important;
+        }
+        /* Keep world switcher strip compact and non-blocking on larger frames */
+        nav[aria-label="Mundos"] {
+          top: 42px !important;
+          left: 6px !important;
+          right: 6px !important;
+          z-index: 15 !important;
+          pointer-events: none !important;
+          transform: scale(0.82);
+          transform-origin: top left;
+        }
+        nav[aria-label="Mundos"] button,
+        nav[aria-label="Mundos"] a {
+          pointer-events: auto !important;
+        }
+        /* Compact floating bottom stage bar on Mapa de Mundos */
+        section[aria-label="Detalhes da Fase Selecionada"] {
+          position: fixed !important;
+          bottom: 4px !important;
+          left: 6px !important;
+          right: 6px !important;
+          z-index: 25 !important;
+          display: flex !important;
+          flex-wrap: nowrap !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          gap: 6px !important;
+          padding: 4px 8px !important;
+          border-width: 1px !important;
+          background: rgba(16, 33, 43, 0.9) !important;
+        }
+        section[aria-label="Detalhes da Fase Selecionada"] p#selectedDesc,
+        section[aria-label="Detalhes da Fase Selecionada"] #selectedIconBox,
+        section[aria-label="Detalhes da Fase Selecionada"] #selectedStatusBadge {
+          display: none !important;
+        }
+        section[aria-label="Detalhes da Fase Selecionada"] > div:first-child {
+          flex: 1 1 auto !important;
+          min-width: 0 !important;
+          overflow: hidden !important;
+        }
+        section[aria-label="Detalhes da Fase Selecionada"] > div:last-child {
+          flex: 0 0 auto !important;
+        }
+        section[aria-label="Detalhes da Fase Selecionada"] > div > div {
+          min-width: 0 !important;
+        }
+        section[aria-label="Detalhes da Fase Selecionada"] h2#selectedTitle {
+          font-size: 12px !important;
+          line-height: 1.2 !important;
+          white-space: nowrap !important;
+          overflow: hidden !important;
+          text-overflow: ellipsis !important;
+          max-width: 100% !important;
+        }
+        section[aria-label="Detalhes da Fase Selecionada"] > div {
+          padding: 0 !important;
+          flex-wrap: nowrap !important;
+        }
+        section[aria-label="Detalhes da Fase Selecionada"] button,
+        section[aria-label="Detalhes da Fase Selecionada"] a {
+          padding: 4px 8px !important;
+          min-height: 28px !important;
+          height: 28px !important;
+          font-size: 11px !important;
+          white-space: nowrap !important;
+        }
+        section[aria-label="Detalhes da Fase Selecionada"] button {
+          width: 28px !important;
+          padding: 0 !important;
+        }
+        /* Hide duplicate keyboard control bars across all 5 worlds inside Xbox shell */
+        body > main > section:not([aria-label="Detalhes da Fase Selecionada"]):not([aria-label="Animais por Mundo"]) {
+          display: none !important;
+        }
+        /* Keep Ark Hub world bar compact at bottom */
+        section[aria-label="Animais por Mundo"] {
+          position: fixed !important;
+          bottom: 4px !important;
+          left: 6px !important;
+          right: 6px !important;
+          z-index: 25 !important;
+          padding: 4px 6px !important;
+          max-height: 36vh !important;
+          overflow-y: auto !important;
+          background: rgba(16, 33, 43, 0.9) !important;
+          border-width: 1px !important;
+        }
+        dialog {
+          z-index: 50 !important;
+          max-height: 92vh !important;
+          overflow-y: auto !important;
+        }
+      `;
+
+      function applyIframeFit() {
+        try {
+          const doc = frame.contentDocument;
+          if (!doc || !doc.head) return;
+          if (doc.getElementById('gg-fit-style')) return;
+          const style = doc.createElement('style');
+          style.id = 'gg-fit-style';
+          style.textContent = IFRAME_FIT_CSS;
+          doc.head.appendChild(style);
+        } catch {}
+      }
+
+      function isTouch() {
         return ('ontouchstart' in window) || navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches;
       }
 
-      function showToast(msg, ms = 2200) {
-        toastEl.textContent = msg;
-        toastEl.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), ms);
-      }
-
-      // ===== A5. HAPTICS (Gamepad dual-rumble + trigger-rumble + Mobile vibrate) =====
-      const HAPTIC_TABLE = {
-        tap:     { gp: null,                                   mobile: 10 },
-        item:    { gp: { d: 80,  weak: 0.4, strong: 0.0 },     mobile: 20 },
-        hit:     { gp: { d: 120, weak: 0.5, strong: 0.4 },     mobile: 40 },
-        damage:  { gp: { d: 220, weak: 0.6, strong: 0.9 },     mobile: 80 },
-        boss:    { gp: { d: 400, weak: 1.0, strong: 1.0 },     mobile: [60, 40, 120] },
-        victory: { gp: { d: 300, weak: 0.5, strong: 0.3 },     mobile: [40, 60, 40] },
-        lowhp:   { gp: { d: 100, weak: 0.0, strong: 0.4 },     mobile: 30 }
-      };
-
       function getActiveGamepad() {
-        const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-        if (activeGamepadIndex !== null && pads[activeGamepadIndex]) return pads[activeGamepadIndex];
-        for (const p of pads) if (p) return p;
+        if (gamepadBlocked || !navigator.getGamepads) return null;
+        try {
+          const pads = navigator.getGamepads() || [];
+          if (activeGamepadIndex !== null && pads[activeGamepadIndex]) return pads[activeGamepadIndex];
+          for (const p of pads) if (p) return p;
+        } catch {
+          gamepadBlocked = true;
+        }
         return null;
       }
 
-      function getHapticScale() {
-        if (settings.haptics === 'off') return 0;
-        if (settings.haptics === 'soft') return 0.6;
-        return 1.0;
-      }
-
-      function stopAllHaptics() {
+      function stopHaptics() {
         try { if (navigator.vibrate) navigator.vibrate(0); } catch {}
         const pad = getActiveGamepad();
         if (pad && pad.vibrationActuator && pad.vibrationActuator.reset) {
@@ -953,9 +703,9 @@
         }
       }
 
-      function triggerHaptic(kind) {
-        const scale = getHapticScale();
-        if (scale === 0) return;
+      function vibrate(kind) {
+        const scale = settings.haptics === 'off' ? 0 : (settings.haptics === 'soft' ? 0.6 : 1.0);
+        if (!scale) return;
         const spec = HAPTIC_TABLE[kind];
         if (!spec) return;
         const pad = getActiveGamepad();
@@ -966,707 +716,268 @@
             weakMagnitude: Math.min(1, spec.gp.weak * scale),
             strongMagnitude: Math.min(1, spec.gp.strong * scale)
           }).catch(() => {});
-          if (kind === 'boss' && pad.vibrationActuator.playEffect) {
-            pad.vibrationActuator.playEffect('trigger-rumble', {
-              startDelay: 0,
-              duration: 180,
-              leftTrigger: 0.7 * scale,
-              rightTrigger: 0.7 * scale
-            }).catch(() => {});
-          }
           return;
         }
-        if (isTouchDevice() && navigator.vibrate && spec.mobile) {
+        if (isTouch() && navigator.vibrate && spec.mobile) {
           try {
-            if (Array.isArray(spec.mobile)) {
-              navigator.vibrate(spec.mobile.map((v, i) => (i % 2 === 0 ? Math.round(v * scale) : v)));
-            } else {
-              navigator.vibrate(Math.round(spec.mobile * scale));
-            }
+            navigator.vibrate(Array.isArray(spec.mobile)
+              ? spec.mobile.map((v, i) => (i % 2 === 0 ? Math.round(v * scale) : v))
+              : Math.round(spec.mobile * scale));
           } catch {}
         }
       }
 
-      function updateHapticSupportUI() {
-        const pad = getActiveGamepad();
-        const hasGpRumble = !!(pad && pad.vibrationActuator);
-        const hasMobileVibe = typeof navigator.vibrate === 'function' && isTouchDevice();
-        const el = document.getElementById('hapticSupportText');
-        if (hasGpRumble) el.textContent = 'Controle (Dual-Rumble)';
-        else if (hasMobileVibe) el.textContent = 'Celular (Vibrate API)';
-        else el.textContent = 'Indisponível neste navegador';
-      }
-
-      // ===== A3. SHELL LAYOUT (Portrait / Landscape / PC Fullscreen / Gamepad Hide) =====
-      function updateShellLayout() {
-        const isPortrait = window.innerHeight > window.innerWidth;
-        const showShell = !gamepadConnected && (isTouchDevice() || settings.pcShell);
+      function updateLayout() {
+        const showShell = !gamepadConnected && (isTouch() || settings.pcShell);
+        const portrait = window.innerHeight > window.innerWidth;
         shellEl.classList.remove('mode-fullscreen', 'mode-landscape', 'mode-portrait');
         if (!showShell) shellEl.classList.add('mode-fullscreen');
-        else if (isPortrait) shellEl.classList.add('mode-portrait');
-        else shellEl.classList.add('mode-landscape');
-
-        shellEl.classList.toggle('quality-light', settings.quality === 'light');
-        document.getElementById('togglePcShellBtn').textContent = settings.pcShell ? 'Ligada' : 'Desligada';
-        document.getElementById('qualitySelect').value = settings.quality;
-        document.getElementById('hapticSelect').value = settings.haptics;
-        document.getElementById('deadzoneRange').value = settings.deadzone;
-        document.getElementById('deadzoneVal').textContent = settings.deadzone.toFixed(2).replace('.', ',');
-        document.getElementById('gamepadInfoText').textContent = gamepadConnected ? (getActiveGamepad()?.id || 'Conectado') : 'Nenhum';
-        updateGlyphUI();
-        updateHapticSupportUI();
+        else shellEl.classList.add(portrait ? 'mode-portrait' : 'mode-landscape');
+        toggleShellBtn.textContent = 'Carcaça: ' + (settings.pcShell ? 'Ligada' : 'Desligada');
+        const hMap = { off: 'Desligada', soft: 'Suave', strong: 'Forte' };
+        toggleHapticBtn.textContent = 'Vibração: ' + (hMap[settings.haptics] || 'Suave');
       }
 
-      function updateGlyphUI() {
-        const mode = gamepadConnected ? 'XBOX' : (lastInputType === 'touch' ? 'TOQUE' : 'TECLADO');
-        shellStatusText.textContent = mode;
-        activeGlyphBadge.textContent = gamepadConnected ? 'MENU' : (lastInputType === 'touch' ? 'TOQUE' : 'ESC');
-        const hints = document.querySelectorAll('[data-glyph-hint]');
-        hints.forEach((h) => {
-          if (gamepadConnected) h.textContent = 'D-Pad mover • A confirmar • B voltar';
-          else if (lastInputType === 'touch') h.textContent = 'Toque para navegar';
-          else h.textContent = 'Setas/WASD mover • Enter confirmar • Esc voltar';
-        });
-      }
-
-      // ===== DISPATCH KEYBOARD EVENTS INTO ACTIVE GAME IFRAME =====
-      function sendKeyToGame(type, key, code) {
+      function sendKey(type, key, code) {
         try {
           const cw = frame.contentWindow;
           if (!cw) return;
-          const ev = new cw.KeyboardEvent(type, { key, code, bubbles: true, cancelable: true });
-          cw.dispatchEvent(ev);
-          if (cw.document) cw.document.dispatchEvent(new cw.KeyboardEvent(type, { key, code, bubbles: true, cancelable: true }));
+          cw.dispatchEvent(new cw.KeyboardEvent(type, { key, code, bubbles: true, cancelable: true }));
         } catch {}
       }
 
-      const DIR_KEYS = {
-        up:    { key: 'ArrowUp',    code: 'ArrowUp' },
-        down:  { key: 'ArrowDown',  code: 'ArrowDown' },
-        left:  { key: 'ArrowLeft',  code: 'ArrowLeft' },
-        right: { key: 'ArrowRight', code: 'ArrowRight' }
-      };
+      function releaseAll() {
+        for (const a of Array.from(heldActions)) onActionUp(a);
+      }
 
-      const heldActions = new Set();
+      function setPaused(next) {
+        paused = next;
+        stopHaptics();
+        releaseAll();
+        pauseOverlay.classList.toggle('hidden', !paused);
+        if (paused) {
+          focusIdx = 0;
+          updateFocus();
+        } else {
+          try { frame.contentWindow?.focus(); } catch {}
+        }
+      }
 
-      function handleActionDown(action) {
-        triggerHaptic('tap');
-        if (activeModal !== 'playing') {
-          if (action === 'up' || action === 'left') moveMenuFocus(-1);
-          if (action === 'down' || action === 'right') moveMenuFocus(1);
-          if (action === 'a') activateFocusedMenuItem();
-          if (action === 'b') handleBackAction();
-          if (action === 'lb') cycleConfigTab(-1);
-          if (action === 'rb') cycleConfigTab(1);
-          if (action === 'pause' && activeModal === 'pause') closeOverlaysToPlaying();
-          return;
-        }
-        if (action === 'pause') { openPause(); return; }
-        if (action === 'view') {
-          loadGameRoute('/mapa-mundos/MapaDeMundos.html');
-          showToast('Mapa de Mundos');
-          return;
-        }
-        if (DIR_KEYS[action]) {
-          if (!heldActions.has(action)) {
-            heldActions.add(action);
-            sendKeyToGame('keydown', DIR_KEYS[action].key, DIR_KEYS[action].code);
+      function getMenuItems() {
+        return Array.from(pauseOverlay.querySelectorAll('[data-gp-item]'));
+      }
+      function updateFocus() {
+        const items = getMenuItems();
+        items.forEach((el, i) => el.classList.toggle('gp-focus', i === focusIdx));
+      }
+
+      function sendGpAction(action, down) {
+        try {
+          if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage({ type: 'noe-gp-action', action, down: !!down }, '*');
           }
-          return;
-        }
-        const bind = settings.bindings[action];
-        if (bind && !heldActions.has(action)) {
-          heldActions.add(action);
-          sendKeyToGame('keydown', bind.key, bind.code);
-        }
+        } catch {}
       }
 
-      function handleActionUp(action) {
+      function onActionDown(action) {
+        vibrate('tap');
+        unlockIframeAudio();
+        if (paused) {
+          const items = getMenuItems();
+          if (action === 'up' || action === 'left') { focusIdx = (focusIdx - 1 + items.length) % items.length; updateFocus(); }
+          else if (action === 'down' || action === 'right') { focusIdx = (focusIdx + 1) % items.length; updateFocus(); }
+          else if (action === 'a') items[focusIdx]?.click();
+          else if (action === 'b' || action === 'pause') setPaused(false);
+          return;
+        }
+        if (action === 'pause') { setPaused(true); return; }
+        if (action === 'view') { frame.src = '/mapa-mundos/MapaDeMundos.html'; return; }
+        sendGpAction(action, true);
         if (DIR_KEYS[action]) {
-          if (heldActions.delete(action)) sendKeyToGame('keyup', DIR_KEYS[action].key, DIR_KEYS[action].code);
+          if (!heldActions.has(action)) { heldActions.add(action); sendKey('keydown', DIR_KEYS[action].key, DIR_KEYS[action].code); }
           return;
         }
-        const bind = settings.bindings[action];
-        if (bind && heldActions.delete(action)) sendKeyToGame('keyup', bind.key, bind.code);
+        const b = BINDINGS[action];
+        if (b && !heldActions.has(action)) { heldActions.add(action); sendKey('keydown', b.key, b.code); }
       }
 
-      function releaseAllHeld() {
-        for (const a of Array.from(heldActions)) handleActionUp(a);
+      function onActionUp(action) {
+        sendGpAction(action, false);
+        if (DIR_KEYS[action]) {
+          if (heldActions.delete(action)) sendKey('keyup', DIR_KEYS[action].key, DIR_KEYS[action].code);
+          return;
+        }
+        const b = BINDINGS[action];
+        if (b && heldActions.delete(action)) sendKey('keyup', b.key, b.code);
       }
 
-      // ===== MULTITOUCH BINDING FOR XBOX SHELL BUTTONS =====
+      // Multitouch buttons
       const activePointers = new Map();
       document.querySelectorAll('.xb-btn[data-action]').forEach((btn) => {
         const action = btn.dataset.action;
         btn.addEventListener('pointerdown', (e) => {
           e.preventDefault();
-          lastInputType = 'touch';
-          updateGlyphUI();
           btn.setPointerCapture(e.pointerId);
           btn.classList.add('pressed');
           activePointers.set(e.pointerId, { btn, action });
-          handleActionDown(action);
+          onActionDown(action);
         });
-        const release = (e) => {
+        const rel = (e) => {
           const info = activePointers.get(e.pointerId);
           if (!info) return;
           activePointers.delete(e.pointerId);
           info.btn.classList.remove('pressed');
-          handleActionUp(info.action);
+          onActionUp(info.action);
         };
-        btn.addEventListener('pointerup', release);
-        btn.addEventListener('pointercancel', release);
-        btn.addEventListener('lostpointercapture', release);
+        btn.addEventListener('pointerup', rel);
+        btn.addEventListener('pointercancel', rel);
+        btn.addEventListener('lostpointercapture', rel);
       });
 
-      // Draggable Virtual Left Analog Stick
-      const leftStickEl = document.getElementById('leftStick');
-      const leftNub = leftStickEl.querySelector('.stick-nub');
-      let lsPointer = null;
-      let lsDirs = { up: false, down: false, left: false, right: false };
-      function resetLeftStick() {
-        lsPointer = null;
-        leftStickEl.classList.remove('active');
-        leftNub.style.transform = 'translate(0px, 0px)';
-        Object.keys(lsDirs).forEach((d) => {
-          if (lsDirs[d]) { lsDirs[d] = false; handleActionUp(d); }
-        });
+      // Virtual left analog stick
+      const ls = document.getElementById('leftStick');
+      const lNub = ls.querySelector('.stick-nub');
+      let lsId = null;
+      let lsDir = { up: false, down: false, left: false, right: false };
+      function resetLs() {
+        lsId = null;
+        ls.classList.remove('active');
+        lNub.style.transform = 'translate(0px, 0px)';
+        Object.keys(lsDir).forEach((d) => { if (lsDir[d]) { lsDir[d] = false; onActionUp(d); } });
       }
-      leftStickEl.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        lastInputType = 'touch';
-        updateGlyphUI();
-        lsPointer = e.pointerId;
-        leftStickEl.setPointerCapture(e.pointerId);
-        leftStickEl.classList.add('active');
+      ls.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); lsId = e.pointerId; ls.setPointerCapture(e.pointerId); ls.classList.add('active');
       });
-      leftStickEl.addEventListener('pointermove', (e) => {
-        if (e.pointerId !== lsPointer) return;
-        const r = leftStickEl.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const cy = r.top + r.height / 2;
+      ls.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== lsId) return;
+        const r = ls.getBoundingClientRect();
         const maxR = r.width * 0.34;
-        let dx = e.clientX - cx;
-        let dy = e.clientY - cy;
-        const dist = Math.hypot(dx, dy);
-        if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
-        leftNub.style.transform = `translate(${dx}px, ${dy}px)`;
-        const nx = dx / maxR, ny = dy / maxR;
-        const dz = settings.deadzone;
-        const next = { left: nx < -dz, right: nx > dz, up: ny < -dz, down: ny > dz };
-        Object.keys(next).forEach((d) => {
-          if (next[d] && !lsDirs[d]) { lsDirs[d] = true; handleActionDown(d); }
-          else if (!next[d] && lsDirs[d]) { lsDirs[d] = false; handleActionUp(d); }
-        });
-      });
-      leftStickEl.addEventListener('pointerup', resetLeftStick);
-      leftStickEl.addEventListener('pointercancel', resetLeftStick);
-
-      // Visual feedback for Right Stick
-      const rightStickEl = document.getElementById('rightStick');
-      const rightNub = rightStickEl.querySelector('.stick-nub');
-      let rsPointer = null;
-      rightStickEl.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        rsPointer = e.pointerId;
-        rightStickEl.setPointerCapture(e.pointerId);
-        rightStickEl.classList.add('active');
-      });
-      rightStickEl.addEventListener('pointermove', (e) => {
-        if (e.pointerId !== rsPointer) return;
-        const r = rightStickEl.getBoundingClientRect();
-        const maxR = r.width * 0.32;
         let dx = e.clientX - (r.left + r.width / 2);
         let dy = e.clientY - (r.top + r.height / 2);
         const dist = Math.hypot(dx, dy);
         if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
-        rightNub.style.transform = `translate(${dx}px, ${dy}px)`;
-      });
-      const resetRs = () => { rsPointer = null; rightStickEl.classList.remove('active'); rightNub.style.transform = 'translate(0px, 0px)'; };
-      rightStickEl.addEventListener('pointerup', resetRs);
-      rightStickEl.addEventListener('pointercancel', resetRs);
-
-      // ===== A6–A8. OVERLAYS & NAVIGATION =====
-      function setModal(name) {
-        stopAllHaptics();
-        releaseAllHeld();
-        activeModal = name;
-        ['introOverlay', 'entryOverlay', 'pauseOverlay', 'saveOverlay', 'configOverlay', 'confirmOverlay'].forEach((id) => {
-          document.getElementById(id).classList.toggle('hidden', !id.startsWith(name));
+        lNub.style.transform = `translate(${dx}px, ${dy}px)`;
+        const nx = dx / maxR, ny = dy / maxR, dz = settings.deadzone;
+        const next = { left: nx < -dz, right: nx > dz, up: ny < -dz, down: ny > dz };
+        Object.keys(next).forEach((d) => {
+          if (next[d] && !lsDir[d]) { lsDir[d] = true; onActionDown(d); }
+          else if (!next[d] && lsDir[d]) { lsDir[d] = false; onActionUp(d); }
         });
-        gpFocusIndex = 0;
-        updateMenuFocus();
-        if (name === 'playing') {
-          try { frame.contentWindow?.focus(); } catch {}
-        }
-      }
-
-      function getFocusableItems() {
-        const map = {
-          intro: '#introOverlay [data-gp-item]',
-          entry: '#entryOverlay [data-gp-item]',
-          pause: '#pauseOverlay [data-gp-item]',
-          save: '#saveOverlay [data-gp-item]',
-          config: '#configOverlay [data-gp-item]:not([style*="display:none"])',
-          confirm: '#confirmOverlay [data-gp-item]'
-        };
-        const sel = map[activeModal];
-        if (!sel) return [];
-        return Array.from(document.querySelectorAll(sel)).filter((el) => el.offsetParent !== null);
-      }
-
-      function updateMenuFocus() {
-        document.querySelectorAll('.gp-focus').forEach((el) => el.classList.remove('gp-focus'));
-        const items = getFocusableItems();
-        if (!items.length) return;
-        gpFocusIndex = ((gpFocusIndex % items.length) + items.length) % items.length;
-        items[gpFocusIndex].classList.add('gp-focus');
-        items[gpFocusIndex].scrollIntoView({ block: 'nearest' });
-      }
-
-      function moveMenuFocus(delta) {
-        const items = getFocusableItems();
-        if (!items.length) return;
-        gpFocusIndex = ((gpFocusIndex + delta) % items.length + items.length) % items.length;
-        updateMenuFocus();
-      }
-
-      function activateFocusedMenuItem() {
-        const items = getFocusableItems();
-        const el = items[gpFocusIndex];
-        if (el) el.click();
-      }
-
-      function openPause() {
-        if (activeModal === 'intro' || activeModal === 'entry') return;
-        document.getElementById('sessionBadge').textContent = session.mode === 'account' ? session.name.toUpperCase() : 'CONVIDADO';
-        setModal('pause');
-      }
-
-      function closeOverlaysToPlaying() {
-        setModal('playing');
-      }
-
-      function handleBackAction() {
-        if (activeModal === 'confirm') { setModal('save'); return; }
-        if (activeModal === 'config') { setModal(prevModalBeforeConfig); return; }
-        if (activeModal === 'save') { setModal('pause'); return; }
-        if (activeModal === 'pause') { closeOverlaysToPlaying(); return; }
-        if (activeModal === 'intro') { finishIntro(); return; }
-      }
-
-      function loadGameRoute(url) {
-        currentIframeUrl = url;
-        frame.src = url;
-      }
-
-      // ===== INTRO (4s muted) =====
-      let introTimer = null;
-      let introStart = Date.now();
-      function finishIntro() {
-        clearInterval(introTimer);
-        if (!frame.src) loadGameRoute('/mapa-mundos/MapaDeMundos.html');
-        setModal('entry');
-      }
-      document.getElementById('skipIntroBtn').addEventListener('click', finishIntro);
-      introTimer = setInterval(() => {
-        const pct = Math.min(100, ((Date.now() - introStart) / 4000) * 100);
-        document.getElementById('introBar').style.width = pct + '%';
-        if (pct >= 100) finishIntro();
-      }, 80);
-
-      // Try fullscreen cleanly on first interaction (optional, silently ignored if blocked)
-      let requestedFsOnce = false;
-      function maybeRequestFullscreen() {
-        if (requestedFsOnce) return;
-        requestedFsOnce = true;
-        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-          document.documentElement.requestFullscreen().catch(() => {});
-        }
-      }
-
-      // Entry (Login / Guest)
-      document.getElementById('loginBtn').addEventListener('click', () => {
-        maybeRequestFullscreen();
-        const name = (document.getElementById('loginNameInput').value || '').trim() || 'Filipe';
-        session = { mode: 'account', name };
-        saveJSON(SESSION_KEY, session);
-        showToast(`Bem-vindo, ${name}! Progresso pronto nos 3 slots.`);
-        setModal('playing');
       });
-      document.getElementById('guestBtn').addEventListener('click', () => {
-        maybeRequestFullscreen();
-        session = { mode: 'guest', name: 'Convidado' };
-        saveJSON(SESSION_KEY, session);
-        showToast('Modo convidado: progresso não será salvo nos slots.');
-        setModal('playing');
+      ls.addEventListener('pointerup', resetLs);
+      ls.addEventListener('pointercancel', resetLs);
+
+      // Visual right stick
+      const rs = document.getElementById('rightStick');
+      const rNub = rs.querySelector('.stick-nub');
+      let rsId = null;
+      rs.addEventListener('pointerdown', (e) => { e.preventDefault(); rsId = e.pointerId; rs.setPointerCapture(e.pointerId); rs.classList.add('active'); });
+      rs.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== rsId) return;
+        const r = rs.getBoundingClientRect(), maxR = r.width * 0.32;
+        let dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        const dist = Math.hypot(dx, dy);
+        if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
+        rNub.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+      const resetRs = () => { rsId = null; rs.classList.remove('active'); rNub.style.transform = 'translate(0px, 0px)'; };
+      rs.addEventListener('pointerup', resetRs);
+      rs.addEventListener('pointercancel', resetRs);
+
+      // Pause buttons
+      document.getElementById('pauseFab').addEventListener('click', () => setPaused(!paused));
+      document.getElementById('resumeBtn').addEventListener('click', () => setPaused(false));
+      document.getElementById('goMapBtn').addEventListener('click', () => { frame.src = '/mapa-mundos/MapaDeMundos.html'; setPaused(false); });
+      document.getElementById('goArkBtn').addEventListener('click', () => { frame.src = '/arca-hub/TelaDaArca.html'; setPaused(false); });
+      document.getElementById('restartBtn').addEventListener('click', () => { try { frame.contentWindow?.location.reload(); } catch {} setPaused(false); });
+      toggleShellBtn.addEventListener('click', () => { settings.pcShell = !settings.pcShell; saveSettings(); updateLayout(); });
+      toggleHapticBtn.addEventListener('click', () => {
+        const order = ['off', 'soft', 'strong'];
+        settings.haptics = order[(order.indexOf(settings.haptics) + 1) % order.length];
+        saveSettings();
+        updateLayout();
+        if (settings.haptics === 'off') stopHaptics();
       });
 
-      // Pause actions
-      document.getElementById('floatingMenuBtn').addEventListener('click', () => {
-        if (activeModal === 'playing') openPause();
-        else handleBackAction();
-      });
-      document.getElementById('resumeBtn').addEventListener('click', closeOverlaysToPlaying);
-      document.getElementById('openSaveBtn').addEventListener('click', () => { renderSaveSlots(); setModal('save'); });
-      document.getElementById('closeSaveBtn').addEventListener('click', () => setModal('pause'));
-      document.getElementById('openConfigBtn').addEventListener('click', () => { prevModalBeforeConfig = 'pause'; renderRemapList(); setModal('config'); });
-      document.getElementById('closeConfigBtn').addEventListener('click', () => setModal(prevModalBeforeConfig));
-      document.getElementById('restartStageBtn').addEventListener('click', () => {
-        frame.contentWindow?.location.reload();
-        setModal('playing');
-      });
-      document.getElementById('goMapBtn').addEventListener('click', () => {
-        loadGameRoute('/mapa-mundos/MapaDeMundos.html');
-        setModal('playing');
-      });
-      document.getElementById('goArkBtn').addEventListener('click', () => {
-        loadGameRoute('/arca-hub/TelaDaArca.html');
-        setModal('playing');
-      });
-      document.getElementById('saveReturnBtn').addEventListener('click', () => {
-        if (session.mode === 'account') saveToSlot(0, true);
-        loadGameRoute('/mapa-mundos/MapaDeMundos.html');
-        setModal('entry');
-      });
-      document.getElementById('saveExitBtn').addEventListener('click', () => {
-        if (session.mode === 'account') saveToSlot(0, true);
-        stopAllHaptics();
-        showToast(session.mode === 'account' ? 'Progresso salvo. Até breve!' : 'Sessão encerrada (modo convidado).');
-        setModal('entry');
-      });
-
-      // ===== A7. SAVE SLOTS (3 SLOTS) =====
-      function getSlots() {
-        const arr = loadJSON(SLOTS_KEY, [null, null, null]);
-        return [arr[0] || null, arr[1] || null, arr[2] || null];
-      }
-      function saveToSlot(idx, silent = false) {
-        if (session.mode !== 'account') {
-          if (!silent) showToast('Faça login para salvar nos slots.');
-          return;
-        }
-        const progress = loadJSON(GAME_PROGRESS_KEY, { completed: [] });
-        const slots = getSlots();
-        const completedCount = Array.isArray(progress.completed) ? progress.completed.length : 0;
-        slots[idx] = {
-          account: session.name,
-          updatedAt: new Date().toLocaleString('pt-BR'),
-          completedCount,
-          route: frame.contentWindow?.location?.pathname || currentIframeUrl,
-          progress
-        };
-        saveJSON(SLOTS_KEY, slots);
-        if (!silent) {
-          triggerHaptic('item');
-          showToast(`Salvo no Slot ${idx + 1}!`);
-          renderSaveSlots();
-        }
-      }
-      function askConfirm(msg, onOk) {
-        document.getElementById('confirmMessage').textContent = msg;
-        confirmCallback = onOk;
-        setModal('confirm');
-      }
-      document.getElementById('confirmCancelBtn').addEventListener('click', () => { confirmCallback = null; setModal('save'); });
-      document.getElementById('confirmOkBtn').addEventListener('click', () => {
-        const fn = confirmCallback;
-        confirmCallback = null;
-        if (fn) fn();
-        setModal('save');
-      });
-
-      function renderSaveSlots() {
-        const container = document.getElementById('saveSlotsContainer');
-        const note = document.getElementById('saveModeNote');
-        const isAccount = session.mode === 'account';
-        note.textContent = isAccount
-          ? `Conta ativa: ${session.name} — 3 slots disponíveis.`
-          : 'Modo convidado: faça login para salvar nos slots.';
-        const slots = getSlots();
-        container.innerHTML = '';
-        slots.forEach((slot, i) => {
-          const card = document.createElement('div');
-          card.className = 'slot-card';
-          const info = document.createElement('div');
-          info.innerHTML = slot
-            ? `<strong>Slot ${i + 1}</strong> — ${slot.completedCount}/25 animais<br><span style="font-size:12px;color:#b4c2b4;">${slot.account} • ${slot.updatedAt}</span>`
-            : `<strong>Slot ${i + 1}</strong> — <span style="color:#b4c2b4;">Vazio</span>`;
-          const actions = document.createElement('div');
-          actions.style.display = 'flex';
-          actions.style.gap = '6px';
-
-          const saveBtn = document.createElement('button');
-          saveBtn.type = 'button';
-          saveBtn.className = 'ui-btn primary';
-          saveBtn.textContent = 'Salvar';
-          saveBtn.setAttribute('data-gp-item', '');
-          saveBtn.disabled = !isAccount;
-          saveBtn.style.opacity = isAccount ? '1' : '0.45';
-          saveBtn.addEventListener('click', () => {
-            if (slot) askConfirm(`Sobrescrever o Slot ${i + 1} (${slot.completedCount}/25 animais)?`, () => saveToSlot(i));
-            else saveToSlot(i);
-          });
-          actions.appendChild(saveBtn);
-
-          if (slot) {
-            const loadBtn = document.createElement('button');
-            loadBtn.type = 'button';
-            loadBtn.className = 'ui-btn';
-            loadBtn.textContent = 'Carregar';
-            loadBtn.setAttribute('data-gp-item', '');
-            loadBtn.addEventListener('click', () => {
-              saveJSON(GAME_PROGRESS_KEY, slot.progress || { completed: [] });
-              loadGameRoute(slot.route || '/mapa-mundos/MapaDeMundos.html');
-              showToast(`Slot ${i + 1} carregado!`);
-              setModal('playing');
-            });
-            actions.appendChild(loadBtn);
-          }
-          card.appendChild(info);
-          card.appendChild(actions);
-          container.appendChild(card);
-        });
-      }
-
-      // ===== CONFIG TABS =====
-      const TAB_ORDER = ['graphics', 'controls', 'haptics', 'platform'];
-      function selectTab(name) {
-        activeTab = name;
-        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
-        document.querySelectorAll('.tab-panel').forEach((p) => { p.style.display = p.id === 'tab-' + name ? 'flex' : 'none'; });
-        gpFocusIndex = 0;
-        updateMenuFocus();
-      }
-      function cycleConfigTab(delta) {
-        if (activeModal !== 'config') return;
-        const idx = TAB_ORDER.indexOf(activeTab);
-        selectTab(TAB_ORDER[(idx + delta + TAB_ORDER.length) % TAB_ORDER.length]);
-      }
-      document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => selectTab(b.dataset.tab)));
-
-      document.getElementById('qualitySelect').addEventListener('change', (e) => {
-        settings.quality = e.target.value;
-        saveJSON(SETTINGS_KEY, settings);
-        updateShellLayout();
-      });
-      document.getElementById('togglePcShellBtn').addEventListener('click', () => {
-        settings.pcShell = !settings.pcShell;
-        saveJSON(SETTINGS_KEY, settings);
-        updateShellLayout();
-      });
-      document.getElementById('fullscreenBtn').addEventListener('click', () => {
-        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-        else document.documentElement.requestFullscreen?.().catch(() => {});
-      });
-      document.getElementById('deadzoneRange').addEventListener('input', (e) => {
-        settings.deadzone = parseFloat(e.target.value);
-        document.getElementById('deadzoneVal').textContent = settings.deadzone.toFixed(2).replace('.', ',');
-        saveJSON(SETTINGS_KEY, settings);
-      });
-      document.getElementById('hapticSelect').addEventListener('change', (e) => {
-        settings.haptics = e.target.value;
-        saveJSON(SETTINGS_KEY, settings);
-        if (settings.haptics === 'off') stopAllHaptics();
-      });
-      document.getElementById('testHapticTapBtn').addEventListener('click', () => triggerHaptic('hit'));
-      document.getElementById('testHapticBossBtn').addEventListener('click', () => triggerHaptic('boss'));
-      document.getElementById('checkUpdateBtn').addEventListener('click', () => {
-        if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.getRegistration().then((reg) => {
-            if (reg) reg.update().catch(() => {});
-          });
-        }
-        showToast(`Você está na versão mais recente: ${APP_VERSION}`, 3000);
-      });
-      document.getElementById('installPwaBtn').addEventListener('click', () => {
-        if (deferredInstallPrompt) {
-          deferredInstallPrompt.prompt();
-          deferredInstallPrompt.userChoice.finally(() => { deferredInstallPrompt = null; });
-        } else {
-          showToast('Use "Adicionar à tela inicial" no menu do navegador.');
-        }
-      });
-
-      function renderRemapList() {
-        const list = document.getElementById('remapList');
-        list.innerHTML = '';
-        ['a', 'b', 'x', 'y', 'pause'].forEach((act) => {
-          const b = settings.bindings[act];
-          const row = document.createElement('div');
-          row.className = 'setting-row';
-          row.style.padding = '6px 10px';
-          const lbl = document.createElement('span');
-          lbl.textContent = b.label;
-          lbl.style.fontSize = '12px';
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'ui-btn';
-          btn.style.minHeight = '36px';
-          btn.style.fontSize = '12px';
-          btn.textContent = listeningAction === act ? 'Pressione tecla ou botão…' : `GP ${b.gp} / ${b.code}`;
-          btn.addEventListener('click', () => {
-            listeningAction = act;
-            renderRemapList();
-            showToast('Pressione uma tecla ou botão do controle…');
-          });
-          row.appendChild(lbl);
-          row.appendChild(btn);
-          list.appendChild(row);
-        });
-      }
-      document.getElementById('resetControlsBtn').addEventListener('click', () => {
-        settings.bindings = JSON.parse(JSON.stringify(DEFAULT_BINDINGS));
-        settings.deadzone = 0.15;
-        saveJSON(SETTINGS_KEY, settings);
-        updateShellLayout();
-        renderRemapList();
-        showToast('Controles restaurados ao padrão.');
-      });
-
-      // Keyboard listener at shell level (Esc pauses / navigates overlays; listens during remap)
+      // Keyboard shortcut (Esc / P)
       window.addEventListener('keydown', (e) => {
-        if (listeningAction) {
-          e.preventDefault();
-          settings.bindings[listeningAction].key = e.key;
-          settings.bindings[listeningAction].code = e.code;
-          saveJSON(SETTINGS_KEY, settings);
-          listeningAction = null;
-          renderRemapList();
-          showToast('Tecla atualizada!');
-          return;
-        }
-        lastInputType = 'keyboard';
-        updateGlyphUI();
-        if (e.code === 'Escape' || e.code === 'KeyP') {
-          if (activeModal === 'playing') { e.preventDefault(); openPause(); return; }
-          if (activeModal !== 'entry' && activeModal !== 'intro') { e.preventDefault(); handleBackAction(); return; }
-        }
-        if (activeModal !== 'playing') {
-          if (e.code === 'ArrowDown' || e.code === 'KeyS') { e.preventDefault(); moveMenuFocus(1); }
-          if (e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); moveMenuFocus(-1); }
-          if (e.code === 'Enter') { e.preventDefault(); activateFocusedMenuItem(); }
-          if (e.code === 'BracketLeft') cycleConfigTab(-1);
-          if (e.code === 'BracketRight') cycleConfigTab(1);
+        if (e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); setPaused(!paused); return; }
+        if (paused) {
+          const items = getMenuItems();
+          if (e.code === 'ArrowDown' || e.code === 'KeyS') { focusIdx = (focusIdx + 1) % items.length; updateFocus(); }
+          if (e.code === 'ArrowUp' || e.code === 'KeyW') { focusIdx = (focusIdx - 1 + items.length) % items.length; updateFocus(); }
+          if (e.code === 'Enter') items[focusIdx]?.click();
         }
       });
-
-      // Intercept Escape/P inside iframe as well
       frame.addEventListener('load', () => {
+        applyIframeFit();
         try {
           frame.contentWindow.addEventListener('keydown', (e) => {
-            if (e.code === 'Escape' || e.code === 'KeyP') {
-              if (activeModal === 'playing') { e.preventDefault(); openPause(); }
-            }
+            if (e.code === 'Escape' || e.code === 'KeyP') { e.preventDefault(); setPaused(!paused); }
           });
         } catch {}
       });
 
-      // ===== A4. GAMEPAD API POLLING (Standard mapping) =====
+      // Gamepad API
       window.addEventListener('gamepadconnected', (e) => {
-        gamepadConnected = true;
-        activeGamepadIndex = e.gamepad.index;
-        lastInputType = 'xbox';
-        updateShellLayout();
-        showToast('Controle conectado — carcaça ocultada.');
+        gamepadConnected = true; activeGamepadIndex = e.gamepad.index; updateLayout();
       });
       window.addEventListener('gamepaddisconnected', (e) => {
         if (activeGamepadIndex === e.gamepad.index) {
           activeGamepadIndex = null;
           gamepadConnected = !!getActiveGamepad();
-          updateShellLayout();
-          if (!gamepadConnected && activeModal === 'playing') {
-            openPause();
-            showToast('Controle desconectado — jogo pausado.');
-          }
+          updateLayout();
+          if (!gamepadConnected && !paused) setPaused(true);
         }
       });
-
       function pollGamepad() {
         const pad = getActiveGamepad();
         if (pad) {
-          if (!gamepadConnected) {
-            gamepadConnected = true;
-            activeGamepadIndex = pad.index;
-            updateShellLayout();
-          }
-          // Check remapping listener
-          if (listeningAction) {
-            const pressedIdx = pad.buttons.findIndex((b, i) => b.pressed && !(prevGpButtons[i]));
-            if (pressedIdx >= 0) {
-              settings.bindings[listeningAction].gp = pressedIdx;
-              saveJSON(SETTINGS_KEY, settings);
-              listeningAction = null;
-              renderRemapList();
-              showToast('Botão do controle atualizado!');
-            }
-          } else {
-            const axX = pad.axes[0] || 0;
-            const axY = pad.axes[1] || 0;
-            const dz = settings.deadzone;
-            const curDir = {
-              up:    pad.buttons[12]?.pressed || axY < -dz,
-              down:  pad.buttons[13]?.pressed || axY > dz,
-              left:  pad.buttons[14]?.pressed || axX < -dz,
-              right: pad.buttons[15]?.pressed || axX > dz
-            };
-            Object.keys(curDir).forEach((d) => {
-              if (curDir[d] && !prevGpDir[d]) { lastInputType = 'xbox'; handleActionDown(d); }
-              else if (!curDir[d] && prevGpDir[d]) handleActionUp(d);
-            });
-            prevGpDir = curDir;
-
-            Object.entries(settings.bindings).forEach(([action, bind]) => {
-              const b = pad.buttons[bind.gp];
-              const isDown = !!(b && b.pressed);
-              const wasDown = !!prevGpButtons[bind.gp];
-              if (isDown && !wasDown) { lastInputType = 'xbox'; handleActionDown(action); }
-              else if (!isDown && wasDown) handleActionUp(action);
-            });
-          }
-          prevGpButtons = pad.buttons.map((b) => !!b.pressed);
+          if (!gamepadConnected) { gamepadConnected = true; activeGamepadIndex = pad.index; updateLayout(); }
+          const axX = pad.axes[0] || 0, axY = pad.axes[1] || 0, dz = settings.deadzone;
+          const curDir = {
+            up:    pad.buttons[12]?.pressed || axY < -dz,
+            down:  pad.buttons[13]?.pressed || axY > dz,
+            left:  pad.buttons[14]?.pressed || axX < -dz,
+            right: pad.buttons[15]?.pressed || axX > dz
+          };
+          Object.keys(curDir).forEach((d) => {
+            if (curDir[d] && !prevGpDir[d]) onActionDown(d);
+            else if (!curDir[d] && prevGpDir[d]) onActionUp(d);
+          });
+          prevGpDir = curDir;
+          Object.entries(BINDINGS).forEach(([a, b]) => {
+            const btn = pad.buttons[b.gp];
+            const down = !!btn && (btn.pressed || (typeof btn.value === 'number' && btn.value > 0.35));
+            const was = !!prevGpButtons[b.gp];
+            if (down && !was) onActionDown(a);
+            else if (!down && was) onActionUp(a);
+          });
+          prevGpButtons = pad.buttons.map((b) => !!(b && (b.pressed || (typeof b.value === 'number' && b.value > 0.35))));
         }
         requestAnimationFrame(pollGamepad);
       }
 
-      // Optional postMessage bridge for in-game haptics events (item, hit, damage, boss, victory, lowhp)
-      window.addEventListener('message', (e) => {
-        if (e.data && e.data.type === 'gileade-haptic' && e.data.event) {
-          triggerHaptic(e.data.event);
-        }
-      });
-
-      // Back button handling ("Toque novamente para sair")
-      window.history.pushState({ gg: true }, '');
-      window.addEventListener('popstate', () => {
-        if (activeModal !== 'playing' && activeModal !== 'entry' && activeModal !== 'intro') {
-          window.history.pushState({ gg: true }, '');
-          handleBackAction();
-          return;
-        }
-        const now = Date.now();
-        if (now < backConfirmUntil) return;
-        backConfirmUntil = now + 2200;
-        window.history.pushState({ gg: true }, '');
-        showToast('Toque novamente para sair');
-      });
-
-      // PWA install hook & SW registration
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-      });
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      function unlockIframeAudio() {
+        try {
+          if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage({ type: 'noe-audio-unlock' }, '*');
+          }
+        } catch {}
       }
+      window.addEventListener('pointerdown', unlockIframeAudio, { passive: true });
+      window.addEventListener('keydown', unlockIframeAudio, { passive: true });
+      window.addEventListener('touchstart', unlockIframeAudio, { passive: true });
 
-      // Layout resize / orientation handling
-      window.addEventListener('resize', updateShellLayout);
-      window.addEventListener('orientationchange', updateShellLayout);
-      window.addEventListener('visibilitychange', () => { if (document.hidden) stopAllHaptics(); });
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'gileade-haptic' && e.data.event) vibrate(e.data.event);
+      });
+      window.addEventListener('resize', updateLayout);
+      window.addEventListener('orientationchange', updateLayout);
+      window.addEventListener('blur', releaseAll);
+      window.addEventListener('visibilitychange', () => { if (document.hidden) { stopHaptics(); releaseAll(); } });
 
-      // Boot
-      updateShellLayout();
+      updateLayout();
       requestAnimationFrame(pollGamepad);
     })();
   </script>

@@ -65,6 +65,12 @@ for (const [routePath, relativeFile] of Object.entries(ROUTES)) {
   }
 }
 
+for (const code of ['1-S', '2-S', '3-S', '4-S', '5-S']) {
+  app.get(`/sub-fase/${code}`, (_req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'substage.html'));
+  });
+}
+
 app.use((_req, res) => {
   res.redirect('/');
 });

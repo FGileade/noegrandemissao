@@ -149,8 +149,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       box-shadow: inset 0 2px 0 rgba(255, 219, 170, 0.3), 0 4px 0 #251105;
     }
   </style>
+  <script src="/game_core.js"></script>
 </head>
-<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-dark-surface text-dark-on-surface min-h-screen flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-screen===min-h-screen">
 
   <!-- Top Game HUD Header -->
   <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-xs">
@@ -588,7 +589,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             { x: 420, y: GROUND_Y - 48, minX: 320, maxX: 640, vx: 2.0, stun: 0 },
             { x: 1300, y: GROUND_Y - 48, minX: 1120, maxX: 1440, vx: 2.2, stun: 0 }
           ],
-          boss: { x: 1760, y: GROUND_Y - 96, minX: 1560, maxX: 1920, vx: 2.4, hp: 3, maxHp: 3, stun: 0, calmed: false },
+          boss: { x: 1760, y: GROUND_Y - 96, w: 100, h: 92, minX: 1560, maxX: 1920, vx: 2.4, hp: 3, maxHp: 3, stun: 0, calmed: false },
+          arenaMechs: [{ x: 1560, y: 280, w: 40, h: 42, shape: 'bell', icon: '🔔', label: 'SINO 1', color: '#0284C7', done: false }, { x: 1890, y: 280, w: 40, h: 42, shape: 'bell', icon: '🔔', label: 'SINO 2', color: '#0284C7', done: false }],
           animalPos: { x: 2050, y: 350 - 58 },
           props: [{ x: 180, y: GROUND_Y - 70 }, { x: 1020, y: GROUND_Y - 70 }, { x: 2160, y: GROUND_Y - 70 }]
         }
@@ -648,7 +650,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const st = STAGES[idx];
         st.switches.forEach(sw => { sw.active = false; });
         st.platforms.forEach(pl => { if (pl.isBridge) pl.active = false; });
-        st.enemies.forEach(en => { en.stun = 0; });
+        st.enemies.forEach(en => { en.stun = 0; en.removed = false; });
         if (st.boss) { st.boss.hp = st.boss.maxHp; st.boss.calmed = false; st.boss.stun = 0; }
 
         player = { x: 80, y: GROUND_Y - 64, vx: 0, vy: 0, w: 42, h: 60, onGround: false, dir: 1, crouch: false, staffTimer: 0, dashTimer: 0, anim: 0 };
@@ -743,14 +745,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
 
         st.enemies.forEach(en => {
+          if (en.removed) return;
           if (Math.abs(reachX - en.x) < 62 && Math.abs(player.y - en.y) < 64) {
-            en.stun = 90;
-            en.x += player.dir * 32;
+            en.removed = true;
             playTone(320, 0.1);
             spawnBurst(en.x + 20, en.y + 20, '#93C5FD');
           }
         });
 
+        if (st.arenaMechs && st.boss && !st.boss.calmed) {
+          st.arenaMechs.forEach(m => {
+            if (!m.done && Math.abs(reachX - (m.x + 20)) < 68 && Math.abs(player.y - m.y) < 90) {
+              m.done = true; st.boss.stun = 120; hitBoss();
+              if (window.NoeCore) { NoeCore.sfx('mech'); NoeCore.haptic('boss'); NoeCore.triggerHitstop(4); }
+              toast(st.boss.calmed ? 'Águia Gigante acalmada! Resgate o Condor!' : 'Sino do vento ativado!');
+            }
+          });
+        }
         if (st.boss && !st.boss.calmed) {
           if (Math.abs(reachX - st.boss.x) < 88 && Math.abs(player.y - st.boss.y) < 90) {
             hitBoss();
@@ -835,20 +846,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (player.staffTimer > 0) player.staffTimer--;
         if (player.dashTimer > 0) player.dashTimer--;
 
-        const moveSpeed = player.dashTimer > 0 ? 7.2 : (player.crouch ? 2.0 : 4.2);
-        if (keys['ArrowLeft'] || keys['KeyA']) { player.vx = -moveSpeed; player.dir = -1; }
-        else if (keys['ArrowRight'] || keys['KeyD']) { player.vx = moveSpeed; player.dir = 1; }
-        else { player.vx *= 0.72; }
+        const m3Dir = (keys['ArrowLeft'] || keys['KeyA']) ? -1 : ((keys['ArrowRight'] || keys['KeyD']) ? 1 : 0);
+        if (m3Dir !== 0) player.dir = m3Dir;
+        if (player.dashTimer > 0) player.vx = player.dir * 7.2;
+        else if (window.NoeCore) player.vx = NoeCore.stepHorizontal(player.vx, m3Dir, { onGround: player.onGround, maxSpeed: player.crouch ? 2.1 : 4.1, running: !!(keys['ShiftLeft'] || keys['ShiftRight']) });
+        else player.vx = m3Dir * 4.2;
 
         // Wind zones
         st.winds.forEach(wz => {
           if (player.x + player.w > wz.x && player.x < wz.x + wz.w && player.y + player.h > wz.y && player.dashTimer <= 0) {
-            player.vx += wz.dir * 1.4;
+            player.vx += wz.dir * 0.45;
           }
         });
 
         player.crouch = !!(keys['ArrowDown'] || keys['KeyS']);
-        player.vy += 0.58;
+        const m3JumpHeld = !!(keys['Space'] || keys['ArrowUp'] || keys['KeyW']);
+        const m3JumpJust = m3JumpHeld && !player._prevJump;
+        player._prevJump = m3JumpHeld;
+        if (window.NoeCore) {
+          player._jc = player._jc || { coyote: 0, buffer: 0, vy: player.vy };
+          player._jc.vy = player.vy;
+          if (NoeCore.updateJumpState(player._jc, player.onGround, m3JumpHeld, m3JumpJust, 0.56, -12.8, { maxFall: 13.5 })) { player.onGround = false; playTone(520, 0.08); }
+          player.vy = player._jc.vy;
+        } else {
+          player.vy += 0.58;
+        }
         player.x = Math.max(10, Math.min(WORLD_W - player.w - 10, player.x + player.vx));
         player.y += player.vy;
 
@@ -897,12 +919,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             }
           });
           st.enemies.forEach(en => {
+            if (en.removed) return;
             if (Math.abs(s.x - (en.x + 20)) < 32 && Math.abs(s.y - (en.y + 20)) < 32) {
-              en.stun = 90;
+              en.removed = true;
               s.life = 0;
               spawnBurst(en.x + 20, en.y + 20, '#93C5FD');
             }
           });
+          if (st.arenaMechs && st.boss && !st.boss.calmed) {
+            st.arenaMechs.forEach(m => {
+              if (!m.done && Math.abs(s.x - (m.x + 20)) < 38 && Math.abs(s.y - (m.y + 20)) < 38) {
+                m.done = true; s.life = 0; st.boss.stun = 120; hitBoss();
+                if (window.NoeCore) { NoeCore.sfx('mech'); NoeCore.haptic('boss'); NoeCore.triggerHitstop(4); }
+              }
+            });
+          }
           if (st.boss && !st.boss.calmed && Math.abs(s.x - (st.boss.x + 42)) < 48 && Math.abs(s.y - (st.boss.y + 42)) < 48) {
             s.life = 0;
             hitBoss();
@@ -912,26 +943,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         // Enemies
         st.enemies.forEach(en => {
+          if (en.removed) return;
           if (en.stun > 0) { en.stun--; return; }
           en.x += en.vx;
           if (en.x <= en.minX || en.x >= en.maxX) en.vx *= -1;
+          if (window.NoeCore && NoeCore.isStomp(player, { x: en.x, y: en.y, w: 54, h: 48 }, player.vy)) {
+            en.removed = true;
+            spawnBurst(en.x + 24, en.y + 20, '#93C5FD');
+            NoeCore.bouncePlayer(player, !!(keys['Space'] || keys['ArrowUp'] || keys['KeyW']));
+            return;
+          }
           if (Math.abs(player.x - en.x) < 34 && Math.abs(player.y - en.y) < 42) hurtPlayer();
         });
 
         // Boss
         if (st.boss && !st.boss.calmed) {
-          if (st.boss.stun > 0) st.boss.stun--;
-          else {
-            st.boss.x += st.boss.vx;
-            if (st.boss.x <= st.boss.minX || st.boss.x >= st.boss.maxX) st.boss.vx *= -1;
-            if (Math.abs(player.x - st.boss.x) < 54 && Math.abs(player.y - st.boss.y) < 64) hurtPlayer();
+          if (window.NoeCore) {
+            NoeCore.updateBossFSM(st.boss, tick);
+            if (st.boss.stun <= 0 && Math.abs(player.x - st.boss.x) < 54 && Math.abs(player.y - st.boss.y) < 64) hurtPlayer();
+          } else {
+            if (st.boss.stun > 0) st.boss.stun--;
+            else { st.boss.x += st.boss.vx; if (st.boss.x <= st.boss.minX || st.boss.x >= st.boss.maxX) st.boss.vx *= -1; }
           }
         }
 
         // Collectibles
         grains.forEach(g => {
           if (!g.got && Math.abs(player.x + 20 - g.x) < 28 && Math.abs(player.y + 30 - g.y) < 32) {
-            g.got = true; playTone(740, 0.06); syncHUD();
+            g.got = true; if (soundEnabled && window.NoeCore) NoeCore.sfx('wheat'); syncHUD();
           }
         });
         scrolls.forEach(sc => {
@@ -1110,32 +1149,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         // Enemies
         const m3OpKey = st.code === '3-1' ? 'ave_territorial' : st.code === '3-2' ? 'morcego' : st.code === '3-3' ? 'cobra' : st.code === '3-4' ? 'abelhas' : 'morcego';
         st.enemies.forEach(en => {
+          if (en.removed) return;
           const im = imgs[st.enemySprite];
           const enState = en.stun > 0 ? 'stunned' : (Math.floor(tick * 0.14) % 2 === 0 ? 'idle' : 'move');
           ctx.save();
           if (en.stun > 0) ctx.globalAlpha = 0.72;
-          if (!drawOpSheet3(m3OpKey, enState, en.x, en.y, 54, 48, en.vx < 0)) {
+          if (!drawOpSheet3(m3OpKey, enState, en.x, en.y, 54, 48, en.vx < 0) && !OP_ATLAS_3[m3OpKey]) {
             if (im && im.complete && im.naturalWidth > 0) ctx.drawImage(im, en.x, en.y, 52, 48);
           }
           ctx.restore();
         });
 
         // Boss
-        if (st.boss) {
+        if (st.arenaMechs && st.boss && !st.boss.calmed && window.NoeCore) {
+          st.arenaMechs.forEach(m => NoeCore.drawArenaMech(ctx, m, tick));
+        }
+        if (st.boss && !st.boss.calmed) {
           const b = st.boss;
           const im = imgs[st.enemySprite];
           const bState = b.calmed || b.stun > 0 ? 'stunned' : (Math.abs(b.vx) > 2.2 ? 'attack' : (Math.floor(tick * 0.16) % 2 === 0 ? 'idle' : 'move'));
           ctx.save();
           if (b.calmed) ctx.globalAlpha = 0.6;
-          if (!drawOpSheet3('chefe_aguia_gigante', bState, b.x, b.y, 100, 92, b.vx < 0)) {
-            if (im && im.complete && im.naturalWidth > 0) ctx.drawImage(im, b.x, b.y, 96, 92);
-          }
+          drawOpSheet3('chefe_aguia_gigante', bState, b.x, b.y, 100, 92, b.vx < 0);
           ctx.restore();
           if (!b.calmed) {
-            ctx.fillStyle = '#1E293B';
-            ctx.fillRect(b.x + 12, b.y - 14, 72, 8);
-            ctx.fillStyle = '#EF4444';
-            ctx.fillRect(b.x + 12, b.y - 14, (72 * b.hp) / b.maxHp, 8);
+            if (window.NoeCore) NoeCore.drawBossTelegraph(ctx, b, tick);
           }
         }
 
@@ -1188,11 +1226,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         keys[e.code] = true;
         if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
           e.preventDefault();
-          if (player.onGround) { player.vy = -12.6; playTone(520, 0.08); }
+          // jump handled via NoeCore coyote/buffer inside update
         }
         if (e.code === 'KeyE') useStaff();
         if (e.code === 'KeyQ') throwStone();
-        if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { player.dashTimer = 14; playTone(400, 0.06); }
+        if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { player.dashTimer = 14; if (soundEnabled && window.NoeCore) NoeCore.sfx('dash'); }
         if (e.code >= 'Digit1' && e.code <= 'Digit5') initStage(Number(e.code.replace('Digit', '')) - 1);
       });
       window.addEventListener('keyup', e => { keys[e.code] = false; });

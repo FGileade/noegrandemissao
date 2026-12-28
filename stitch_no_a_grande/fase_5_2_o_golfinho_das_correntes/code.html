@@ -149,8 +149,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       box-shadow: inset 0 2px 0 rgba(255, 219, 170, 0.3), 0 4px 0 #251105;
     }
   </style>
+  <script src="/game_core.js"></script>
 </head>
-<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-dark-surface text-dark-on-surface min-h-screen flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-screen===min-h-screen">
 
   <!-- Top Game HUD Header -->
   <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-xs">
@@ -736,17 +737,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
 
         st.enemies.forEach(en => {
+          if (en.removed) return;
           if (Math.abs(reachX - en.x) < 68 && Math.abs(player.y - en.y) < 68) {
-            en.stun = 95;
-            en.x += player.dir * 26;
-            playTone(460, 0.08);
+            en.removed = true;
+            if (soundEnabled && window.NoeCore) NoeCore.sfx('stomp');
           }
         });
 
         if (st.boss && !st.boss.calmed && Math.abs(reachX - st.boss.x) < 110 && Math.abs(player.y - st.boss.y) < 92) {
           if (st.boss.stun <= 0) {
             st.boss.hp--; st.boss.stun = 42;
-            playTone(500, 0.12);
+            if (soundEnabled && window.NoeCore) NoeCore.sfx('bossHit');
             if (st.boss.hp <= 0) {
               st.boss.calmed = true;
               document.getElementById('toastBanner').textContent = 'Tubarão Gigante acalmado! Resgate a Baleia!';
@@ -786,8 +787,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (keys['ArrowUp'] || keys['KeyW']) ay = -1;
         if (keys['ArrowDown'] || keys['KeyS']) ay = 1;
 
-        player.vx = player.vx * 0.8 + ax * spd * 0.28;
-        player.vy = player.vy * 0.8 + ay * spd * 0.28;
+        if (window.NoeCore) {
+          const sw = NoeCore.stepSwim(player.vx, player.vy, ax, ay, 3.8, player.dashTimer > 0);
+          player.vx = sw.vx; player.vy = sw.vy;
+        } else {
+          player.vx = player.vx * 0.8 + ax * spd * 0.28;
+          player.vy = player.vy * 0.8 + ay * spd * 0.28;
+        }
 
         // Ocean currents
         st.currents.forEach(cur => {
@@ -813,7 +819,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         // Collectibles
         grains.forEach(g => {
           if (!g.got && Math.abs(player.x + 20 - g.x) < 32 && Math.abs(player.y + 28 - g.y) < 34) {
-            g.got = true; playTone(680, 0.05); updateHUD();
+            g.got = true; if (soundEnabled && window.NoeCore) NoeCore.sfx('wheat'); updateHUD();
           }
         });
         scrolls.forEach(s => {
@@ -830,13 +836,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const s = stones[i];
           s.x += s.vx; s.life--;
           st.enemies.forEach(en => {
+            if (en.removed) return;
             if (Math.abs(s.x - (en.x + en.w / 2)) < 40 && Math.abs(s.y - (en.y + en.h / 2)) < 40) {
-              en.stun = 95; s.life = 0; playTone(440, 0.08);
+              en.removed = true; s.life = 0; playTone(440, 0.08);
             }
           });
           if (st.boss && !st.boss.calmed && Math.abs(s.x - (st.boss.x + st.boss.w / 2)) < 85 && Math.abs(s.y - (st.boss.y + st.boss.h / 2)) < 55) {
             if (st.boss.stun <= 0) {
-              st.boss.hp--; st.boss.stun = 42; s.life = 0; playTone(500, 0.12);
+              st.boss.hp--; st.boss.stun = 42; s.life = 0; if (soundEnabled && window.NoeCore) NoeCore.sfx('bossHit');
               if (st.boss.hp <= 0) {
                 st.boss.calmed = true;
                 document.getElementById('toastBanner').textContent = 'Tubarão Gigante acalmado! Resgate a Baleia!';
@@ -848,11 +855,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         // Enemies
         st.enemies.forEach(en => {
+          if (en.removed) return;
           if (en.stun > 0) { en.stun--; return; }
           en.x += en.vx;
           en.y += en.vy;
           if (en.x < en.minX || en.x > en.maxX) en.vx *= -1;
           if (en.y < en.minY || en.y > en.maxY) en.vy *= -1;
+          if (window.NoeCore && NoeCore.isStomp(player, en, player.vy)) {
+            en.removed = true;
+            NoeCore.bouncePlayer(player, !!(keys['Space'] || keys['ArrowUp'] || keys['KeyW']));
+            return;
+          }
           if (Math.abs(player.x + player.w / 2 - (en.x + en.w / 2)) < (player.w + en.w) * 0.36 &&
               Math.abs(player.y + player.h / 2 - (en.y + en.h / 2)) < (player.h + en.h) * 0.36) {
             hurtPlayer();
@@ -876,6 +889,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         // Rescue touch check
+        if (st.code === '5-2' && window.NoeCore && Math.hypot((player.x + 20) - 1163, (player.y + 28) - 141) < 44) {
+          NoeCore.discoverSecret('5-S');
+          NoeCore.showSecretOverlay('5-S', '/sub-fase/5-S', '/mapa-mundos/MapaDeMundos.html');
+          won = true;
+          return;
+        }
         if (Math.abs(player.x - st.animalPos.x) < 46 && Math.abs(player.y - st.animalPos.y) < 46) {
           const allLeversDone = st.puzzles.filter(p => p.type === 'lever').every(p => p.done);
           if (allLeversDone && (!st.boss || st.boss.calmed)) triggerWin();
@@ -1015,10 +1034,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         // Target Animal
         const bob = Math.sin(tick * 0.08) * 5;
+        if (st.code === '5-2' && window.NoeCore) NoeCore.drawSecretPortal(ctx, { x: 1140, y: 118, w: 46, h: 46, code: '5-S' }, tick);
         drawM5Atlas(st.animalSprite, st.animalPos.x, st.animalPos.y + bob, st.animalPos.w, st.animalPos.h);
 
         // Enemies
         st.enemies.forEach(en => {
+          if (en.removed) return;
           const state = en.stun > 0 ? 'stunned' : (Math.floor(tick / 14) % 2 === 0 ? 'move' : 'idle');
           const flip = en.vx < 0;
           if (!drawOp5(en.kind, state, en.x, en.y, en.w, en.h, flip)) {
@@ -1032,7 +1053,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
 
         // Boss (5-5)
-        if (st.boss) {
+        if (st.boss && !st.boss.calmed) {
           const b = st.boss;
           const state = b.calmed ? 'stunned' : (b.stun > 0 ? 'stunned' : (Math.floor(tick / 12) % 2 === 0 ? 'move' : 'attack'));
           drawOp5(b.kind, state, b.x, b.y, b.w, b.h, b.vx < 0);
@@ -1126,7 +1147,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (e.code === 'KeyE') useStaff();
         if (e.code === 'KeyQ') throwStone();
         if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'Space') {
-          player.dashTimer = 14; playTone(400, 0.06);
+          player.dashTimer = 14; if (soundEnabled && window.NoeCore) NoeCore.sfx('dash');
         }
         if (e.code >= 'Digit1' && e.code <= 'Digit5') initStage(Number(e.code.replace('Digit', '')) - 1);
       });

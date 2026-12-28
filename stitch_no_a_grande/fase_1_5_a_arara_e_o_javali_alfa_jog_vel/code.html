@@ -154,8 +154,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       touch-action: none;
     }
   </style>
+  <script src="/game_core.js"></script>
 </head>
-<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-dark-surface text-dark-on-surface min-h-screen flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-screen===min-h-screen">
 
   <!-- Top Game Shell & Status Header -->
   <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-sm">
@@ -163,7 +164,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
       <span class="material-symbols-outlined text-light-secondary-container" aria-hidden="true">park</span>
       <h1 id="stageTitleText" data-design-text-token="headline-md" class="font-headline text-headline-md text-gold tracking-wide">
-        FASE 1-1 — O TUCANO PERDIDO
+        FASE 1-5 — A ARARA E O JAVALI ALFA
       </h1>
     </div>
 
@@ -387,6 +388,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </dialog>
 
+  <script>window.__m1CustomActive = true;</script>
   <script data-stitch-original-script="9642fbee6767551a===../../images/sprites/fase1_sprites.png|||922487b0edf210a7===../../images/sprites/noah_atlas.png|||919ac6e5504a7d34===../../uploads/w1_f1_tucano-299c09.png|||36ae89946bce6f97===../../uploads/w1_f1_elemento_02-66ccb2.png|||67b8bd8611658b3e===../../uploads/w1_f1_elemento_03-cec372.png|||e6ea9d9ebdf70da1===../../uploads/w1_f1_elemento_04-c22df0.png|||26b1f41f031388e5===../../uploads/w1_f1_elemento_05-551d04.png|||e1f559281d4b3a01===../../uploads/w1_f1_elemento_06-3e6ddd.png|||43447ddb309dadfe===../../images/sprites/oponentes_mundo1_transparent.png|||7f84e0c145aceda8===../../images/sprites/noah_actions_transparent.png|||d156555dfad27cbb===../../images/sprites/collectibles_arca_transparent.png|||f24ae6e394d08b05===../../images/sprites/tamandua_mundo1_transparent.png">
     (function () {
       const canvas = document.getElementById('gameCanvas');
@@ -409,12 +411,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Individual HD Pixel Art sprites for Fase 1-1 (uploaded assets)
       const F1_SPRITE_PATHS = {
-        tucano:      '/stitch_no_a_grande/w1_f1_tucano_299c09.png/screen.png',
-        spider:      '/stitch_no_a_grande/w1_f1_elemento_02_66ccb2.png/screen.png',
-        caterpillar: '/stitch_no_a_grande/w1_f1_elemento_03_cec372.png/screen.png',
-        ground:      '/stitch_no_a_grande/w1_f1_elemento_04_c22df0.png/screen.png',
-        branch:      '/stitch_no_a_grande/w1_f1_elemento_05_551d04.png/screen.png',
-        web:         '/stitch_no_a_grande/w1_f1_elemento_06_3e6ddd.png/screen.png'
+        tucano: '/stitch_no_a_grande/w1_f1_tucano_299c09.png/screen.png',
+        ground: '/stitch_no_a_grande/w1_f1_elemento_04_c22df0.png/screen.png',
+        branch: '/stitch_no_a_grande/w1_f1_elemento_05_551d04.png/screen.png'
       };
       const f1Sprites = {};
       Object.entries(F1_SPRITE_PATHS).forEach(([key, src]) => {
@@ -488,17 +487,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const COLLECTIBLES_ATLAS = {
         grain:     { x: 15,  y: 25,  w: 221, h: 232 },
         scroll:    { x: 266, y: 25,  w: 231, h: 232 },
-        leaf:      { x: 557, y: 51,  w: 165, h: 201 },
+        leaf:      { x: 551, y: 45,  w: 193, h: 207 },
         fruit:     { x: 808, y: 46,  w: 181, h: 200 },
         altar_off: { x: 51,  y: 511, w: 154, h: 293 },
-        altar_on:  { x: 302, y: 511, w: 164, h: 293 }
+        altar_on:  { x: 302, y: 511, w: 164, h: 293 },
+        ark_dry:   { x: 563, y: 378, w: 411, h: 268 },
+        ark_water: { x: 568, y: 742, w: 400, h: 252 }
       };
       function drawCollectible1(key, dx, dy, dw, dh) {
         if (!collectiblesReady) return false;
         const fr = COLLECTIBLES_ATLAS[key];
         if (!fr) return false;
         ctx.save();
-        ctx.imageSmoothingEnabled = false;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(collectiblesImg, fr.x, fr.y, fr.w, fr.h, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
         ctx.restore();
         return true;
@@ -519,7 +521,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const fr = TAMANDUA_ATLAS[key];
         if (!fr) return false;
         ctx.save();
-        ctx.imageSmoothingEnabled = false;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
         if (flipX) {
           ctx.translate(Math.round(dx + dw), Math.round(dy));
           ctx.scale(-1, 1);
@@ -548,48 +551,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       };
 
       const SPRITES = {
-        noahWalk: [
-          { x: 16, y: 24, w: 70, h: 79 },
-          { x: 105, y: 24, w: 71, h: 79 },
-          { x: 193, y: 24, w: 73, h: 79 },
-          { x: 284, y: 24, w: 69, h: 79 },
-          { x: 373, y: 24, w: 68, h: 79 },
-          { x: 462, y: 24, w: 68, h: 79 },
-          { x: 552, y: 24, w: 67, h: 79 },
-          { x: 640, y: 24, w: 68, h: 79 }
-        ],
-        noahIdle: [
-          { x: 16, y: 142, w: 68, h: 83 },
-          { x: 105, y: 142, w: 68, h: 83 }
-        ],
-        noahCrouch: { x: 189, y: 154, w: 73, h: 72 },
-        noahJump:   { x: 277, y: 135, w: 71, h: 77 },
-        noahApex:   { x: 363, y: 127, w: 73, h: 70 },
-        noahFall:   { x: 451, y: 142, w: 71, h: 77 },
-        noahLand:   { x: 538, y: 157, w: 74, h: 69 },
-        noahPush:   { x: 625, y: 151, w: 83, h: 75 },
-        tucano: [
-          { x: 16, y: 272, w: 66, h: 53 },
-          { x: 100, y: 259, w: 71, h: 62 }
-        ],
-        macaco: [
-          { x: 192, y: 271, w: 64, h: 57 },
-          { x: 273, y: 268, w: 64, h: 59 }
-        ],
-        onca: [
-          { x: 361, y: 262, w: 71, h: 68 },
-          { x: 449, y: 262, w: 89, h: 65 }
-        ],
-        vine:        { x: 564, y: 249, w: 27, h: 83 },
-        log:         { x: 622, y: 277, w: 89, h: 40 },
-        grassCenter: { x: 10, y: 386, w: 77, h: 64 },
-        grassLeft:   { x: 102, y: 384, w: 57, h: 66 },
-        grassRight:  { x: 187, y: 383, w: 54, h: 67 },
-        stone:       { x: 260, y: 400, w: 65, h: 39 },
-        water:       { x: 339, y: 404, w: 79, h: 43 },
-        branch:      { x: 430, y: 392, w: 86, h: 54 },
-        sign:        { x: 532, y: 383, w: 53, h: 65 },
-        arkGate:     { x: 597, y: 355, w: 115, h: 106 }
+        stone:   { x: 260, y: 400, w: 65, h: 39 },
+        water:   { x: 339, y: 404, w: 79, h: 43 },
+        sign:    { x: 532, y: 383, w: 53, h: 65 },
+        arkGate: { x: 597, y: 355, w: 115, h: 106 }
       };
 
       // Audio (Web Audio API retro SFX)
@@ -611,34 +576,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           osc.stop(audioCtx.currentTime + duration);
         } catch (e) {}
       }
-      function sfxJump() { playTone(380, 0.12, 'square', 0.05); setTimeout(() => playTone(520, 0.1, 'square', 0.04), 50); }
-      function sfxStaff() { playTone(260, 0.09, 'triangle', 0.07); setTimeout(() => playTone(440, 0.12, 'triangle', 0.06), 45); }
-      function sfxRescue() { playTone(523, 0.12, 'triangle', 0.09); setTimeout(() => playTone(659, 0.12, 'triangle', 0.09), 90); setTimeout(() => playTone(784, 0.22, 'triangle', 0.1), 180); }
-      function sfxVictory() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.24, 'triangle', 0.1), i * 110)); }
-      function sfxSplash() { playTone(180, 0.18, 'sawtooth', 0.05); }
-      function sfxHurt() { playTone(150, 0.16, 'sawtooth', 0.08); setTimeout(() => playTone(110, 0.18, 'sawtooth', 0.07), 70); }
-      function sfxStun() { playTone(600, 0.08, 'triangle', 0.06); }
+      function sfxJump() { if (soundEnabled && window.NoeCore) NoeCore.sfx('jump'); }
+      function sfxStaff() { if (soundEnabled && window.NoeCore) NoeCore.sfx('staff'); }
+      function sfxRescue() { if (soundEnabled && window.NoeCore) NoeCore.sfx('rescue'); }
+      function sfxVictory() { if (soundEnabled && window.NoeCore) NoeCore.sfx('victory'); }
+      function sfxSplash() { if (soundEnabled && window.NoeCore) NoeCore.sfx('splash'); }
+      function sfxHurt() { if (soundEnabled && window.NoeCore) NoeCore.sfx('hurt'); }
+      function sfxStun() { if (soundEnabled && window.NoeCore) NoeCore.sfx('stomp'); }
 
       // Forest ambient flute/harp melody loop
       const FOREST_MELODY = [392, 440, 523.25, 587.33, 523.25, 440, 392, 329.63, 392, 440, 523.25, 659.25, 587.33, 523.25, 440, 392];
       let forestStep = 0;
       let forestMusicTimer = null;
-      function startForestMusic() {
-        if (forestMusicTimer || !soundEnabled) return;
-        forestMusicTimer = setInterval(() => {
-          if (!soundEnabled || victoryShown) return;
-          const note = FOREST_MELODY[forestStep % FOREST_MELODY.length];
-          playTone(note, 0.26, 'sine', 0.025);
-          if (forestStep % 4 === 0) playTone(note * 0.5, 0.4, 'triangle', 0.02);
-          forestStep++;
-        }, 420);
-      }
-      function stopForestMusic() {
-        if (forestMusicTimer) {
-          clearInterval(forestMusicTimer);
-          forestMusicTimer = null;
-        }
-      }
+      function startForestMusic() { if (window.NoeCore) NoeCore.unlockAudio(); }
+      function stopForestMusic() { if (window.NoeCore) NoeCore.stopMusic(); }
       window.addEventListener('pointerdown', startForestMusic, { once: true });
       window.addEventListener('keydown', startForestMusic, { once: true });
 
@@ -878,13 +829,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ];
         wheatItems = buildWheat50();
         scrollItems = [
-          { id: 1, x: 256, y: 342, w: 18, h: 20, collected: false, label: 'Fragmento 1 (Plataforma)' },
+          { id: 1, x: 262, y: 306, w: 18, h: 20, collected: false, label: 'Fragmento 1 (Plataforma)' },
           { id: 2, x: 916, y: GROUND_Y - 28, w: 18, h: 20, collected: false, label: 'Fragmento 2 (Atrás da árvore)' },
-          { id: 3, x: 1122, y: 118, w: 18, h: 20, collected: false, label: 'Fragmento 3 (Ninho do Tucano)' }
+          { id: 3, x: 1132, y: 94, w: 18, h: 20, collected: false, label: 'Fragmento 3 (Ninho do Tucano)' }
         ];
         creationLeaf = { x: 775, y: 198, w: 20, h: 20, collected: false };
         fruitItems = [
-          { x: 910, y: 266, w: 18, h: 18, collected: false }
+          { x: 914, y: 230, w: 18, h: 18, collected: false }
         ];
         stoneTarget = { x: 830, y: 318, w: 28, h: 28, triggered: false };
         checkpoint = { x: 675, y: GROUND_Y - 56, w: 30, h: 56, reached: false };
@@ -897,31 +848,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         showToast('Fase 1-1: Use Cajado (E), Pedra (Q) e Esquiva (Shift) para proteger Noé!', 240);
       }
 
-      function spawnSparkles(cx, cy, color, count = 14) {
-        for (let i = 0; i < count; i++) {
-          const ang = (Math.PI * 2 * i) / count;
+      function spawnSparkles(cx, cy, color, count = 8) {
+        const n = Math.min(count, 8);
+        for (let i = 0; i < n; i++) {
+          const ang = (Math.PI * 2 * i) / n + Math.random() * 0.35;
+          const spd = 0.55 + Math.random() * 0.9;
+          const life = 14 + Math.random() * 6;
           particles.push({
             x: cx, y: cy,
-            vx: Math.cos(ang) * (1.2 + Math.random() * 2.4),
-            vy: Math.sin(ang) * (1.2 + Math.random() * 2.4) - 1,
-            life: 30 + Math.random() * 14,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.35,
+            life,
+            maxLife: life,
             color: color || '#FCD34D'
           });
         }
       }
 
-      function spawnDust(cx, cy) {
-        particles.push({
-          x: cx + (Math.random() - 0.5) * 10,
-          y: cy,
-          vx: (Math.random() - 0.5) * 1.4,
-          vy: -0.6 - Math.random() * 0.8,
-          life: 18,
-          color: '#D9C2B7'
-        });
-      }
+      function spawnDust() {}
 
       function readGamepad() {
+        if (window.parent && window.parent !== window) return { dLeft: false, dRight: false, dUp: false, dDown: false, dAction: false };
         try {
           const pads = navigator.getGamepads ? navigator.getGamepads() : [];
           for (const gp of pads) {
@@ -989,11 +936,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           sfxStaff();
           const tipX = noah.dir === 1 ? noah.x + noah.w + 16 : noah.x - 16;
           spawnSparkles(tipX, noah.y + 28, '#FCD34D', 8);
-          for (const op of opponents) {
+          for (let oi = opponents.length - 1; oi >= 0; oi--) {
+            const op = opponents[oi];
             if (Math.hypot((op.x + op.w / 2) - tipX, (op.y + op.h / 2) - (noah.y + 30)) < 58) {
-              op.stunTimer = 150;
               sfxStun();
-              spawnSparkles(op.x + op.w / 2, op.y + op.h / 2, '#88D982', 10);
+              spawnSparkles(op.x + op.w / 2, op.y + op.h / 2, '#88D982', 14);
+              opponents.splice(oi, 1);
             }
           }
           for (const w of webs) {
@@ -1041,7 +989,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         // Dodge (esquiva): quick dash with brief invulnerability
         if (dodgeJustPressed && noah.dodgeTimer <= 0) {
           noah.dodgeTimer = 16;
-          spawnDust(noah.x + noah.w / 2, noah.y + noah.h);
         }
 
         // Vine check
@@ -1054,37 +1001,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         if (!nearVine) noah.onVine = false;
 
-        // Horizontal movement
-        const speed = noah.dodgeTimer > 0 ? 6.4 : 3.6;
+        // Horizontal movement (smooth acceleration & deceleration)
+        const moveDir = moveLeft ? -1 : (moveRight ? 1 : 0);
+        if (moveDir !== 0 && noah.dodgeTimer <= 0) { noah.dir = moveDir; noah.walkFrame += 0.25; }
         if (noah.dodgeTimer > 0) {
-          noah.vx = noah.dir * speed;
-        } else if (moveLeft) {
-          noah.vx = -speed;
-          noah.dir = -1;
-          noah.walkFrame += 0.25;
-        } else if (moveRight) {
-          noah.vx = speed;
-          noah.dir = 1;
-          noah.walkFrame += 0.25;
+          noah.vx = noah.dir * 6.4;
+        } else if (window.NoeCore) {
+          noah.vx = NoeCore.stepHorizontal(noah.vx, moveDir, { onGround: noah.onGround, maxSpeed: 3.7, running: keys.dodge });
         } else {
-          noah.vx = 0;
+          noah.vx = moveDir * 3.6;
         }
 
-        // Vertical movement
+        // Vertical movement (variable jump + coyote time + jump buffer)
         if (noah.onVine) {
           noah.vx *= 0.65;
           if (moveUp) { noah.vy = -3.1; noah.walkFrame += 0.15; }
           else if (moveDown) { noah.vy = 3.1; noah.walkFrame += 0.15; }
           else noah.vy = 0;
-        } else {
-          if (jumpJustPressed && noah.onGround) {
-            noah.vy = -10.8;
+        } else if (window.NoeCore) {
+          noah._jc = noah._jc || { coyote: 0, buffer: 0, vy: noah.vy };
+          noah._jc.vy = noah.vy;
+          if (NoeCore.updateJumpState(noah._jc, noah.onGround, moveUp, jumpJustPressed, 0.52, -11.2, { maxFall: 12 })) {
             noah.onGround = false;
             sfxJump();
-            spawnDust(noah.x + noah.w / 2, noah.y + noah.h);
           }
-          noah.vy += 0.52;
-          if (noah.vy > 11) noah.vy = 11;
+          noah.vy = noah._jc.vy;
+        } else {
+          if (jumpJustPressed && noah.onGround) { noah.vy = -10.8; noah.onGround = false; sfxJump(); }
+          noah.vy = Math.min(11, noah.vy + 0.52);
         }
 
         // Move X & push log
@@ -1099,12 +1043,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             log.x += noah.vx * 0.78;
             if (log.x + log.w > 1428) log.x = 1428 - log.w;
             noah.x = log.x - noah.w;
-            if (Math.random() < 0.35) spawnDust(log.x + log.w, GROUND_Y - 2);
           } else if (noah.vx < 0) {
             log.x += noah.vx * 0.78;
             if (log.x < RIVER_X + RIVER_W + 20) log.x = RIVER_X + RIVER_W + 20;
             noah.x = log.x + log.w;
-            if (Math.random() < 0.35) spawnDust(log.x, GROUND_Y - 2);
           }
         }
 
@@ -1148,7 +1090,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               }
               if (wasInAir && fallSpeed > 2.2) {
                 noah.landTimer = 8;
-                spawnDust(noah.x + noah.w / 2, noah.y + noah.h);
               }
             }
           }
@@ -1201,11 +1142,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             hit = true;
           }
           if (!hit) {
-            for (const op of opponents) {
+            for (let oi = opponents.length - 1; oi >= 0; oi--) {
+              const op = opponents[oi];
               if (aabb(st, op)) {
-                op.stunTimer = 180; // 3s stun
                 sfxStun();
-                spawnSparkles(op.x + op.w / 2, op.y + op.h / 2, '#FCD34D', 10);
+                spawnSparkles(op.x + op.w / 2, op.y + op.h / 2, '#FCD34D', 14);
+                opponents.splice(oi, 1);
                 hit = true;
                 break;
               }
@@ -1216,8 +1158,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         }
 
-        // Opponents AI (Patrulheiro & Estacionário/Bob)
-        for (const op of opponents) {
+        // Opponents AI (Patrulheiro & Estacionário/Bob) + stomp-to-remove
+        for (let oi = opponents.length - 1; oi >= 0; oi--) {
+          const op = opponents[oi];
           if (op.stunTimer > 0) {
             op.stunTimer--;
             continue;
@@ -1227,6 +1170,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (op.x <= op.minX || op.x + op.w >= op.maxX) op.vx *= -1;
           } else if (op.ai === 'bob') {
             op.y = op.baseY + Math.sin(timeTick * 1.1 + op.phase) * op.amp;
+          }
+          if (window.NoeCore && NoeCore.isStomp(noah, op, noah.vy)) {
+            sfxStun();
+            spawnSparkles(op.x + op.w / 2, op.y + op.h / 2, '#88D982', 14);
+            opponents.splice(oi, 1);
+            NoeCore.bouncePlayer(noah, moveUp);
+            continue;
           }
           if (aabb(noah, op)) {
             damageNoah(op.kind === 'spider' ? 'Aranha! Afaste com o Cajado (E) ou Pedra (Q).' : 'Lagarta espinhosa! Salte por cima ou use o Cajado (E).');
@@ -1238,7 +1188,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (!w.collected && aabb(noah, w)) {
             w.collected = true;
             playTone(720, 0.06, 'sine', 0.04);
-            spawnSparkles(w.x + 6, w.y + 6, '#FCD34D', 5);
             updateHUD();
           }
         }
@@ -1317,7 +1266,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const pt = particles[i];
           pt.x += pt.vx;
           pt.y += pt.vy;
-          pt.vy += 0.08;
+          pt.vx *= 0.92;
+          pt.vy *= 0.92;
           pt.life--;
           if (pt.life <= 0) particles.splice(i, 1);
         }
@@ -1431,69 +1381,107 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           pxRect(RIVER_X, GROUND_Y + 8, RIVER_W, 102, '#1E88C7');
         }
 
-        // Giant Canopy Tree (Tucano's high branches)
-        pxRect(890, 82, 76, 348, '#5C2C10');
-        pxRect(908, 82, 16, 348, '#7C3E18');
-        ctx.fillStyle = '#1E6B27';
-        ctx.beginPath(); ctx.arc(925, 105, 118, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#38A12B';
-        ctx.beginPath(); ctx.arc(1055, 115, 96, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#65C443';
-        ctx.beginPath(); ctx.arc(985, 72, 74, 0, Math.PI * 2); ctx.fill();
+        // Natural HD parallax canopy breathes cleanly behind the branch platforms
 
-        // Ocean & Grand Ark on the right (1410..1680)
-        pxRect(1420, 352, 260, 188, '#2596BE');
-        for (let wx = 1430; wx < 1665; wx += 26) {
-          pxRect(wx + Math.sin(timeTick + wx) * 3, 366, 14, 3, '#90E0EF');
-          pxRect(wx - Math.sin(timeTick + wx) * 2, 386, 12, 3, '#90E0EF');
+        // Ocean horizon & Grand Ark on the right (1440..1680) using HD pixel-art sprite
+        const seaGrad = ctx.createLinearGradient(0, 356, 0, H);
+        seaGrad.addColorStop(0, '#1D8AC0');
+        seaGrad.addColorStop(0.45, '#12669B');
+        seaGrad.addColorStop(1, '#0A3E63');
+        ctx.fillStyle = seaGrad;
+        ctx.fillRect(1446, 356, 234, H - 356);
+        if (spriteReady) {
+          const seaBob = Math.sin(timeTick * 1.3) * 1.5;
+          for (let wx = 1446; wx < 1680; wx += 72) {
+            drawSprite(SPRITES.water, wx, 344 + seaBob, Math.min(72, 1680 - wx), 38);
+          }
         }
-        // Wooden Pier
-        pxRect(1420, GROUND_Y - 4, 150, 12, '#8F4D26');
-        pxRect(1440, GROUND_Y + 8, 10, 44, '#542100');
-        pxRect(1490, GROUND_Y + 8, 10, 44, '#542100');
-        pxRect(1540, GROUND_Y + 8, 10, 44, '#542100');
+        // Subtle water shimmer highlights
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.35)';
+        for (let wx = 1458; wx < 1668; wx += 34) {
+          const ox = Math.sin(timeTick * 1.4 + wx * 0.08) * 3;
+          ctx.fillRect(Math.round(wx + ox), 392, 18, 2);
+          ctx.fillRect(Math.round(wx - ox + 8), 416, 12, 2);
+        }
 
-        // Grand Ark
-        pxRect(1495, 272, 175, 86, '#8F4D26');
-        pxRect(1485, 264, 195, 12, '#542100');
-        pxRect(1520, 228, 122, 38, '#AD653B');
-        pxRect(1512, 220, 136, 10, '#542100');
-        for (let py = 282; py < 350; py += 14) pxRect(1497, py, 171, 2, '#542100');
-        pxRect(1540, 238, 12, 12, '#FCD34D');
-        pxRect(1572, 238, 12, 12, '#FCD34D');
-        pxRect(1604, 238, 12, 12, '#FCD34D');
+        // Grand Ark (HD pixel-art sprite gently bobbing on the ocean)
+        const arkBob = Math.sin(timeTick * 1.1) * 2.2;
+        if (!drawCollectible1('ark_water', 1468, Math.round(244 + arkBob), 208, 132)) {
+          drawCollectible1('ark_dry', 1468, Math.round(244 + arkBob), 208, 132);
+        }
+
+        // Shaded Wooden Pier connecting ground edge to Ark
+        pxRect(1440, GROUND_Y + 6, 9, 44, '#3F1C08');
+        pxRect(1442, GROUND_Y + 6, 3, 44, '#6E3614');
+        pxRect(1494, GROUND_Y + 6, 9, 44, '#3F1C08');
+        pxRect(1496, GROUND_Y + 6, 3, 44, '#6E3614');
+        pxRect(1434, GROUND_Y - 5, 92, 11, '#542100');
+        pxRect(1436, GROUND_Y - 3, 88, 6, '#9B562B');
+        for (let px = 1446; px < 1520; px += 14) pxRect(px, GROUND_Y - 4, 2, 9, '#542100');
       }
 
       function drawTiledGround(x, y, w, h) {
-        pxRect(x, y + 48, w, Math.max(0, h - 48), '#6E3614');
         if (f1Sprites.ground && f1Sprites.ground.ready) {
-          const tileW = 110;
-          const tileH = 64;
-          for (let cx = x; cx < x + w; cx += tileW) {
-            const drawW = Math.min(tileW, (x + w) - cx);
-            const sxW = Math.round((drawW / tileW) * f1Sprites.ground.img.width);
-            ctx.save();
-            ctx.imageSmoothingEnabled = false;
-            ctx.drawImage(f1Sprites.ground.img, 0, 0, sxW, f1Sprites.ground.img.height, Math.round(cx), Math.round(y - 6), Math.round(drawW), tileH);
-            ctx.restore();
+          const img = f1Sprites.ground.img;
+          const sy = 4;
+          const sh = Math.max(1, img.height - 6);
+          const capSrcW = 32;
+          const midSrcX = 31;
+          const midSrcW = Math.max(1, img.width - 62);
+          const tileH = Math.max(66, Math.min(h + 6, 86));
+          const scale = tileH / sh;
+          const capW = Math.round(capSrcW * scale);
+          const midTileW = Math.max(24, Math.round(midSrcW * scale));
+          const dy = Math.round(y - 6);
+          const rx = Math.round(x);
+          const rw = Math.round(w);
+
+          // Rich earth backing underneath so no seam or bright strip ever shows
+          if (h > 22) {
+            pxRect(rx + 6, y + 18, Math.max(0, rw - 12), Math.max(0, h - 18), '#4A220A');
+            for (let ey = dy + tileH - 2; ey < y + h; ey += 10) {
+              pxRect(rx + 6, ey, Math.max(0, rw - 12), 4, '#3B1A06');
+            }
           }
+
+          ctx.save();
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          if (rw <= capW * 2 + 4) {
+            ctx.drawImage(img, 0, sy, img.width, sh, rx, dy, rw, tileH);
+          } else {
+            // Left outer edge cap
+            ctx.drawImage(img, 0, sy, capSrcW, sh, rx, dy, capW, tileH);
+            // Seamless interior tiles (1px overlap prevents sub-pixel slits)
+            const innerEnd = rx + rw - capW;
+            let cx = rx + capW - 1;
+            let tileIdx = 0;
+            while (cx < innerEnd) {
+              const step = Math.min(midTileW - 1, innerEnd - cx);
+              const drawW = step + 1;
+              const sxW = Math.min(midSrcW, Math.max(1, Math.round((drawW / midTileW) * midSrcW)));
+              const dw = Math.ceil(drawW);
+              const dx = Math.round(cx);
+              if (tileIdx % 2 === 1) {
+                ctx.save();
+                ctx.translate(dx + dw, dy);
+                ctx.scale(-1, 1);
+                ctx.drawImage(img, midSrcX + (midSrcW - sxW), sy, sxW, sh, 0, 0, dw, tileH);
+                ctx.restore();
+              } else {
+                ctx.drawImage(img, midSrcX, sy, sxW, sh, dx, dy, dw, tileH);
+              }
+              cx += Math.max(1, step);
+              tileIdx++;
+            }
+            // Right outer edge cap
+            ctx.drawImage(img, img.width - capSrcW, sy, capSrcW, sh, innerEnd, dy, capW, tileH);
+          }
+          ctx.restore();
           return;
         }
-        if (!spriteReady) {
-          pxRect(x, y, w, h, '#6E3614');
-          pxRect(x, y, w, 12, '#38A12B');
-          return;
-        }
-        const tileW = 64;
-        const tileH = 64;
-        drawSprite(SPRITES.grassLeft, x, y - 4, 54, tileH);
-        let cx = x + 50;
-        while (cx < x + w - 54) {
-          const drawW = Math.min(tileW, (x + w - 50) - cx);
-          drawSprite(SPRITES.grassCenter, cx, y - 4, drawW, tileH);
-          cx += drawW;
-        }
-        drawSprite(SPRITES.grassRight, x + w - 54, y - 4, 54, tileH);
+        pxRect(x, y, w, h, '#4A220A');
+        pxRect(x, y, w, 12, '#38A12B');
       }
 
       function drawPlatforms() {
@@ -1505,7 +1493,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               pxRect(p.x, p.y, p.w, p.h, '#788B96');
             }
           } else if (p.type === 'moss' || p.type === 'branch') {
-            if (!drawF1Sprite('branch', p.x - 10, p.y - 14, p.w + 20, 68) && !drawSprite(SPRITES.branch, p.x - 4, p.y - 6, p.w + 8, 56)) {
+            if (!drawF1Sprite('branch', p.x - 10, p.y - 14, p.w + 20, 68)) {
               pxRect(p.x, p.y, p.w, p.h, '#6E3614');
               pxRect(p.x, p.y, p.w, 7, '#42B332');
             }
@@ -1526,8 +1514,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         if (!allRescued) {
-          pxRect(arkGate.x + 18, arkGate.y + 68, arkGate.w - 36, 12, '#6E3614');
-          pxRect(arkGate.x + 20, arkGate.y + 70, arkGate.w - 40, 4, '#AD653B');
           const count = animals.filter(a => a.rescued).length;
           ctx.fillStyle = '#04151F';
           ctx.fillRect(arkGate.x + 24, arkGate.y - 26, arkGate.w - 48, 20);
@@ -1667,17 +1653,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           drawF1Sprite('tucano', bx - 8, footY, dw, dh, false);
           return;
         }
-        const pair = SPRITES[id];
-        if (!pair || !spriteReady) return;
-        const animIdx = Math.floor(timeTick * (id === 'tucano' ? 1.8 : 0.9)) % 2;
-        const spr = pair[animIdx];
-        const baseScale = 0.82 * scale;
-        const dw = Math.round(spr.w * baseScale);
-        const dh = Math.round(spr.h * baseScale);
-        const target = animals.find(a => a.id === id);
-        const footY = target ? (by + target.h - dh) : by;
-        drawSprite(spr, bx, footY, dw, dh, false);
-      }
+        }
 
       function drawAnimals() {
         for (const a of animals) {
@@ -1724,10 +1700,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ctx.fill();
         }
 
-        // Friendly Tamandua cameo near forest entrance
-        const tamFrame = Math.floor(timeTick * 1.2) % 2 === 0 ? 'idle' : 'walk';
-        drawTamandua1(tamFrame, 155, GROUND_Y - 38, 62, 38, false);
-
         // 50 Wheat grains (Grãos de Trigo)
         for (const w of wheatItems) {
           if (w.collected) continue;
@@ -1773,12 +1745,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         }
 
-        // Stone target (alvo de pedra)
-        const tx = Math.round(stoneTarget.x);
-        const ty = Math.round(stoneTarget.y);
-        pxRect(tx, ty, stoneTarget.w, stoneTarget.h, '#5F2803');
-        pxRect(tx + 3, ty + 3, stoneTarget.w - 6, stoneTarget.h - 6, stoneTarget.triggered ? '#1B6D24' : '#8F4D26');
-        pxRect(tx + 8, ty + 8, stoneTarget.w - 16, stoneTarget.h - 16, stoneTarget.triggered ? '#A0F399' : '#FCD34D');
+        // Stone target (alvo de pedra circular)
+        const tcx = Math.round(stoneTarget.x + stoneTarget.w / 2);
+        const tcy = Math.round(stoneTarget.y + stoneTarget.h / 2);
+        ctx.save();
+        ctx.fillStyle = '#3B1A06';
+        ctx.beginPath(); ctx.arc(tcx, tcy, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = stoneTarget.triggered ? '#166534' : '#92400E';
+        ctx.beginPath(); ctx.arc(tcx, tcy, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FEF3C7';
+        ctx.beginPath(); ctx.arc(tcx, tcy, 8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = stoneTarget.triggered ? '#22C55E' : '#DC2626';
+        ctx.beginPath(); ctx.arc(tcx, tcy, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
 
         // Helper branch revealed by stoneTarget
         if (stoneTarget.triggered) {
@@ -1793,7 +1772,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (w.cleared) continue;
           const wx = Math.round(w.x);
           const wy = Math.round(w.y);
-          if (!drawTamandua1('web', wx - 13, wy - 2, 48, 48) && !drawF1Sprite('web', wx - 13, wy - 2, 48, 48)) {
+          if (!drawTamandua1('web', wx - 13, wy - 2, 48, 48)) {
             ctx.strokeStyle = 'rgba(226, 232, 240, 0.85)';
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -1819,49 +1798,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const legPhase = Math.sin(timeTick * 2.4 + op.x * 0.08) * 2;
           const opState = op.stunTimer > 0 ? 'stunned' : (Math.floor(timeTick * 2.5) % 2 === 0 ? 'idle' : 'move');
           if (op.kind === 'caterpillar') {
-            if (drawOpSheet1('lagarta', opState, ox - 8, oy - 4, 50, 28, op.vx < 0)) {
-            } else if (f1Sprites.caterpillar && f1Sprites.caterpillar.ready) {
-              const squash = Math.sin(timeTick * 2.4 + op.x * 0.08) * 2;
-              drawF1Sprite('caterpillar', ox - 8, oy - 4 + squash * 0.5, 50, 28 - squash * 0.5, op.vx < 0);
-            } else {
-              // Pixel Art HD Spiky Caterpillar (Lagarta Espinhosa)
-              pxRect(ox + 2, oy + 11, 10, 10, '#4D7C0F');
-              pxRect(ox + 11, oy + 9, 11, 12, '#65A30D');
-              pxRect(ox + 21, oy + 8, 12, 13, '#84CC16');
-              pxRect(ox + 4, oy + 12, 6, 4, '#A3E635');
-              pxRect(ox + 13, oy + 10, 7, 4, '#BEF264');
-              pxRect(ox + 23, oy + 10, 8, 4, '#BEF264');
-              pxRect(ox + 5, oy + 7, 3, 4, '#FCD34D');
-              pxRect(ox + 15, oy + 5, 3, 4, '#FCD34D');
-              pxRect(ox + 24, oy + 4, 3, 4, '#FCD34D');
-              pxRect(ox + 5, oy + 21 + (legPhase > 0 ? 1 : 0), 3, 3, '#365314');
-              pxRect(ox + 15, oy + 21 + (legPhase < 0 ? 1 : 0), 3, 3, '#365314');
-              pxRect(ox + 25, oy + 21 + (legPhase > 0 ? 1 : 0), 3, 3, '#365314');
-              const eyeX = op.vx >= 0 ? ox + 28 : ox + 3;
-              pxRect(eyeX, oy + 12, 4, 4, '#FFFFFF');
-              pxRect(eyeX + (op.vx >= 0 ? 2 : 0), oy + 13, 2, 2, '#04151F');
-            }
+            drawOpSheet1('lagarta', opState, ox - 8, oy - 4, 50, 28, op.vx < 0);
           } else if (op.kind === 'spider') {
             // Silk thread from canopy
-            pxRect(ox + 13, 120, 2, oy - 120, 'rgba(255,255,255,0.5)');
-            if (drawOpSheet1('aranha', opState, ox - 10, oy - 4, 48, 36, false)) {
-            } else if (f1Sprites.spider && f1Sprites.spider.ready) {
-              drawF1Sprite('spider', ox - 10, oy - 4, 48, 32, false);
-            } else {
-              pxRect(ox - 1, oy + 6 + legPhase, 5, 3, '#581C87');
-              pxRect(ox + 24, oy + 6 - legPhase, 5, 3, '#581C87');
-              pxRect(ox - 2, oy + 12 - legPhase, 6, 3, '#7E22CE');
-              pxRect(ox + 24, oy + 12 + legPhase, 6, 3, '#7E22CE');
-              pxRect(ox, oy + 17 + legPhase, 4, 3, '#581C87');
-              pxRect(ox + 24, oy + 17 - legPhase, 4, 3, '#581C87');
-              pxRect(ox + 5, oy + 3, 18, 13, '#3B0764');
-              pxRect(ox + 7, oy + 5, 14, 7, '#6B21A8');
-              pxRect(ox + 8, oy + 13, 12, 7, '#1E1B4B');
-              pxRect(ox + 9, oy + 15, 3, 3, '#EF4444');
-              pxRect(ox + 16, oy + 15, 3, 3, '#EF4444');
-              pxRect(ox + 11, oy + 20, 2, 3, '#E2E8F0');
-              pxRect(ox + 15, oy + 20, 2, 3, '#E2E8F0');
-            }
+            const silkTop = Math.max((op.minY !== undefined ? op.minY - 22 : oy - 48), 146);
+            if (oy > silkTop) pxRect(ox + 13, silkTop, 1.5, oy - silkTop, 'rgba(226,232,240,0.45)');
+            drawOpSheet1('aranha', opState, ox - 10, oy - 4, 48, 36, false);
           }
           if (op.stunTimer > 0) {
             const starOff = Math.sin(timeTick * 2.5) * 6;
@@ -1891,10 +1833,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function drawParticles() {
+        ctx.save();
         for (const pt of particles) {
+          const a = Math.max(0, Math.min(1, pt.life / (pt.maxLife || 18)));
+          const px = Math.round(pt.x);
+          const py = Math.round(pt.y);
+          ctx.globalAlpha = a * 0.9;
           ctx.fillStyle = pt.color;
-          ctx.fillRect(Math.round(pt.x), Math.round(pt.y), 5, 5);
+          // Delicate fading 4-point star twinkle (no chunky flying squares)
+          ctx.fillRect(px - 1, py - 1, 2, 2);
+          ctx.fillRect(px - 3, py, 6, 1);
+          ctx.fillRect(px, py - 3, 1, 6);
         }
+        ctx.restore();
       }
 
       function loop() {
@@ -1946,7 +1897,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         floatingTouch.classList.remove('hidden');
       }
 
-      resetLevel();
+      if (!window.__m1CustomActive) resetLevel();
       requestAnimationFrame(loop);
     })();
   </script>
@@ -2150,7 +2101,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             { x: 400, y: GROUND_Y - 46, minX: 280, maxX: 620, vx: 1.9, stun: 0 },
             { x: 1220, y: GROUND_Y - 46, minX: 1040, maxX: 1380, vx: 2.1, stun: 0 }
           ],
-          boss: { x: 1740, y: GROUND_Y - 94, minX: 1540, maxX: 1910, vx: 2.4, hp: 3, maxHp: 3, stun: 0, calmed: false },
+          boss: { x: 1740, y: GROUND_Y - 94, w: 100, h: 92, minX: 1540, maxX: 1910, vx: 2.4, hp: 3, maxHp: 3, stun: 0, calmed: false },
+          arenaMechs: [{ x: 1580, y: 270, w: 40, h: 40, shape: 'sack', icon: '🍎', label: 'SACO 1', color: '#B45309', done: false }, { x: 1855, y: 270, w: 40, h: 40, shape: 'sack', icon: '🍎', label: 'SACO 2', color: '#B45309', done: false }],
           animalPos: { x: 2040, y: 345 - 58 },
           props: [{ x: 170, y: GROUND_Y - 76 }, { x: 960, y: GROUND_Y - 76 }, { x: 2160, y: GROUND_Y - 76 }]
         }
@@ -2172,6 +2124,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function initCustomStage(code) {
         activeCode = code;
+        if (window.NoeCore && (typeof NoeCore.isMuted !== "function" || !NoeCore.isMuted())) NoeCore.playMusic(code);
         setSwitcherUI(code);
         if (code === '1-1') {
           window.__m1CustomActive = false;
@@ -2230,11 +2183,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           document.getElementById('toastText').textContent = 'Ponte de madeira liberada!';
         }
         st.enemies.forEach(en => {
+          if (en.removed) return;
           if (Math.abs(reachX - en.x) < 62 && Math.abs(player.y - en.y) < 64) {
-            en.stun = 90;
-            en.x += player.dir * 30;
+            en.removed = true;
           }
         });
+        if (st.arenaMechs && st.boss && !st.boss.calmed) {
+          st.arenaMechs.forEach(m => {
+            if (!m.done && Math.abs(reachX - (m.x + 20)) < 68 && Math.abs(player.y - m.y) < 90) {
+              m.done = true; st.boss.stun = 120; st.boss.hp = Math.max(0, st.boss.hp - 1);
+              if (window.NoeCore) { NoeCore.sfx('mech'); NoeCore.haptic('boss'); NoeCore.triggerHitstop(4); }
+              document.getElementById('toastText').textContent = st.boss.hp <= 0 ? 'Javali Alfa acalmado! Resgate a Arara!' : 'Saco derrubado! Javali atordoado!';
+              if (st.boss.hp <= 0) st.boss.calmed = true;
+            }
+          });
+        }
         if (st.boss && !st.boss.calmed && Math.abs(reachX - st.boss.x) < 90 && Math.abs(player.y - st.boss.y) < 90) {
           if (st.boss.stun <= 0) {
             st.boss.hp--; st.boss.stun = 40;
@@ -2253,17 +2216,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function updateCustom() {
         if (!window.__m1CustomActive || !st || won) return;
+        if (window.NoeCore && NoeCore.consumeHitstop()) return;
         tick++;
         if (invuln > 0) invuln--;
         if (player.staffTimer > 0) player.staffTimer--;
         if (player.dashTimer > 0) player.dashTimer--;
 
-        const spd = player.dashTimer > 0 ? 7.2 : 4.2;
-        if (keys['ArrowLeft'] || keys['KeyA']) { player.vx = -spd; player.dir = -1; }
-        else if (keys['ArrowRight'] || keys['KeyD']) { player.vx = spd; player.dir = 1; }
-        else { player.vx *= 0.72; }
+        const cDir = (keys['ArrowLeft'] || keys['KeyA']) ? -1 : ((keys['ArrowRight'] || keys['KeyD']) ? 1 : 0);
+        if (cDir !== 0) player.dir = cDir;
+        if (player.dashTimer > 0) player.vx = player.dir * 7.2;
+        else if (window.NoeCore) player.vx = NoeCore.stepHorizontal(player.vx, cDir, { onGround: player.onGround, maxSpeed: 4.1, running: !!(keys['ShiftLeft'] || keys['ShiftRight']) });
+        else player.vx = cDir * 4.2;
 
-        player.vy += 0.58;
+        const cJumpHeld = !!(keys['Space'] || keys['ArrowUp'] || keys['KeyW']);
+        const cJumpJust = cJumpHeld && !player._prevJump;
+        player._prevJump = cJumpHeld;
+        if (window.NoeCore) {
+          player._jc = player._jc || { coyote: 0, buffer: 0, vy: player.vy };
+          player._jc.vy = player.vy;
+          if (NoeCore.updateJumpState(player._jc, player.onGround, cJumpHeld, cJumpJust, 0.56, -12.8, { maxFall: 13.5 })) player.onGround = false;
+          player.vy = player._jc.vy;
+        } else {
+          player.vy += 0.58;
+        }
         player.x = Math.max(10, Math.min(WORLD_W - player.w - 10, player.x + player.vx));
         player.y += player.vy;
 
@@ -2283,8 +2258,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         stones.forEach(s => {
           s.x += s.vx; s.y += s.vy; s.vy += 0.22; s.life--;
           st.enemies.forEach(en => {
-            if (Math.abs(s.x - (en.x + 20)) < 32 && Math.abs(s.y - (en.y + 20)) < 32) { en.stun = 90; s.life = 0; }
+            if (en.removed) return;
+            if (Math.abs(s.x - (en.x + 20)) < 32 && Math.abs(s.y - (en.y + 20)) < 32) { en.removed = true; s.life = 0; }
           });
+          if (st.arenaMechs && st.boss && !st.boss.calmed) {
+            st.arenaMechs.forEach(m => {
+              if (!m.done && Math.abs(s.x - (m.x + 20)) < 38 && Math.abs(s.y - (m.y + 20)) < 38) {
+                m.done = true; s.life = 0; st.boss.stun = 120; st.boss.hp = Math.max(0, st.boss.hp - 1);
+                if (window.NoeCore) { NoeCore.sfx('mech'); NoeCore.haptic('boss'); NoeCore.triggerHitstop(4); }
+                document.getElementById('toastText').textContent = st.boss.hp <= 0 ? 'Javali Alfa acalmado! Resgate a Arara!' : 'Saco derrubado! Javali atordoado!';
+                if (st.boss.hp <= 0) st.boss.calmed = true;
+              }
+            });
+          }
           if (st.boss && !st.boss.calmed && Math.abs(s.x - (st.boss.x + 42)) < 48 && Math.abs(s.y - (st.boss.y + 42)) < 48) {
             s.life = 0;
             if (st.boss.stun <= 0) {
@@ -2296,15 +2282,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         stones = stones.filter(s => s.life > 0);
 
         st.enemies.forEach(en => {
+          if (en.removed) return;
           if (en.stun > 0) { en.stun--; return; }
           en.x += en.vx;
           if (en.x <= en.minX || en.x >= en.maxX) en.vx *= -1;
+          if (window.NoeCore && NoeCore.isStomp(player, { x: en.x, y: en.y, w: 54, h: 48 }, player.vy)) {
+            en.removed = true;
+            NoeCore.bouncePlayer(player, !!(keys['Space'] || keys['ArrowUp'] || keys['KeyW']));
+          }
         });
         if (st.boss && !st.boss.calmed) {
-          if (st.boss.stun > 0) st.boss.stun--;
+          if (window.NoeCore) NoeCore.updateBossFSM(st.boss, tick);
           else {
-            st.boss.x += st.boss.vx;
-            if (st.boss.x <= st.boss.minX || st.boss.x >= st.boss.maxX) st.boss.vx *= -1;
+            if (st.boss.stun > 0) st.boss.stun--;
+            else { st.boss.x += st.boss.vx; if (st.boss.x <= st.boss.minX || st.boss.x >= st.boss.maxX) st.boss.vx *= -1; }
           }
         }
         grains.forEach(g => {
@@ -2362,25 +2353,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         const m1OpKey = st.code === '1-2' ? 'morcego' : st.code === '1-3' ? 'cobra' : st.code === '1-4' ? 'abelhas' : 'cobra';
         st.enemies.forEach(en => {
-          const im = m1Imgs[st.enemySprite];
+          if (en.removed) return;
           const enState = en.stun > 0 ? 'stunned' : (Math.floor(tick * 0.14) % 2 === 0 ? 'idle' : 'move');
           ctx.save(); if (en.stun > 0) ctx.globalAlpha = 0.72;
-          if (!drawOpSheet1(m1OpKey, enState, en.x, en.y, 54, 48, en.vx < 0)) {
-            if (im && im.complete && im.naturalWidth > 0) ctx.drawImage(im, en.x, en.y, 52, 48);
-          }
+          drawOpSheet1(m1OpKey, enState, en.x, en.y, 54, 48, en.vx < 0);
           ctx.restore();
         });
-        if (st.boss) {
-          const b = st.boss; const im = m1Imgs[st.enemySprite];
+        if (st.arenaMechs && st.boss && !st.boss.calmed && window.NoeCore) {
+          st.arenaMechs.forEach(m => NoeCore.drawArenaMech(ctx, m, tick));
+        }
+        if (st.boss && !st.boss.calmed) {
+          const b = st.boss;
           const bState = b.calmed || b.stun > 0 ? 'stunned' : (Math.abs(b.vx) > 2.2 ? 'attack' : (Math.floor(tick * 0.16) % 2 === 0 ? 'idle' : 'move'));
           ctx.save(); if (b.calmed) ctx.globalAlpha = 0.6;
-          if (!drawOpSheet1('chefe_javali_alfa', bState, b.x, b.y, 100, 92, b.vx < 0)) {
-            if (im && im.complete && im.naturalWidth > 0) ctx.drawImage(im, b.x, b.y, 96, 92);
-          }
+          drawOpSheet1('chefe_javali_alfa', bState, b.x, b.y, 100, 92, b.vx < 0);
           ctx.restore();
           if (!b.calmed) {
-            ctx.fillStyle = '#1E293B'; ctx.fillRect(b.x + 12, b.y - 14, 72, 8);
-            ctx.fillStyle = '#EF4444'; ctx.fillRect(b.x + 12, b.y - 14, (72 * b.hp) / b.maxHp, 8);
+            if (window.NoeCore) NoeCore.drawBossTelegraph(ctx, b, tick);
           }
         }
         stones.forEach(s => { ctx.fillStyle = '#E2E8F0'; ctx.fillRect(s.x - 5, s.y - 5, 10, 10); });
@@ -2415,7 +2404,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       window.addEventListener('keydown', e => {
         keys[e.code] = true;
         if (!window.__m1CustomActive) return;
-        if ((e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') && player.onGround) { player.vy = -12.6; }
+        // jump handled via NoeCore coyote/buffer inside updateCustom
         if (e.code === 'KeyE') customStaff();
         if (e.code === 'KeyQ') customStone();
         if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') player.dashTimer = 14;

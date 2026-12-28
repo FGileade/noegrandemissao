@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sub-fase Secreta — Noé: A Grande Missão</title>
+  <script src="/game_core.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100vw; height: 100vh; overflow: hidden;
+      background: #04151f; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif;
+    }
+    canvas#gameCanvas {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      object-fit: contain; background: #04151f;
+      image-rendering: pixelated; image-rendering: crisp-edges;
+    }
+    .hud {
+      position: fixed; top: 8px; left: 10px; right: 10px; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      pointer-events: none;
+    }
+    .hud-group { display: flex; align-items: center; gap: 8px; }
+    .plaque {
+      background: rgba(16, 27, 22, 0.88); border: 2px solid #FCD34D;
+      border-radius: 8px; padding: 4px 10px; font-size: 13px; font-weight: 700;
+      color: #FEF08A; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .hud-btn {
+      pointer-events: auto; background: rgba(16, 27, 22, 0.9);
+      border: 2px solid #4ADE80; border-radius: 8px; color: #f8fafc;
+      padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      text-decoration: none;
+    }
+    .hud-btn:hover { background: #107C10; }
+    #winOverlay {
+      position: fixed; inset: 0; z-index: 50; display: none;
+      align-items: center; justify-content: center; background: rgba(4,14,18,0.82);
+    }
+    #winOverlay.show { display: flex; }
+    .win-card {
+      background: #101b16; border: 3px solid #FCD34D; border-radius: 12px;
+      padding: 20px 24px; max-width: 360px; width: 92%; text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .win-card h2 { margin: 4px 0 6px; font-size: 20px; color: #FCD34D; }
+    .win-card p { margin: 0 0 14px; font-size: 13px; color: #e2e8f0; }
+    .win-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .win-btn {
+      padding: 10px 14px; border-radius: 8px; font-weight: 700; font-size: 13px;
+      text-decoration: none; cursor: pointer; border: 2px solid #4ADE80;
+      background: #107C10; color: #fff;
+    }
+    .win-btn.secondary { background: #1f2937; border-color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="hud-group">
+      <div class="plaque" id="stageTitle">★ 1-S</div>
+      <div class="plaque" id="hpText">♥ 3</div>
+      <div class="plaque" id="fragText">✦ 0/3</div>
+      <div class="plaque" id="mechText">⚙ 0/2</div>
+    </div>
+    <div class="hud-group">
+      <button type="button" class="hud-btn" id="btnRestart">↻</button>
+      <a class="hud-btn" href="/mapa-mundos/MapaDeMundos.html">Mapa</a>
+    </div>
+  </div>
+
+  <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+  <div id="winOverlay" role="dialog" aria-modal="true" aria-label="Sub-fase concluída">
+    <div class="win-card">
+      <div style="font-size:32px;">★</div>
+      <h2 id="winTitle">Sub-fase Concluída!</h2>
+      <p id="winDesc">Relíquia recuperada e rota dourada aberta no Mapa.</p>
+      <div class="win-actions">
+        <a id="btnGoBoss" class="win-btn" href="/mapa-mundos/MapaDeMundos.html">Ir ao Chefe</a>
+        <a class="win-btn secondary" href="/mapa-mundos/MapaDeMundos.html">Mapa</a>
+        <button id="btnReplay" type="button" class="win-btn secondary">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const pathMatch = location.pathname.match(/\/sub-fase\/([1-5]-S)/i);
+      const CODE = (params.get('code') || (pathMatch ? pathMatch[1] : '1-S')).toUpperCase();
+
+      const CONFIGS = {
+        '1-S': {
+          title: '1-S · Clareira Oculta', relic: 'Folha Dourada', bossCode: '1-5', bossUrl: '/fase-1-5-arara/Fase1_5Arara.html',
+          bg: '/src/assets/images/bg_mundo1_floresta_1798440410985.jpg',
+          opSheet: '/src/assets/images/oponentes_mundo1_transparent.png',
+          groundColor: '#3f6212', platColor: '#713f12', accent: '#FCD34D', swim: false, isSnow: false, wind: 0,
+          worldW: 2100, opRect: { x: 16, y: 73, w: 136, h: 66 },
+          pits: [{ x: 460, w: 120 }, { x: 960, w: 140 }, { x: 1480, w: 140 }],
+          platforms: [
+            { x: 260, y: 390, w: 140, h: 20 },
+            { x: 430, y: 325, w: 180, h: 20 },
+            { x: 690, y: 365, w: 170, h: 20 },
+            { x: 940, y: 300, w: 180, h: 20, moveX: 50 },
+            { x: 1200, y: 350, w: 160, h: 20 },
+            { x: 1450, y: 310, w: 180, h: 20, isBridge: true },
+            { x: 1710, y: 270, w: 160, h: 20 }
+          ],
+          mechs: [
+            { x: 500, y: 268, w: 38, h: 38, shape: 'sack', icon: '🌿', label: 'RAMO 1', color: '#15803D', done: false },
+            { x: 1255, y: 292, w: 38, h: 38, shape: 'sack', icon: '🌿', label: 'RAMO 2', color: '#15803D', done: false }
+          ],
+          enemies: [
+            { x: 320, y: 420, w: 46, h: 34, minX: 200, maxX: 430, vx: 1.5 },
+            { x: 740, y: 325, w: 46, h: 34, minX: 695, maxX: 830, vx: 1.7 },
+            { x: 1180, y: 420, w: 46, h: 34, minX: 1110, maxX: 1410, vx: 2.0 },
+            { x: 1690, y: 420, w: 46, h: 34, minX: 1630, maxX: 1930, vx: 2.1 }
+          ],
+          checkpointX: 1030, goal: { x: 1900, y: 215 }
+        },
+        '2-S': {
+          title: '2-S · Oásis Esquecido', relic: 'Tâmaras Douradas', bossCode: '2-5', bossUrl: '/fase-2-5-raposa/Fase2_5Raposa.html',
+          bg: '/src/assets/images/bg_mundo2_deserto_1798440410848.jpg',
+          opSheet: '/src/assets/images/oponentes_mundo2_transparent.png',
+          groundColor: '#b45309', platColor: '#92400e', accent: '#FBBF24', swim: false, isSnow: false, wind: 0.14,
+          worldW: 2150, opRect: { x: 20, y: 60, w: 130, h: 80 },
+          pits: [{ x: 420, w: 160 }, { x: 880, w: 180 }, { x: 1390, w: 170 }],
+          platforms: [
+            { x: 240, y: 390, w: 140, h: 20 },
+            { x: 410, y: 335, w: 150, h: 20, moveX: 40 },
+            { x: 640, y: 375, w: 170, h: 20 },
+            { x: 880, y: 325, w: 160, h: 20, moveX: 55 },
+            { x: 1140, y: 355, w: 180, h: 20 },
+            { x: 1380, y: 315, w: 190, h: 20, isBridge: true },
+            { x: 1680, y: 280, w: 180, h: 20 }
+          ],
+          mechs: [
+            { x: 695, y: 320, w: 38, h: 38, shape: 'rect', icon: '◈', label: 'SEL. 1', color: '#D97706', done: false },
+            { x: 1210, y: 298, w: 38, h: 38, shape: 'rect', icon: '◈', label: 'SEL. 2', color: '#D97706', done: false }
+          ],
+          enemies: [
+            { x: 250, y: 420, w: 48, h: 36, minX: 160, maxX: 390, vx: 1.7 },
+            { x: 680, y: 420, w: 48, h: 36, minX: 600, maxX: 840, vx: 1.9 },
+            { x: 1120, y: 420, w: 48, h: 36, minX: 1080, maxX: 1360, vx: 2.1 },
+            { x: 1660, y: 420, w: 48, h: 36, minX: 1580, maxX: 1940, vx: 2.3 }
+          ],
+          checkpointX: 1090, goal: { x: 1950, y: 225 }
+        },
+        '3-S': {
+          title: '3-S · Caverna do Eco', relic: 'Relíquia da Aliança', bossCode: '3-5', bossUrl: '/fase-3-5-condor/Fase3_5Condor.html',
+          bg: '/src/assets/images/bg_mundo3_montanhas_1798440411657.jpg',
+          opSheet: '/src/assets/images/oponentes_mundo3_transparent.png',
+          groundColor: '#475569', platColor: '#334155', accent: '#38BDF8', swim: false, isSnow: false, wind: -0.22,
+          worldW: 2150, opRect: { x: 20, y: 60, w: 130, h: 80 },
+          pits: [{ x: 380, w: 170 }, { x: 840, w: 190 }, { x: 1350, w: 190 }],
+          platforms: [
+            { x: 210, y: 385, w: 130, h: 20 },
+            { x: 380, y: 325, w: 160, h: 20, moveX: 45 },
+            { x: 630, y: 360, w: 150, h: 20 },
+            { x: 850, y: 295, w: 170, h: 20, moveX: 60 },
+            { x: 1120, y: 340, w: 170, h: 20 },
+            { x: 1340, y: 300, w: 210, h: 20, isBridge: true },
+            { x: 1660, y: 255, w: 180, h: 20 }
+          ],
+          mechs: [
+            { x: 685, y: 304, w: 40, h: 40, shape: 'bell', icon: '🔔', label: 'ECO 1', color: '#0284C7', done: false },
+            { x: 1185, y: 282, w: 40, h: 40, shape: 'bell', icon: '🔔', label: 'ECO 2', color: '#0284C7', done: false }
+          ],
+          enemies: [
+            { x: 610, y: 420, w: 48, h: 36, minX: 570, maxX: 800, vx: 1.9 },
+            { x: 1110, y: 420, w: 48, h: 36, minX: 1050, maxX: 1320, vx: 2.2 },
+            { x: 1640, y: 420, w: 48, h: 36, minX: 1570, maxX: 1940, vx: 2.4 }
+          ],
+          checkpointX: 1070, goal: { x: 1940, y: 200 }
+        },
+        '4-S': {
+          title: '4-S · Gruta de Cristal', relic: 'Cristal da Criação', bossCode: '4-5', bossUrl: '/fase-4-5-pinguim/Fase4_5Pinguim.html',
+          bg: '/src/assets/images/bg_mundo4_neve_1798440411515.jpg',
+          opSheet: '/src/assets/images/oponentes_mundo4_transparent.png',
+          groundColor: '#bae6fd', platColor: '#0284c7', accent: '#E0F2FE', swim: false, isSnow: true, wind: -0.18,
+          worldW: 2150, opRect: { x: 20, y: 60, w: 130, h: 80 },
+          pits: [{ x: 440, w: 150 }, { x: 920, w: 170 }, { x: 1420, w: 170 }],
+          platforms: [
+            { x: 240, y: 385, w: 150, h: 20 },
+            { x: 430, y: 325, w: 160, h: 20, moveX: 45 },
+            { x: 670, y: 360, w: 180, h: 20 },
+            { x: 930, y: 300, w: 170, h: 20, moveX: 50 },
+            { x: 1180, y: 345, w: 170, h: 20 },
+            { x: 1410, y: 305, w: 200, h: 20, isBridge: true },
+            { x: 1710, y: 260, w: 170, h: 20 }
+          ],
+          mechs: [
+            { x: 735, y: 304, w: 38, h: 42, shape: 'rect', icon: '🔥', label: 'FOGO 1', color: '#EA580C', done: false },
+            { x: 1245, y: 288, w: 38, h: 42, shape: 'rect', icon: '🔥', label: 'FOGO 2', color: '#EA580C', done: false }
+          ],
+          enemies: [
+            { x: 260, y: 420, w: 48, h: 36, minX: 160, maxX: 410, vx: 1.8 },
+            { x: 710, y: 420, w: 48, h: 36, minX: 620, maxX: 880, vx: 2.0 },
+            { x: 1190, y: 420, w: 48, h: 36, minX: 1110, maxX: 1390, vx: 2.1 },
+            { x: 1700, y: 420, w: 48, h: 36, minX: 1620, maxX: 1940, vx: 2.3 }
+          ],
+          checkpointX: 1110, goal: { x: 1950, y: 205 }
+        },
+        '5-S': {
+          title: '5-S · Jardim Submerso', relic: 'Pérola da Arca', bossCode: '5-5', bossUrl: '/fase-5-5-baleia/Fase5_5Baleia.html',
+          bg: '/src/assets/images/bg_mundo5_oceano_1798440410402.jpg',
+          opSheet: '/src/assets/images/oponentes_mundo5_transparent.png',
+          groundColor: '#0c4a6e', platColor: '#0369a1', accent: '#67E8F9', swim: true, isSnow: false, wind: 0,
+          worldW: 2150, opRect: { x: 20, y: 60, w: 130, h: 80 },
+          pits: [], platforms: [],
+          currents: [
+            { x: 460, y: 120, w: 220, h: 120, vx: 0.35, vy: 0.08 },
+            { x: 960, y: 260, w: 220, h: 130, vx: -0.25, vy: -0.18 },
+            { x: 1460, y: 130, w: 220, h: 140, vx: 0.4, vy: 0.1 }
+          ],
+          mechs: [
+            { x: 640, y: 195, w: 40, h: 40, shape: 'bell', icon: '🫧', label: 'BOLHA 1', color: '#0EA5E9', done: false },
+            { x: 1340, y: 315, w: 40, h: 40, shape: 'bell', icon: '🫧', label: 'BOLHA 2', color: '#0EA5E9', done: false }
+          ],
+          enemies: [
+            { x: 380, y: 240, w: 50, h: 36, minX: 280, maxX: 540, vx: 1.8, vy: 0.6, minY: 130, maxY: 380 },
+            { x: 860, y: 190, w: 50, h: 36, minX: 740, maxX: 1020, vx: 2.0, vy: -0.7, minY: 120, maxY: 390 },
+            { x: 1280, y: 260, w: 50, h: 36, minX: 1180, maxX: 1480, vx: 2.2, vy: 0.6, minY: 120, maxY: 400 },
+            { x: 1700, y: 220, w: 50, h: 36, minX: 1580, maxX: 1920, vx: 2.4, vy: -0.7, minY: 110, maxY: 390 }
+          ],
+          checkpointX: 1040, goal: { x: 1950, y: 240 }
+        }
+      };
+
+      const cfg = CONFIGS[CODE] || CONFIGS['1-S'];
+      const W = 960, H = 540, GROUND_Y = 456;
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+
+      document.title = cfg.title + ' — Noé: A Grande Missão';
+      document.getElementById('stageTitle').textContent = '★ ' + cfg.title;
+      document.getElementById('btnGoBoss').href = cfg.bossUrl;
+      document.getElementById('btnGoBoss').textContent = 'Ir ao Chefe ' + cfg.bossCode;
+
+      const bgImg = new Image(); bgImg.src = cfg.bg;
+      const noahImg = new Image(); noahImg.src = '/src/assets/images/noah_atlas_576x216.png';
+      const opImg = new Image(); opImg.src = cfg.opSheet;
+
+      const keys = {};
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space',' '].includes(e.key)) e.preventDefault();
+        keys[e.code] = true;
+        if (e.code === 'KeyE') useStaff();
+        if (e.code === 'KeyQ') throwStone();
+        if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') player.dashTimer = 14;
+      });
+      window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+      let player, enemies, platforms, mechs, frags, stones, particles, checkpoint, hp, invuln, won, camX, tick, _prevJump;
+
+      function reset() {
+        document.getElementById('winOverlay').classList.remove('show');
+        player = { x: 64, y: cfg.swim ? 260 : GROUND_Y - 60, w: 38, h: 58, vx: 0, vy: 0, dir: 1, onGround: false, staffTimer: 0, dashTimer: 0, lastX: 64, lastY: cfg.swim ? 260 : GROUND_Y - 60, _jc: { coyote: 0, buffer: 0, vy: 0 } };
+        platforms = cfg.platforms.map(p => ({ ...p, baseX: p.x, active: !p.isBridge }));
+        mechs = cfg.mechs.map(m => ({ ...m, done: false }));
+        enemies = cfg.enemies.map(e => ({ ...e, removed: false }));
+        frags = [
+          { x: 480, y: cfg.swim ? 170 : 250, got: false },
+          { x: 1030, y: cfg.swim ? 260 : 225, got: false },
+          { x: 1750, y: cfg.swim ? 170 : 200, got: false }
+        ];
+        stones = []; particles = [];
+        checkpoint = { x: cfg.checkpointX, y: cfg.swim ? 230 : GROUND_Y - 54, reached: false };
+        hp = 3; invuln = 0; won = false; camX = 0; tick = 0; _prevJump = false;
+        updateHUD();
+      }
+
+      function updateHUD() {
+        document.getElementById('hpText').textContent = '♥ ' + hp;
+        document.getElementById('fragText').textContent = '✦ ' + frags.filter(f => f.got).length + '/3';
+        document.getElementById('mechText').textContent = '⚙ ' + mechs.filter(m => m.done).length + '/2';
+      }
+
+      function spawn(x, y, col, n) {
+        for (let i = 0; i < (n || 10); i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 1.2 + Math.random() * 2.8;
+          particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1, life: 22 + Math.random() * 14, col });
+        }
+      }
+
+      function activateMech(m) {
+        if (m.done) return;
+        m.done = true;
+        spawn(m.x + m.w / 2, m.y + m.h / 2, '#FCD34D', 16);
+        NoeCore.sfx('mech'); NoeCore.haptic('item');
+        if (mechs.every(x => x.done)) {
+          platforms.forEach(p => { if (p.isBridge) p.active = true; });
+          NoeCore.sfx('secret');
+        }
+        updateHUD();
+      }
+
+      function useStaff() {
+        if (won || player.staffTimer > 0) return;
+        player.staffTimer = 14;
+        const rx = player.x + player.w / 2 + player.dir * 46;
+        const ry = player.y + player.h / 2;
+        spawn(rx, ry, '#FCD34D', 6);
+        enemies.forEach(en => {
+          if (!en.removed && Math.abs(rx - (en.x + en.w / 2)) < 56 && Math.abs(ry - (en.y + en.h / 2)) < 56) {
+            en.removed = true;
+            spawn(en.x + en.w / 2, en.y + en.h / 2, '#86EFAC', 14);
+            NoeCore.sfx('stomp'); NoeCore.haptic('hit'); NoeCore.triggerHitstop(2);
+          }
+        });
+        mechs.forEach(m => {
+          if (!m.done && Math.abs(rx - (m.x + m.w / 2)) < 62 && Math.abs(ry - (m.y + m.h / 2)) < 62) activateMech(m);
+        });
+      }
+
+      function throwStone() {
+        if (won) return;
+        stones.push({ x: player.x + player.w / 2, y: player.y + 22, vx: player.dir * 8.2, vy: cfg.swim ? 0 : -2.6, life: 60 });
+        NoeCore.sfx('jump');
+      }
+
+      function hurt() {
+        if (invuln > 0 || won) return;
+        hp--; invuln = 75;
+        NoeCore.haptic('damage');
+        if (hp <= 0) {
+          hp = 3;
+          player.x = player.lastX; player.y = player.lastY; player.vx = 0; player.vy = 0;
+        }
+        updateHUD();
+      }
+
+      function win() {
+        if (won) return;
+        won = true;
+        NoeCore.completeSecret(CODE, cfg.bossCode);
+        document.getElementById('winTitle').textContent = cfg.title + ' Concluída!';
+        document.getElementById('winDesc').textContent = cfg.relic + ' coletada e trilha dourada liberada até ' + cfg.bossCode + '!';
+        document.getElementById('winOverlay').classList.add('show');
+      }
+
+      function update() {
+        if (won) return;
+        if (NoeCore.consumeHitstop()) return;
+        tick++;
+        if (invuln > 0) invuln--;
+        if (player.staffTimer > 0) player.staffTimer--;
+        if (player.dashTimer > 0) player.dashTimer--;
+
+        const ax = (keys['ArrowLeft'] || keys['KeyA']) ? -1 : ((keys['ArrowRight'] || keys['KeyD']) ? 1 : 0);
+        const ay = (keys['ArrowUp'] || keys['KeyW']) ? -1 : ((keys['ArrowDown'] || keys['KeyS']) ? 1 : 0);
+        if (ax !== 0) player.dir = ax;
+
+        if (cfg.swim) {
+          const sw = NoeCore.stepSwim(player.vx, player.vy, ax, ay, 3.9, player.dashTimer > 0);
+          player.vx = sw.vx; player.vy = sw.vy;
+          (cfg.currents || []).forEach(c => {
+            if (player.x + player.w > c.x && player.x < c.x + c.w && player.y + player.h > c.y && player.y < c.y + c.h) {
+              player.vx += c.vx; player.vy += c.vy;
+            }
+          });
+          player.x = Math.max(8, Math.min(cfg.worldW - player.w - 8, player.x + player.vx));
+          player.y = Math.max(54, Math.min(GROUND_Y - player.h, player.y + player.vy));
+        } else {
+          if (player.dashTimer > 0) player.vx = player.dir * 7.2;
+          else player.vx = NoeCore.stepHorizontal(player.vx, ax, { onGround: player.onGround, isSnow: cfg.isSnow, maxSpeed: 4.1, running: !!(keys['ShiftLeft'] || keys['ShiftRight']) });
+          if (cfg.wind && player.dashTimer <= 0) player.vx += cfg.wind;
+
+          const jHeld = !!(keys['Space'] || keys['ArrowUp'] || keys['KeyW']);
+          const jJust = jHeld && !_prevJump;
+          _prevJump = jHeld;
+          player._jc.vy = player.vy;
+          if (NoeCore.updateJumpState(player._jc, player.onGround, jHeld, jJust, 0.56, -12.6, { maxFall: 13.5 })) {
+            player.onGround = false;
+            spawn(player.x + player.w / 2, player.y + player.h, '#fef08a', 5);
+          }
+          player.vy = player._jc.vy;
+
+          player.x = Math.max(8, Math.min(cfg.worldW - player.w - 8, player.x + player.vx));
+          player.y += player.vy;
+          player.onGround = false;
+          const overPit = cfg.pits.some(p => player.x + player.w * 0.5 > p.x && player.x + player.w * 0.5 < p.x + p.w);
+          if (!overPit && player.y + player.h >= GROUND_Y && player.vy >= 0) {
+            player.y = GROUND_Y - player.h; player.vy = 0; player.onGround = true;
+          }
+          platforms.forEach(p => {
+            if (p.moveX) p.x = p.baseX + Math.sin(tick * 0.03) * p.moveX;
+            if (!p.active) return;
+            if (player.vy >= 0 && player.x + player.w - 6 > p.x && player.x + 6 < p.x + p.w && player.y + player.h >= p.y && player.y + player.h <= p.y + 18) {
+              player.y = p.y - player.h; player.vy = 0; player.onGround = true;
+            }
+          });
+          if (player.y > H + 40) hurt(), (player.x = player.lastX, player.y = player.lastY, player.vy = 0);
+        }
+
+        stones.forEach(s => {
+          s.x += s.vx; s.y += s.vy; if (!cfg.swim) s.vy += 0.22; s.life--;
+          enemies.forEach(en => {
+            if (!en.removed && Math.abs(s.x - (en.x + en.w / 2)) < 32 && Math.abs(s.y - (en.y + en.h / 2)) < 32) {
+              en.removed = true; s.life = 0; spawn(en.x + en.w / 2, en.y + en.h / 2, '#FCD34D', 14);
+              NoeCore.sfx('stomp'); NoeCore.haptic('hit');
+            }
+          });
+          mechs.forEach(m => {
+            if (!m.done && Math.abs(s.x - (m.x + m.w / 2)) < 34 && Math.abs(s.y - (m.y + m.h / 2)) < 34) {
+              s.life = 0; activateMech(m);
+            }
+          });
+        });
+        stones = stones.filter(s => s.life > 0);
+
+        enemies.forEach(en => {
+          if (en.removed) return;
+          en.x += en.vx; if (en.x < en.minX || en.x > en.maxX) en.vx *= -1;
+          if (cfg.swim && en.vy) { en.y += en.vy; if (en.y < en.minY || en.y > en.maxY) en.vy *= -1; }
+          if (NoeCore.isStomp(player, en, player.vy)) {
+            en.removed = true;
+            spawn(en.x + en.w / 2, en.y + en.h / 2, '#86EFAC', 14);
+            NoeCore.bouncePlayer(player, !!(keys['Space'] || keys['ArrowUp'] || keys['KeyW']));
+            return;
+          }
+          if (Math.abs(player.x + player.w / 2 - (en.x + en.w / 2)) < 34 && Math.abs(player.y + player.h / 2 - (en.y + en.h / 2)) < 36) hurt();
+        });
+
+        if (!checkpoint.reached && Math.abs(player.x - checkpoint.x) < 42 && Math.abs(player.y - checkpoint.y) < 64) {
+          checkpoint.reached = true; player.lastX = checkpoint.x; player.lastY = checkpoint.y - 6;
+          spawn(checkpoint.x + 15, checkpoint.y + 10, '#4ADE80', 16);
+          NoeCore.sfx('mech');
+        }
+
+        frags.forEach(f => {
+          if (!f.got && Math.hypot(player.x + 19 - f.x, player.y + 28 - f.y) < 34) {
+            f.got = true; spawn(f.x, f.y, '#FCD34D', 14); NoeCore.sfx('scroll'); NoeCore.haptic('item'); updateHUD();
+          }
+        });
+
+        particles.forEach(pt => { pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.1; pt.life--; });
+        particles = particles.filter(pt => pt.life > 0);
+
+        if (Math.hypot((player.x + 19) - (cfg.goal.x + 22), (player.y + 28) - (cfg.goal.y + 22)) < 46) win();
+
+        camX = Math.max(0, Math.min(cfg.worldW - W, player.x - W * 0.36));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        // Mirror-tiled HD parallax background
+        if (bgImg.complete && bgImg.naturalWidth > 0) {
+          const dw = W, scroll = -(camX * 0.35) % (dw * 2);
+          for (let x = scroll - dw * 2; x < W + dw; x += dw) {
+            const tile = Math.round((x - scroll) / dw);
+            ctx.save();
+            if (Math.abs(tile) % 2 === 1) { ctx.translate(x + dw, 0); ctx.scale(-1, 1); ctx.drawImage(bgImg, 0, 0, dw, H); }
+            else ctx.drawImage(bgImg, x, 0, dw, H);
+            ctx.restore();
+          }
+        }
+        ctx.fillStyle = 'rgba(6, 18, 28, 0.25)';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.translate(-Math.round(camX), 0);
+
+        // Ground segments
+        if (!cfg.swim) {
+          ctx.fillStyle = cfg.groundColor;
+          let gx = 0;
+          cfg.pits.forEach(p => {
+            ctx.fillRect(gx, GROUND_Y, p.x - gx, H - GROUND_Y);
+            ctx.fillStyle = '#fef08a'; ctx.fillRect(gx, GROUND_Y, p.x - gx, 4); ctx.fillStyle = cfg.groundColor;
+            gx = p.x + p.w;
+          });
+          ctx.fillRect(gx, GROUND_Y, cfg.worldW - gx, H - GROUND_Y);
+          ctx.fillStyle = '#fef08a'; ctx.fillRect(gx, GROUND_Y, cfg.worldW - gx, 4);
+
+          platforms.forEach(p => {
+            if (!p.active) {
+              ctx.strokeStyle = 'rgba(252,211,77,0.45)'; ctx.setLineDash([6, 4]);
+              ctx.strokeRect(p.x, p.y, p.w, p.h); ctx.setLineDash([]);
+              return;
+            }
+            ctx.fillStyle = p.isBridge ? '#F59E0B' : cfg.platColor;
+            ctx.fillRect(p.x, p.y, p.w, p.h);
+            ctx.strokeStyle = '#FEF08A'; ctx.lineWidth = 2; ctx.strokeRect(p.x, p.y, p.w, p.h);
+          });
+        } else {
+          ctx.fillStyle = cfg.groundColor;
+          ctx.fillRect(0, GROUND_Y, cfg.worldW, H - GROUND_Y);
+          (cfg.currents || []).forEach(c => {
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.16)'; ctx.fillRect(c.x, c.y, c.w, c.h);
+            ctx.strokeStyle = 'rgba(186, 230, 253, 0.4)'; ctx.strokeRect(c.x, c.y, c.w, c.h);
+          });
+        }
+
+        // Checkpoint altar
+        ctx.fillStyle = checkpoint.reached ? '#4ADE80' : '#94A3B8';
+        ctx.fillRect(checkpoint.x + 12, checkpoint.y + 18, 6, 36);
+        ctx.beginPath(); ctx.arc(checkpoint.x + 15, checkpoint.y + 14, 10, 0, Math.PI * 2); ctx.fill();
+
+        // Mechanisms
+        mechs.forEach(m => NoeCore.drawArenaMech(ctx, m, tick));
+
+        // Fragments
+        frags.forEach(f => {
+          if (f.got) return;
+          const bob = Math.sin(tick * 0.1 + f.x) * 5;
+          ctx.fillStyle = '#FCD34D'; ctx.font = 'bold 24px system-ui'; ctx.textAlign = 'center';
+          ctx.fillText('✦', f.x, f.y + bob);
+        });
+
+        // Goal Relic
+        NoeCore.drawSecretPortal(ctx, { x: cfg.goal.x, y: cfg.goal.y, w: 48, h: 48, code: cfg.relic.toUpperCase() }, tick);
+
+        // Enemies
+        enemies.forEach(en => {
+          if (en.removed) return;
+          if (opImg.complete && opImg.naturalWidth > 0) {
+            ctx.save();
+            if (en.vx < 0) { ctx.translate(en.x + en.w, en.y); ctx.scale(-1, 1); ctx.drawImage(opImg, cfg.opRect.x, cfg.opRect.y, cfg.opRect.w, cfg.opRect.h, 0, 0, en.w, en.h); }
+            else ctx.drawImage(opImg, cfg.opRect.x, cfg.opRect.y, cfg.opRect.w, cfg.opRect.h, en.x, en.y, en.w, en.h);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = '#EF4444'; ctx.fillRect(en.x, en.y, en.w, en.h);
+          }
+        });
+
+        // Stones
+        ctx.fillStyle = '#FEF08A';
+        stones.forEach(s => { ctx.beginPath(); ctx.arc(s.x, s.y, 5, 0, Math.PI * 2); ctx.fill(); });
+
+        // Noah
+        if (invuln % 6 < 4) {
+          if (noahImg.complete && noahImg.naturalWidth > 0) {
+            const frame = Math.abs(player.vx) > 0.2 ? (Math.floor(tick * 0.2) % 4) : 0;
+            ctx.save();
+            const dx = player.x - 14, dy = player.y - 8, dw = 68, dh = 68;
+            if (player.dir < 0) { ctx.translate(dx + dw, dy); ctx.scale(-1, 1); ctx.drawImage(noahImg, frame * 72, 0, 72, 72, 0, 0, dw, dh); }
+            else ctx.drawImage(noahImg, frame * 72, 0, 72, 72, dx, dy, dw, dh);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = '#1E73BE'; ctx.fillRect(player.x, player.y, player.w, player.h);
+          }
+          if (player.staffTimer > 0) {
+            ctx.strokeStyle = '#FCD34D'; ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(player.x + player.w / 2, player.y + 28);
+            ctx.lineTo(player.x + player.w / 2 + player.dir * 52, player.y + 26);
+            ctx.stroke();
+          }
+        }
+
+        // Particles
+        particles.forEach(pt => {
+          ctx.fillStyle = pt.col;
+          ctx.globalAlpha = Math.max(0, pt.life / 32);
+          ctx.fillRect(pt.x, pt.y, 5, 5);
+        });
+        ctx.globalAlpha = 1;
+
+        ctx.restore();
+      }
+
+      document.getElementById('btnRestart').addEventListener('click', reset);
+      document.getElementById('btnReplay').addEventListener('click', reset);
+      reset();
+      function loop() { update(); draw(); requestAnimationFrame(loop); }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

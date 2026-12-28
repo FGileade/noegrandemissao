@@ -149,8 +149,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       box-shadow: inset 0 2px 0 rgba(255, 219, 170, 0.3), 0 4px 0 #251105;
     }
   </style>
+  <script src="/game_core.js"></script>
 </head>
-<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-dark-surface text-dark-on-surface min-h-screen flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-screen===min-h-screen">
 
   <!-- Top Game Shell & World Status Header -->
   <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-sm">
@@ -199,10 +200,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div id="worldTabs" class="flex flex-wrap items-center gap-gutter-xs bg-dark-surface-container/90 p-gutter-xs rounded-md border border-dark-outline-variant">
           <!-- Populated by JS -->
         </div>
-        <div id="mapToast" class="pointer-events-none hidden md:block px-gutter-md py-gutter-xs bg-dark-surface-container/90 border-2 border-gold rounded-full shadow-lg transition-opacity duration-surface-enter">
-          <span id="mapToastText" data-design-text-token="label-sm" class="font-body text-label-sm text-gold">
-            Clique em uma fase ou use as setas para mover Noé
-          </span>
+        <div id="mapToast" class="pointer-events-none hidden px-gutter-md py-gutter-xs bg-dark-surface-container/90 border-2 border-gold rounded-full shadow-lg">
+          <span id="mapToastText" data-design-text-token="label-sm" class="font-body text-label-sm text-gold"></span>
         </div>
       </nav>
     </div>
@@ -237,10 +236,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </button>
           <button id="btnNextNode" type="button" aria-label="Próxima fase na trilha" class="w-10 h-10 rounded-md bg-dark-surface-container-high border-2 border-dark-outline text-dark-on-surface flex items-center justify-center hover:bg-light-primary-container active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
             <span class="material-symbols-outlined">chevron_right</span>
-          </button>
-          <button id="btnSimulateRescue" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-dark-surface-container-high text-gold border-2 border-gold rounded-md hover:bg-dark-surface-bright active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-title-md">star</span>
-            <span data-design-text-token="label-lg" class="font-body text-label-lg">Simular Resgate</span>
           </button>
           <a id="btnEnterStage" href="../fase-1-floresta/Fase1AFloresta.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary border-2 border-gold rounded-md shadow-sm hover:brightness-110 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-title-md">play_arrow</span>
@@ -306,7 +301,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
       <ul class="space-y-gutter-sm font-body text-body-md">
         <li><strong class="text-gold">Trilha do Mundo:</strong> Clique em qualquer ponto da trilha ou use as setas para Noé caminhar entre as fases 1-1 a 1-5.</li>
-        <li><strong class="text-gold">Progressão:</strong> Cada animal resgatado desbloqueia a próxima fase na trilha. Use <em>Simular Resgate</em> para testar o desbloqueio.</li>
+        <li><strong class="text-gold">Progressão:</strong> Cada animal resgatado desbloqueia a próxima fase na trilha.</li>
         <li><strong class="text-gold">Mapa Geral (5 Mundos):</strong> Clique no globo no topo para alternar entre o mapa completo dos 5 mundos e o cenário ilustrado do mundo atual.</li>
         <li><strong class="text-gold">Arca:</strong> Acompanhe todos os 25 animais distribuídos entre Floresta, Deserto, Montanhas, Neve e Fundo do Mar.</li>
       </ul>
@@ -337,13 +332,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       collectiblesMapImg.onload = () => { collectiblesMapReady = true; };
       collectiblesMapImg.src = '/stitch_no_a_grande/atlas_transparente_colecion_veis_checkpoints_arca/screen.png';
 
-      // Load Fase 1 sprites for Tucano & Ark gate accents
-      const spriteImg = new Image();
-      let spriteReady = false;
-      spriteImg.onload = () => { spriteReady = true; };
-      spriteImg.src = '/stitch_no_a_grande/copilot_image_1798390833707_a32ff8.png/screen.png';
-
-      // Load Overworld Map biome islands & scenery props
+      // Overworld biome islands & scenery props (HD transparent atlas)
       const mapaMundosImg = new Image();
       let mapaMundosReady = false;
       mapaMundosImg.onload = () => { mapaMundosReady = true; };
@@ -606,10 +595,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       loadProgress();
 
       let currentWorldIndex = 0; // 0..4
-      let selectedStageIndex = 0; // 0..4 within world (or -1 for Ark hub)
+      let selectedStageIndex = 0; // 0..4 within world
+      let secretSelected = false; // true when Noah stands on discovered X-S node
+      let lastMainStageIndex = 0;
       let viewMode = 'world'; // 'world' | 'overview'
       let soundEnabled = true;
       let tick = 0;
+      window.__noeHandlesGamepadNav = true;
 
       // Noah map walker state
       const noahWalker = {
@@ -648,21 +640,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return completedStages.has(prevWorld.stages[4].code);
       }
 
+      function getSecretProgress() {
+        try {
+          const p = JSON.parse(localStorage.getItem('noe_progress') || '{}');
+          return {
+            discovered: new Set(Array.isArray(p.secretsDiscovered) ? p.secretsDiscovered : []),
+            completed: new Set(Array.isArray(p.secretsCompleted) ? p.secretsCompleted : [])
+          };
+        } catch {
+          return { discovered: new Set(), completed: new Set() };
+        }
+      }
+
+      function getSecretNodePos(w) {
+        const s2 = w.stages[1];
+        const s5 = w.stages[4];
+        return { x: Math.round((s2.x + s5.x) * 0.46), y: Math.max(96, Math.min(s2.y, s5.y) - 108) };
+      }
+
       function isStageUnlocked(wIdx, sIdx) {
         if (!isWorldUnlocked(wIdx)) return false;
         if (sIdx === 0) return true;
+        if (sIdx === 4 && getSecretProgress().completed.has(`${wIdx + 1}-S`)) return true;
         return completedStages.has(WORLDS[wIdx].stages[sIdx - 1].code);
       }
 
+      let mapToastTimer = null;
       function showToast(msg) {
-        document.getElementById('mapToastText').textContent = msg;
+        const box = document.getElementById('mapToast');
+        const txt = document.getElementById('mapToastText');
+        if (!box || !txt) return;
+        txt.textContent = msg || '';
+        box.classList.toggle('hidden', !msg);
+        clearTimeout(mapToastTimer);
+        if (msg) mapToastTimer = setTimeout(() => box.classList.add('hidden'), 2200);
+      }
+
+      function getNextPendingStageIdx(wIdx) {
+        const w = WORLDS[wIdx];
+        for (let i = 0; i < 5; i++) {
+          if (isStageUnlocked(wIdx, i) && !completedStages.has(w.stages[i].code)) return i;
+        }
+        // All 5 completed (or none unlocked): focus last completed/unlocked stage
+        let fallback = 0;
+        for (let i = 0; i < 5; i++) {
+          if (isStageUnlocked(wIdx, i)) fallback = i;
+        }
+        return fallback;
       }
 
       function moveNoahToStage(sIdx) {
         const w = WORLDS[currentWorldIndex];
-        const st = w.stages[sIdx];
+        const clamped = Math.max(0, Math.min(4, sIdx));
+        const st = w.stages[clamped];
         if (!st) return;
-        selectedStageIndex = sIdx;
+        secretSelected = false;
+        selectedStageIndex = clamped;
+        lastMainStageIndex = clamped;
         noahWalker.targetX = st.x;
         noahWalker.targetY = st.y;
         if (Math.abs(noahWalker.targetX - noahWalker.x) > 2) {
@@ -673,30 +707,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         syncUI();
       }
 
-      function selectWorld(wIdx) {
+      function moveNoahToSecret() {
+        const w = WORLDS[currentWorldIndex];
+        const secCode = `${currentWorldIndex + 1}-S`;
+        if (!getSecretProgress().discovered.has(secCode)) {
+          showToast('Sub-fase secreta ainda não descoberta neste mundo.');
+          return;
+        }
+        if (!secretSelected) lastMainStageIndex = selectedStageIndex;
+        secretSelected = true;
+        const pos = getSecretNodePos(w);
+        noahWalker.targetX = pos.x;
+        noahWalker.targetY = pos.y;
+        if (Math.abs(noahWalker.targetX - noahWalker.x) > 2) {
+          noahWalker.dir = noahWalker.targetX >= noahWalker.x ? 1 : -1;
+        }
+        noahWalker.walking = true;
+        beep(740, 0.07);
+        syncUI();
+      }
+
+      function selectWorld(wIdx, silent = false) {
         currentWorldIndex = wIdx;
         viewMode = 'world';
-        // Snap Noah to the highest unlocked stage in that world (or first stage)
-        let targetIdx = 0;
-        for (let i = 0; i < 5; i++) {
-          if (isStageUnlocked(wIdx, i)) targetIdx = i;
-        }
+        secretSelected = false;
+        const targetIdx = getNextPendingStageIdx(wIdx);
         selectedStageIndex = targetIdx;
+        lastMainStageIndex = targetIdx;
         const st = WORLDS[wIdx].stages[targetIdx];
         noahWalker.x = st.x;
         noahWalker.y = st.y;
         noahWalker.targetX = st.x;
         noahWalker.targetY = st.y;
         noahWalker.walking = false;
-        beep(660, 0.08);
+        if (!silent) beep(660, 0.08);
         syncUI();
       }
 
       function syncUI() {
+        window.__noeHandlesGamepadNav = (viewMode === 'world');
         const w = WORLDS[currentWorldIndex];
         const st = w.stages[selectedStageIndex];
-        const unlocked = isStageUnlocked(currentWorldIndex, selectedStageIndex);
-        const completed = completedStages.has(st.code);
+        const secCode = `${currentWorldIndex + 1}-S`;
+        const secProg = getSecretProgress();
+        const unlocked = secretSelected ? secProg.discovered.has(secCode) : isStageUnlocked(currentWorldIndex, selectedStageIndex);
+        const completed = secretSelected ? secProg.completed.has(secCode) : completedStages.has(st.code);
 
         // Header
         document.getElementById('headerWorldIcon').textContent = viewMode === 'overview' ? 'public' : w.icon;
@@ -725,15 +780,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
 
         // Bottom Inspector
+        const badge = document.getElementById('selectedStatusBadge');
+        const enterBtn = document.getElementById('btnEnterStage');
+        const enterLabel = document.getElementById('btnEnterLabel');
+
+        if (secretSelected) {
+          document.getElementById('selectedTitle').textContent = `Sub-fase Secreta ${secCode} ★`;
+          document.getElementById('selectedDesc').textContent = `Atalho secreto completo do Mundo ${w.id} (${w.name}) • Pressione ↓ para voltar à trilha.`;
+          if (completed) {
+            badge.textContent = 'Concluída';
+            badge.className = 'font-body text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-gold text-light-primary';
+            enterLabel.textContent = 'Jogar Novamente';
+          } else {
+            badge.textContent = 'Secreta';
+            badge.className = 'font-body text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-gold text-light-primary';
+            enterLabel.textContent = 'Entrar em ' + secCode;
+          }
+          enterBtn.href = `/sub-fase/${secCode}`;
+          enterBtn.removeAttribute('aria-disabled');
+          enterBtn.classList.remove('opacity-50', 'pointer-events-none', 'cursor-not-allowed');
+          return;
+        }
+
         const stStats = stageStats[st.code];
         const starText = stStats ? ` • ★ ${stStats.stars}/3` : '';
         document.getElementById('selectedTitle').textContent = `Fase ${st.code} — ${st.title}${st.boss ? ' 👑' : ''}`;
         document.getElementById('selectedDesc').textContent = `Animal: ${st.animal} • Oponentes: ${st.opponents}${starText} • ${st.desc}`;
-
-        const badge = document.getElementById('selectedStatusBadge');
-        const enterBtn = document.getElementById('btnEnterStage');
-        const enterLabel = document.getElementById('btnEnterLabel');
-        const simBtn = document.getElementById('btnSimulateRescue');
 
         if (completed) {
           badge.textContent = 'Resgatado';
@@ -742,8 +814,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           enterBtn.removeAttribute('aria-disabled');
           enterBtn.classList.remove('opacity-50', 'pointer-events-none', 'cursor-not-allowed');
           enterLabel.textContent = st.playableHref ? 'Jogar Novamente' : 'Fase Concluída';
-          simBtn.disabled = true;
-          simBtn.classList.add('opacity-50');
         } else if (unlocked) {
           badge.textContent = 'Disponível';
           badge.className = 'font-body text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary';
@@ -751,8 +821,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           enterBtn.removeAttribute('aria-disabled');
           enterBtn.classList.remove('opacity-50', 'pointer-events-none', 'cursor-not-allowed');
           enterLabel.textContent = st.playableHref ? 'Jogar Fase' : 'Entrar na Fase';
-          simBtn.disabled = false;
-          simBtn.classList.remove('opacity-50');
         } else {
           badge.textContent = 'Bloqueada';
           badge.className = 'font-body text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant';
@@ -760,8 +828,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           enterBtn.setAttribute('aria-disabled', 'true');
           enterBtn.classList.add('opacity-50', 'pointer-events-none', 'cursor-not-allowed');
           enterLabel.textContent = 'Bloqueada';
-          simBtn.disabled = true;
-          simBtn.classList.add('opacity-50');
         }
       }
 
@@ -919,11 +985,65 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ctx.stroke();
         ctx.setLineDash([]);
 
+        // Draw Secret Sub-Stage golden trail & node (X-2 -> X-S -> X-5)
+        const secProg = getSecretProgress();
+        const subCode = `${currentWorldIndex + 1}-S`;
+        const secDisc = secProg.discovered.has(subCode);
+        const secDone = secProg.completed.has(subCode);
+        const secPos = getSecretNodePos(w);
+        const s2Node = w.stages[1];
+        const s5Node = w.stages[4];
+        if (secDisc || completedStages.has(s2Node.code)) {
+          ctx.save();
+          ctx.strokeStyle = secDone ? '#4ADE80' : (secDisc ? '#FCD34D' : 'rgba(252,211,77,0.35)');
+          ctx.lineWidth = secDisc ? 3.5 : 2;
+          ctx.setLineDash([7, 6]);
+          ctx.beginPath();
+          ctx.moveTo(s2Node.x, s2Node.y);
+          ctx.quadraticCurveTo(secPos.x - 40, secPos.y + 30, secPos.x, secPos.y);
+          if (secDone || secDisc) {
+            ctx.quadraticCurveTo(secPos.x + 60, secPos.y + 20, s5Node.x, s5Node.y);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const sPulse = secDisc && !secDone ? Math.sin(tick * 0.14) * 3 : 0;
+          ctx.fillStyle = secDone ? '#15803D' : (secDisc ? '#B45309' : 'rgba(16,33,43,0.75)');
+          ctx.strokeStyle = secDone ? '#86EFAC' : '#FCD34D';
+          ctx.lineWidth = secDisc ? 3 : 2;
+          ctx.beginPath();
+          ctx.arc(secPos.x, secPos.y, (secDisc ? 22 : 16) + sPulse * 0.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = secDisc ? '#FEF08A' : 'rgba(254,240,138,0.6)';
+          ctx.font = secDisc ? 'bold 16px system-ui, sans-serif' : 'bold 13px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(secDone ? '★' : (secDisc ? '★' : '?'), secPos.x, secPos.y + 1);
+
+          pxRect(secPos.x - 24, secPos.y + 24, 48, 17, '#10212B');
+          ctx.strokeStyle = secDone ? '#4ADE80' : '#FCD34D';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(secPos.x - 24, secPos.y + 24, 48, 17);
+          ctx.fillStyle = '#FEF08A';
+          ctx.font = 'bold 10px system-ui, sans-serif';
+          ctx.fillText(secDisc ? subCode : '???', secPos.x, secPos.y + 33);
+          if (secretSelected) {
+            ctx.strokeStyle = '#FEF08A';
+            ctx.lineWidth = 3.5;
+            ctx.beginPath();
+            ctx.arc(secPos.x, secPos.y, 31 + Math.sin(tick * 0.14) * 3.5, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
         // Draw 5 Stage Nodes using the new HD overworld node sprites + animal portraits
         w.stages.forEach((st, idx) => {
           const unlocked = isStageUnlocked(currentWorldIndex, idx);
           const completed = completedStages.has(st.code);
-          const isSelected = idx === selectedStageIndex;
+          const isSelected = !secretSelected && idx === selectedStageIndex;
           const isBoss = idx === 4;
           const pulse = isSelected ? Math.sin(tick * 0.14) * 3.5 : 0;
 
@@ -1158,6 +1278,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         } else {
           const w = WORLDS[currentWorldIndex];
+          const secCode = `${currentWorldIndex + 1}-S`;
+          const secPos = getSecretNodePos(w);
+          if (getSecretProgress().discovered.has(secCode) && Math.hypot(cx - secPos.x, cy - secPos.y) <= 30) {
+            window.location.href = `/sub-fase/${secCode}`;
+            return;
+          }
           for (let i = 0; i < w.stages.length; i++) {
             const st = w.stages[i];
             if (Math.hypot(cx - st.x, cy - st.y) <= 32) {
@@ -1171,17 +1297,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       });
 
-      // Keyboard navigation (NSMB DS style)
+      // Keyboard & Gamepad navigation (step-by-step 1-1..1-5 + Up/Down to X-S)
       window.addEventListener('keydown', (e) => {
+        if (document.getElementById('arkModal').open || document.getElementById('helpModal').open) return;
         if (viewMode === 'world') {
           if (e.code === 'ArrowRight' || e.code === 'KeyD') {
-            moveNoahToStage(Math.min(4, selectedStageIndex + 1));
+            e.preventDefault();
+            const baseIdx = secretSelected ? lastMainStageIndex : selectedStageIndex;
+            moveNoahToStage(Math.min(4, baseIdx + 1));
           } else if (e.code === 'ArrowLeft' || e.code === 'KeyA') {
-            moveNoahToStage(Math.max(0, selectedStageIndex - 1));
-          } else if (e.code === 'Enter' || e.code === 'Space') {
-            if (!document.getElementById('arkModal').open && !document.getElementById('helpModal').open) {
-              document.getElementById('btnEnterStage').click();
-            }
+            e.preventDefault();
+            const baseIdx = secretSelected ? lastMainStageIndex : selectedStageIndex;
+            moveNoahToStage(Math.max(0, baseIdx - 1));
+          } else if (e.code === 'ArrowUp' || e.code === 'KeyW') {
+            e.preventDefault();
+            if (!secretSelected) moveNoahToSecret();
+          } else if (e.code === 'ArrowDown' || e.code === 'KeyS') {
+            e.preventDefault();
+            if (secretSelected) moveNoahToStage(lastMainStageIndex);
+          } else if (e.code === 'Enter' || e.code === 'Space' || e.key === ' ') {
+            e.preventDefault();
+            document.getElementById('btnEnterStage').click();
+          } else if (e.code === 'BracketRight') {
+            if (isWorldUnlocked((currentWorldIndex + 1) % WORLDS.length)) selectWorld((currentWorldIndex + 1) % WORLDS.length);
+          } else if (e.code === 'BracketLeft') {
+            const prev = (currentWorldIndex - 1 + WORLDS.length) % WORLDS.length;
+            if (isWorldUnlocked(prev)) selectWorld(prev);
           }
         }
       });
@@ -1189,50 +1330,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       // Buttons
       document.getElementById('btnPrevNode').addEventListener('click', () => {
         if (viewMode === 'overview') viewMode = 'world';
-        moveNoahToStage(Math.max(0, selectedStageIndex - 1));
+        moveNoahToStage(Math.max(0, (secretSelected ? lastMainStageIndex : selectedStageIndex) - 1));
       });
       document.getElementById('btnNextNode').addEventListener('click', () => {
         if (viewMode === 'overview') viewMode = 'world';
-        moveNoahToStage(Math.min(4, selectedStageIndex + 1));
+        moveNoahToStage(Math.min(4, (secretSelected ? lastMainStageIndex : selectedStageIndex) + 1));
       });
 
       document.getElementById('btnToggleOverview').addEventListener('click', () => {
         viewMode = viewMode === 'world' ? 'overview' : 'world';
         beep(440, 0.06);
-        showToast(viewMode === 'overview' ? 'Clique em um dos 5 mundos para explorar sua trilha' : 'Clique em uma fase ou use as setas para mover Noé');
         syncUI();
       });
 
-      document.getElementById('btnSimulateRescue').addEventListener('click', () => {
-        const w = WORLDS[currentWorldIndex];
-        const st = w.stages[selectedStageIndex];
-        if (!isStageUnlocked(currentWorldIndex, selectedStageIndex)) return;
-        completedStages.add(st.code);
-        if (!stageStats[st.code]) stageStats[st.code] = { stars: 3, scrolls: 3, leaf: 1 };
-        saveProgress();
-        beep(880, 0.12);
-        showToast(`${st.animal} resgatado na Fase ${st.code}! Próxima etapa desbloqueada.`);
-        if (selectedStageIndex < 4) {
-          moveNoahToStage(selectedStageIndex + 1);
-        } else if (currentWorldIndex < 4) {
-          showToast(`Mundo ${w.id} concluído! Mundo ${currentWorldIndex + 2} desbloqueado!`);
-          syncUI();
-        } else {
-          syncUI();
-        }
-      });
-
       document.getElementById('btnEnterStage').addEventListener('click', (e) => {
+        if (secretSelected) {
+          const secCode = `${currentWorldIndex + 1}-S`;
+          if (!getSecretProgress().discovered.has(secCode)) {
+            e.preventDefault();
+            showToast('Sub-fase bloqueada.');
+          }
+          return;
+        }
         const w = WORLDS[currentWorldIndex];
         const st = w.stages[selectedStageIndex];
         if (!isStageUnlocked(currentWorldIndex, selectedStageIndex)) {
           e.preventDefault();
-          showToast('Conclua a fase anterior para desbloquear esta etapa!');
+          showToast('Fase bloqueada.');
           return;
         }
         if (!st.playableHref) {
           e.preventDefault();
-          showToast(`Fase ${st.code} (${st.animal}) pronta para produção! Use "Simular Resgate" para avançar.`);
         }
       });
 
@@ -1279,7 +1407,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('btnCloseHelp').addEventListener('click', () => helpModal.close());
       document.getElementById('btnOkHelp').addEventListener('click', () => helpModal.close());
 
-      syncUI();
+      selectWorld(0, true);
       requestAnimationFrame(loop);
     })();
   </script>
