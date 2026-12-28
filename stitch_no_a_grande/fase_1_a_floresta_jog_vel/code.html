@@ -397,24 +397,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Pixel Art HD Sprite Sheet (sliced & transparent)
       const spriteSheet = new Image();
-      spriteSheet.src = 'https://lh3.googleusercontent.com/aida/ALJJyrCGn3ebZ2ux9Wp3BhCyW5kUlmW7X-ka4kFzYH3-0CW3e_6KaFdQ7pPJi3TE339u8ZP7xygWrTT16VGc0R-d0PsqIo0DjjyF4YGHdeNNaJtYpXj5MW9408aweNZRbcs-PyhfOWDenhDx98RYND11K0yXymamwJ4T9MRBmnGbf2FWUu6F6hg-qwx_MJAHNfLAnlmnkD5N9vELJCI9qDVyG1BM-EN7PgORC7Cec7fni9grOoDcdCg0';
+      spriteSheet.src = '/stitch_no_a_grande/copilot_image_1798390833707_a32ff8.png/screen.png';
       let spriteReady = false;
       spriteSheet.onload = () => { spriteReady = true; };
 
       // Standardized 24-frame Noah Technical Atlas (72x72 cells, bottom-center aligned)
       const noahAtlas = new Image();
-      noahAtlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBElq7VzunHdi3LbHE2qOZt8v5rRBmF4OuVYrJt10SmiwsNSZxDyy63VSw_8lU1-QNzoTyl8BlTbeANTnrhioxQAAN02HaQDXB1GwQwWHvPBa6ChzFAvOeOQ7Wp20PPX_EyzaBZ2Y4D2uvOjVRSHqX3aUDlrERswlJkMq9Rv_QY7HxkqPnUhmE7aiArB41z3pXZKklxIoBaSyNQD-iMUyI4YezGJcTHctumvXuO7NiClj5s-A';
+      noahAtlas.src = '/src/assets/images/noah_atlas_576x216.png';
       let noahAtlasReady = false;
       noahAtlas.onload = () => { noahAtlasReady = true; };
 
       // Individual HD Pixel Art sprites for Fase 1-1 (uploaded assets)
       const F1_SPRITE_PATHS = {
-        tucano:      'https://lh3.googleusercontent.com/aida/ALJJyrD_FHSb46tODZhA2RnsZPupiTYSVWRppbP_xXFNOSa-W17L4fhubT9OwhdZ4STj5DjCHwwCpooAsjOt2ntI6dsK3sXl-dBrkpEArpBOR871BHRqg2ssOAdNAfdl6gtJ585JleZjWgPnVBoUzaDQ3xFBQz1mcCd6oJLp_WWqrGYsO8GZVMkfjWK0EHw1KJgLPTAjcAp_PaIXQqy9qDOoxDSBDymqqTS9Z8j4-BkFSpZF6J9iyxajTUP5OvA',
-        spider:      'https://lh3.googleusercontent.com/aida/ALJJyrBNy__T3-E1UzaiBWy2DrWKeGsQ0eLMKhlW-RHJEckrokxUWb2LvcoWf4Wzx_278JwHGTD_P2gCKribm2tBYPUZXYvUJJppm0n3ETYLtXXFwKCXVxVCC1boyPosCABVeLckpB0mb_u9Yq6Qu8692k3l3y0YxzdxVGya2OmQmf_5GKi0bdIxdpJ8rAIUOxJNpP5W1F9jJfZPaPkQFOJRCOJK-5YCbR5MVyyyH4ARJVA1Aza04x6GrKzWgcY',
-        caterpillar: 'https://lh3.googleusercontent.com/aida/ALJJyrCvTa18XBC4yvyfwm1sAsvQ2I-hmCwZL0Q_qVQm4-FwoqyWtvRdN4Gg_-p5rxn6WtvPyz-UzbSeSADNhlbc_xZwZ4gFz45xQF27O2b_ttcQh0PQOjcI55qyK9D6eXSKbQAGu90bgMzffP0BWnpq_tEY8ruNQUl0trEdpxiYNHQQA5yQ6IGH3JFi659o_eq3POjUjE_JjVk6QOv4xPze3H5MVwxqZvRV-VISaor8WVwQF1k21HhypGJnbZI',
-        ground:      'https://lh3.googleusercontent.com/aida/ALJJyrDKefYyXxoSP5VqHmkAzdQEb-rlS-tLlwFDxD5GwnVOXDOx8FQO4apIqLRVMzo_QynbzpeTFhROq4TBM4U9o_sYghSL6oiVDcZuE5m6sGJuOAPWq1J1dYvGrBVJtMslexOuLFpdgk3PXkeq0RLwssxtEltiO8HMQ8raAf7l_oiQ2Ta2RgfTkBW4bw_oRqggfj2zJ0QpSa2fUXSQI8GjH4MfvmqWlw7fQyKdg8lQOcRLByBQGLDJqF4Tczs',
-        branch:      'https://lh3.googleusercontent.com/aida/ALJJyrD5REInR9Kra3YgH0ONsyVXiC9go5XshkOCGCTglAvzsviepvaGy7vClynU9WE60w2mzOkjSJLw7Y1VZR8UNhy5Xx9i5TElvm-J0NGlmpmcizOXkviv_0heIltOb51K7MvWMwOrF52yEM2QQo3db1tpD930Cqtm3p7VxN-WyF4TLdIUS4i8cmhqHDx3P6UYcXTbmugUy8z7oGdLSnaOx3WUtMPqEpIqYia8JpreYfGANYMmuxJIKpUHYTc',
-        web:         'https://lh3.googleusercontent.com/aida/ALJJyrDzBUMeM8fTb4PAx1UGcS0fPpE1rEPm4ikMC80w0vbDfzTMsOEkDRA64BdXIKGScwrj43sg9KG28eXRNqGqWXpMKWVflMuPY-AJ9qK9FMNCNNOv7j4k64IuOgBfOswwHTrYPwU1CXIBrVo-__qBbgwp8eyc06O86tQxP4y9xANhGyMS2f8PX3gBhWMZR1xNy1MrvoB3qLfgNQptE7H-ZxfRvoKNT59RkhMrOr4qVSo6_RgVxxjWJ3SMXP8'
+        tucano:      '/stitch_no_a_grande/w1_f1_tucano_299c09.png/screen.png',
+        spider:      '/stitch_no_a_grande/w1_f1_elemento_02_66ccb2.png/screen.png',
+        caterpillar: '/stitch_no_a_grande/w1_f1_elemento_03_cec372.png/screen.png',
+        ground:      '/stitch_no_a_grande/w1_f1_elemento_04_c22df0.png/screen.png',
+        branch:      '/stitch_no_a_grande/w1_f1_elemento_05_551d04.png/screen.png',
+        web:         '/stitch_no_a_grande/w1_f1_elemento_06_3e6ddd.png/screen.png'
       };
       const f1Sprites = {};
       Object.entries(F1_SPRITE_PATHS).forEach(([key, src]) => {
@@ -443,7 +443,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const opSheet1 = new Image();
       let opSheet1Ready = false;
       opSheet1.onload = () => { opSheet1Ready = true; };
-      opSheet1.src = 'https://lh3.googleusercontent.com/aida/ALJJyrAZp1JKzv3vM9J68BD5GlH3_GA0OvJMJ3bF12LrjBiPkpPZQUikfbThGaFBIfqz6EtD9RukSMh4tOkN0RsOEsVL4OFgzK3nedDPzhOdp8P1ax2Ss552xDHIxq8WG8TscwpmglfqvrizNprkZc23gaXdJmOVs8fGuMC19gOCMzV_BOR9GmBMO_rUUJOrnTxdIdl95nxopdsJVwJgkA3F0rAnKvMrlTQdbkhk-zHYkUL1P3UuJKOuEAD9PRT02hd_M1g4q4nwD1A';
+      opSheet1.src = '/src/assets/images/oponentes_mundo1_transparent.png';
       const OP_ATLAS_1 = {
         lagarta:{idle:{x:16,y:73,w:136,h:66},move:{x:187,y:72,w:136,h:67},attack:{x:714,y:30,w:114,h:109},stunned:{x:878,y:41,w:118,h:98}},
         aranha:{idle:{x:41,y:152,w:86,h:139},move:{x:211,y:152,w:85,h:133},attack:{x:712,y:152,w:119,h:136},stunned:{x:893,y:152,w:88,h:136}},
@@ -473,7 +473,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const noahActionsImg = new Image();
       let noahActionsReady = false;
       noahActionsImg.onload = () => { noahActionsReady = true; };
-      noahActionsImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBl_Hh4PBK9fu0lTTHkh38WtyFUK3RMjkrAUo4iIYyPvsZ6AAWambBukPSHZpGgAw1_cLkPM_bzS5_qtKox0tReGEStcEzPoQ4B1WhdyG4uOAC5_UM7dg7fmdHHWtbX6djvLLccheLeGJRiR6twWRl19TcjdeS7OesbGU9Thie-uOVhYeWu52dnjwGETlRnXHpiBKjQCbFGCG-JuOnfY-vE2l5zTfJeuYOK3gRgCXNA1vxJYEM7vZ3ZGDAOvcxvrMfwEg';
+      noahActionsImg.src = '/stitch_no_a_grande/atlas_transparente_no_a_es_extras_mergulho/screen.png';
       const NOAH_ACTION_FRAMES = {
         staff: { x: 20,  y: 56, w: 272, h: 201 },
         throw: { x: 319, y: 58, w: 188, h: 199 },
@@ -484,7 +484,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const collectiblesImg = new Image();
       let collectiblesReady = false;
       collectiblesImg.onload = () => { collectiblesReady = true; };
-      collectiblesImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDeaDhBQrKYLONztCue3TZgBXAJH8lEFnSiKTp78nvCiE7_9JMwQYK_ipm-xUuXExwpvTbPsYubSkj176xvfN4sBxF2cWmZwqsAGiOnjuBxPFnS-F-HCs1HENnHffJAD__ux1KGvXeIOMj-ta4FxzoEAXse-qLRUPBa87v12fpv97SL0xQ1CwwaweSYE_7m3Hiee46v8jFtv2BbD1eL7LSwVxHXlvHSDbjKbPOhNX4s6wksQ34ngt0KBxVL5c7zodxkS2pilw9R';
+      collectiblesImg.src = '/stitch_no_a_grande/atlas_transparente_colecion_veis_checkpoints_arca/screen.png';
       const COLLECTIBLES_ATLAS = {
         grain:     { x: 15,  y: 25,  w: 221, h: 232 },
         scroll:    { x: 266, y: 25,  w: 231, h: 232 },
@@ -507,7 +507,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const tamanduaImg = new Image();
       let tamanduaReady = false;
       tamanduaImg.onload = () => { tamanduaReady = true; };
-      tamanduaImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrArfqMLWVanJYFsr48KsfCdGqwDXI0VBzbw87sGzl85BnUOiYGKPHGiNhS2f1Bq0j4fcNfE_gISPKAAayRfu9hqGXqptxd1Gifu4b8NYTUSPFQZvNYZfJiK3Pyz6Caj2fsYpNfkhEbStjbKELnwEjIFXcL9k_WKPJ4bpY3Vaq2wBnxmVYNT6dsjzsRgzQY3pLjWYBE0N01KudjIij9GGYsWFg-ZBFhM88BtIRZPVFfdU5gXprGZyNcZTKm1m3bkm5TKrW9Y6Q';
+      tamanduaImg.src = '/stitch_no_a_grande/atlas_transparente_tamandu_obst_culos_mundo_1/screen.png';
       const TAMANDUA_ATLAS = {
         walk: { x: 537, y: 122, w: 462, h: 298 },
         idle: { x: 20,  y: 164, w: 472, h: 251 },
@@ -1339,6 +1339,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
       }
 
+      const parallaxBgImg = new Image();
+      parallaxBgImg.src = "/src/assets/images/bg_mundo1_floresta_1798440410985.jpg";
+      function drawParallaxBgLayer(scrollX, scrimColor) {
+        if (!parallaxBgImg.complete || !parallaxBgImg.naturalWidth) return false;
+        const scale = H / parallaxBgImg.naturalHeight;
+        const tileW = Math.max(1, Math.ceil(parallaxBgImg.naturalWidth * scale));
+        const period = tileW * 2;
+        const raw = ((Math.round(scrollX) % period) + period) % period;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        for (let i = 0, x = -raw; x < W + tileW; i++, x += tileW) {
+          if (i % 2 === 1) {
+            ctx.save();
+            ctx.translate(x + tileW, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(parallaxBgImg, 0, 0, tileW, H);
+            ctx.restore();
+          } else {
+            ctx.drawImage(parallaxBgImg, x, 0, tileW, H);
+          }
+        }
+        if (scrimColor) {
+          ctx.fillStyle = scrimColor;
+          ctx.fillRect(0, 0, W, H);
+        }
+        ctx.restore();
+        return true;
+      }
+
       function drawBackground() {
         // Sky gradient
         const sky = ctx.createLinearGradient(0, 0, 0, H);
@@ -1347,6 +1376,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         sky.addColorStop(1, '#4ADE80');
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, W, H);
+        const hasHdBg = drawParallaxBgLayer(camX * 0.22, "rgba(10, 42, 24, 0.14)");
 
         // Layer 1 (0.2x Parallax): Distant misty canopy & sunbeams
         ctx.save();
@@ -1355,20 +1385,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         for (let sx = 180; sx < 1400; sx += 320) {
           ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx + 95, 0); ctx.lineTo(sx + 250, 440); ctx.lineTo(sx + 120, 440); ctx.fill();
         }
+        if (!hasHdBg) {
         ctx.fillStyle = '#1E5E3A';
         for (let x = -40; x < 1400; x += 110) {
           ctx.fillRect(x + 34, 140, 28, 300);
           ctx.beginPath(); ctx.arc(x + 48, 150, 60, 0, Math.PI * 2); ctx.fill();
+        }
         }
         ctx.restore();
 
         // Layer 2 (0.5x Parallax): Mid-ground jungle trunks
         ctx.save();
         ctx.translate(-Math.round(camX * 0.5), 0);
+        if (!hasHdBg) {
         ctx.fillStyle = '#246B3B';
         for (let x = 20; x < 1600; x += 160) {
           ctx.fillRect(x + 45, 90, 32, 350);
           ctx.beginPath(); ctx.arc(x + 61, 105, 72, 0, Math.PI * 2); ctx.fill();
+        }
         }
         ctx.restore();
       }
@@ -1939,34 +1973,93 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const noahAtlas = new Image();
       let noahReady = false;
       noahAtlas.onload = () => { noahReady = true; };
-      noahAtlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBElq7VzunHdi3LbHE2qOZt8v5rRBmF4OuVYrJt10SmiwsNSZxDyy63VSw_8lU1-QNzoTyl8BlTbeANTnrhioxQAAN02HaQDXB1GwQwWHvPBa6ChzFAvOeOQ7Wp20PPX_EyzaBZ2Y4D2uvOjVRSHqX3aUDlrERswlJkMq9Rv_QY7HxkqPnUhmE7aiArB41z3pXZKklxIoBaSyNQD-iMUyI4YezGJcTHctumvXuO7NiClj5s-A';
+      noahAtlas.src = '/src/assets/images/noah_atlas_576x216.png';
+      const collectiblesImg = new Image();
+      collectiblesImg.src = '/stitch_no_a_grande/atlas_transparente_colecion_veis_checkpoints_arca/screen.png';
+
+      const opSheet1 = new Image();
+      let opSheet1Ready = false;
+      opSheet1.onload = () => { opSheet1Ready = true; };
+      opSheet1.src = '/src/assets/images/oponentes_mundo1_transparent.png';
+      const OP_ATLAS_1 = {
+        lagarta:{idle:{x:16,y:73,w:136,h:66},move:{x:187,y:72,w:136,h:67},attack:{x:714,y:30,w:114,h:109},stunned:{x:878,y:41,w:118,h:98}},
+        aranha:{idle:{x:41,y:152,w:86,h:139},move:{x:211,y:152,w:85,h:133},attack:{x:712,y:152,w:119,h:136},stunned:{x:893,y:152,w:88,h:136}},
+        cobra:{idle:{x:27,y:320,w:114,h:112},move:{x:221,y:343,w:279,h:89},attack:{x:711,y:323,w:111,h:109},stunned:{x:880,y:314,w:114,h:118}},
+        morcego:{idle:{x:7,y:467,w:157,h:96},move:{x:183,y:452,w:141,h:108},attack:{x:708,y:483,w:131,h:92},stunned:{x:872,y:471,w:130,h:103}},
+        abelhas:{idle:{x:30,y:605,w:124,h:105},move:{x:293,y:611,w:183,h:92},attack:{x:584,y:601,w:175,h:118},stunned:{x:869,y:595,w:127,h:127}},
+        chefe_javali_alfa:{idle:{x:14,y:900,w:176,h:124},move:{x:309,y:893,w:201,h:131},attack:{x:548,y:882,w:187,h:142},stunned:{x:852,y:884,w:131,h:140}}
+      };
+      function drawOpSheet1(key, state, dx, dy, dw, dh, flipX = false) {
+        if (!opSheet1Ready) return false;
+        const entry = OP_ATLAS_1[key];
+        const b = entry && (entry[state] || entry.idle);
+        if (!b) return false;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        if (flipX) {
+          ctx.translate(Math.round(dx + dw), Math.round(dy));
+          ctx.scale(-1, 1);
+          ctx.drawImage(opSheet1, b.x, b.y, b.w, b.h, 0, 0, Math.round(dw), Math.round(dh));
+        } else {
+          ctx.drawImage(opSheet1, b.x, b.y, b.w, b.h, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
+        }
+        ctx.restore();
+        return true;
+      }
+
+      const customParallaxBgImg = new Image();
+      customParallaxBgImg.src = '/src/assets/images/bg_mundo1_floresta_1798440410985.jpg';
+      function drawCustomParallaxBg(scrollX) {
+        if (!customParallaxBgImg.complete || !customParallaxBgImg.naturalWidth) return;
+        const scale = H / customParallaxBgImg.naturalHeight;
+        const tileW = Math.max(1, Math.ceil(customParallaxBgImg.naturalWidth * scale));
+        const period = tileW * 2;
+        const raw = ((Math.round(scrollX) % period) + period) % period;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        for (let i = 0, x = -raw; x < W + tileW; i++, x += tileW) {
+          if (i % 2 === 1) {
+            ctx.save();
+            ctx.translate(x + tileW, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(customParallaxBgImg, 0, 0, tileW, H);
+            ctx.restore();
+          } else {
+            ctx.drawImage(customParallaxBgImg, x, 0, tileW, H);
+          }
+        }
+        ctx.fillStyle = "rgba(10, 42, 24, 0.14)";
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+
 
       // All 24 remaining Mundo 1 Individual Sprites (1-2 a 1-5)
       const M1_SPRITE_FILES = {
-        w1_f2_macaco:      'https://lh3.googleusercontent.com/aida/ALJJyrC9My4MkLvDgtNkJbwTa7mTvWMML46JpXbVMWfS90q4Q_rE6nG9XB-4HzkCeAp9470RwRHTQ_E2zSRputSLVolY3BV3UtHpTar_7U6kF1c7wNaC86IGd_p2ci2cF61syzbxepAn6U98UFYwqQU7iw8pKkthV0CqPvfYIh4WiAr23yFxRX-zfqjnDBlwXVR6uDZefdXxeb_e-7op8vAb3UPYcWOGqbONM0MetTmvQs1erA_Y-I9EGW-E2Wc',
-        w1_f2_elemento_02: 'https://lh3.googleusercontent.com/aida/ALJJyrDvWdSfn9dyPsn225lVOEL1aYXb7G25beAHl74eIK0nb8Drh-cCqkxAuMOYzRWyab61_DuorhtdYspYuWYEDH1JQG2Fp6u6NC7LXyLJ9v5h3EQBKwcAph2Ld8vjNWRn9DT3uzVa0EEZz2pj65GcpmSKqahKHF0uhg7emqE-piv1_gD4sLO-zImaeNMwffXIeoP613UWHECYS5nx38lfapDweQEOIh5W-dgANdlJpDrnOlXUR3kk-Eby_EU',
-        w1_f2_elemento_03: 'https://lh3.googleusercontent.com/aida/ALJJyrAWoYwHB8rG-5VqyAxUDaSuejMcL0Ks0Qm1q-IM2t8u3lYZMkRAU1As6dUlAZGmoCTJzOoZ43ZpxLKOsNvzX32Fghfc8OdTRpDfK3mAdZJ_2I_bGj-2YCw-0P6O89q0y1PIEzBNFe1ADl4J4l39TDTbK8rCbMQ0khtdqNeCV0n_ToTfjq5GKVtMhrdcUEpPwJYnV5ZGo_UWUaQqIGYCIXnquGFe1XqbNDvz9WJ_DoVJVcaPlRHleKMWAg',
-        w1_f2_elemento_04: 'https://lh3.googleusercontent.com/aida/ALJJyrBHuUAoDikn1PVufTOJImIK3ULcF5ZYZGK4ANzZDaV0K1N1FL7Ckf4cN4ZwLpmhB1SNv3wH0WbmBPmwECewmPqrwpU0x6mOxKMfAezMWEB_cM1QIRI_pCaJYykQPMdYBmbkcmxD3gOahtCVmyMM8pbiLzYIfJ6lP7Lmc5QygyVOZlF7mjFgzVvC_l5YbJrCUvfDq6foZBzBrzvBE7NJoY-Gde0sBf-ndGMTTbWmvw58sXfatUeyVjpIQg',
-        w1_f2_elemento_05: 'https://lh3.googleusercontent.com/aida/ALJJyrAJc-Bfvb8k6rsM-aWysLbuqbq-bx87jb6x6e1DVAFDSdk6azRUIB851hv158WkXcSEMKD9tHQE9jRQf1bz7SdnYp1QunhEx5WdLpJgiNj4GE8CsTv8Jz_R599QE3Ql2uF6OaaZ_pdpC1V58wD8Nf3hXxVbTOG_afhqR6dsKacu7k9yFy_2xxJCJlDzfnzmNSnK5MpphQyUJEdkGRgEaVkUp_tT6wL9ttZ5clmK95ZipBAqkQvFY-KhSs8',
-        w1_f2_elemento_06: 'https://lh3.googleusercontent.com/aida/ALJJyrA8jmbPEm4tUUy1VoLo5Yv_M_ehhRNAKIj5BGODrVNoYkzrw_M6DoJ_uK9T1LlqGuWZPqFKyEKAjb4KsSzCswPWigEN3qogS98GXvidC9e-x2IXmCa_Ie71DxxoS9G8-hnktEJsjjmgREw1d2wDrqtI5P9vXdfrFTPuFUh9IDvrNZe4Q2GHXT6bzcSscAvvXmwnFosV7e5HAae9dsZGEXVOdsdp3izRu0w3o6og2XIsilqInm-jK9_DrQ',
-        w1_f3_onca:        'https://lh3.googleusercontent.com/aida/ALJJyrDkDMJyos_k7IABgMslSXqNWks6lnALgO8JZZT4dGs3RHPyBqeyBaXMri41oRXLZCRl5WGd-MyfxrvlQJ-hyTZRCo3b5fe7uU23kymQfFs-GbZjL2oDlxf7nvrFTteFKvrxwR674aNAsshig7ZmI1viFWMvCtWVS4qJXmZ_wIJ7zPS6YGymGJmU69mOJoSZv1kAxL3E0eVGh3h6o6cMchfoh2_GJ8yuYvbDqks6Lf3nr0mIyBlVh85VpQ',
-        w1_f3_elemento_02: 'https://lh3.googleusercontent.com/aida/ALJJyrAki-bdLkBzuU8VnZcSOW4eWcim52EXALnB-vVAtPw9RbZQxAnRXRYTqrUCYBQmcLIHf4sioLKDCrRzk5z7U6lYUZhamfCHf59tzuxfXghN7Q_6b5-HYROMoUph2ECIFzxLD7q7WeZM88LIuu94XCiY42dutgZLEmQgzc6f0cd1k8Z2RM0CPzS0CL3XQgBgJ90V2pA1Gro0taILIFjY5m940pkeDRjvkDq7c7WLhvWZFqQuAlPBA5NGWSc',
-        w1_f3_elemento_03: 'https://lh3.googleusercontent.com/aida/ALJJyrB91MvD4PdaU0ScqaCAQw8x5I1Elbn7dGMp3IVKVTYdSUiMMO186iA1eZoSX5mxcC8tzQc9Q9Uy1HFusDtRVKIFXd0FmFKbTUvLelF_pU3uZitxKCmPZqDb-v3HvLtYUoiofpsPek0srev6MR1wJGha94ZLaVbey6LRnCWLXWoe7KeGb0Qsp4C6aAWypUB0vZ9YTwY0ryhM_wABE4WPJvpmirak1strjfzQ7xLTeIN-HExWZqbVD8aH_yA',
-        w1_f3_elemento_04: 'https://lh3.googleusercontent.com/aida/ALJJyrD6iKww2LHK6W_09XAE2eQOtCeNjpJGIpjBeK3IN1bYhhHXoV6x2vjuOC6IBBDFhbmSTNeqLGbI5JPl03XfaOSh3q-dSKOYmFOHbovql47Hf6LRdUzvR82_0FchmYwHZcrDl1kxr3YtjZ2LsOTeJLTvHyOTTuzfminbkxPOax_yCPUIj1feKmwcULkBPcqKg8oQxAkC4go3z2PXmUxL7h4RJb5-OexlFyQAlQi6AqLzhUYWwix0pVA0EEI',
-        w1_f3_elemento_05: 'https://lh3.googleusercontent.com/aida/ALJJyrDKu_dBaGQLMn_acmVyI_0q_cmW9MGYRmL69KFj1Z-VHWewCl68A9t3TILCxk5At8okcrRcfV1Rw97E8N8TE3j2Yvk9jUpSZPxpWCMJunOpO3sHyfU1qxIauJzggfkzwdBzzBDWT-rw3Oo63oClVJ71tIB9LZG1WyuBrfXqGmHVFX3LZMdW75utVQ2jAYMnaLUqBBGtBVqwWETqteJdLz5g9hQ49jZJFISFY6Lsf6Y_RzSCPPzZ1g5ePQ',
-        w1_f3_elemento_06: 'https://lh3.googleusercontent.com/aida/ALJJyrC1vVT1n51Gl9g-R9GU0OsiU-BWOIpJcXb2muhZ0mGKxt9I1YGnwe4rjbl7h6c0b2UMHHpzgynliJp0Fpejdm2FWkQLmZQoD8cECQbx7yoRn5z53pXpMrLmAHj93JA2lLyhzmA8tVL8GFEeub4UF4dsPLDz_poMgOR0I-FvN_TxJIQav_Ac7u6O2KW2azzN8wpsBvy-TLHCoJdW0lRlKfaKubbS68OY8Cm1StOr02FApW_8oRqzhqoQmiQ',
-        w1_f4_preguica:    'https://lh3.googleusercontent.com/aida/ALJJyrAQn3hHX8y2kfifuOQJ_NbfHJ4RfOH5GL-lWaPJlxb43h6iFgROmM2znER83c1aNe6SixdDV_cJkS6frmOtmcgNWkEcMIgF9rJcx5C8xOpn0hi28vlBNSjsT96mwTb-w8a4naruJUrjqErb44Eaw9A2P1MpvKGzkckMOUwRC1HnenOk85W4tVO45SL2e_4YxLWEfqIORUS2Iq5HNYHq4AbmetnrLheaHANVcdx_C-Jt1X0wXDOJDVLuV98',
-        w1_f4_elemento_02: 'https://lh3.googleusercontent.com/aida/ALJJyrDrynWumXXbdF8lY0l-5NaEnCFiVpvn83yOTpQZ4whOCkh9iWOR0sAMz03T6hZ7Dl4sH6I_vwiwzbl1fbPh18nFFMxLHLT4koEU27yZMuRpJ_cc_Pf4UZD6_576rnAIoON83fy2tYxOXqQma7NDGz7wVrenu-LH_wRiy8aJEZCiRr6n87aL9_SMwMFDDTNeNVSihFdgMi_BVEZfr93n_1L0yxml3E4cjlHQIjd0f7m4drdwoc24To7yG14',
-        w1_f4_elemento_03: 'https://lh3.googleusercontent.com/aida/ALJJyrD1SNC6O06ecHvF4QYCBYP6kx5ZJ4mRkeBfApySHCAkhlybhVJk1n4xtrUEMeZkou3I92o2FXoNG7fDikKa1Kcr66vqtMwOqxVUyzORk67ulFgh0p0nOaUIv2gxcrrKBTspbT06HHm2EXsBFHovpfsW4bvfXdI5SA1TuyY4j7zZ1fL_zAfbvXk6ncLg_-APSFUrTbnACcIarr1hDUojvxJXPlzDmo34oIbgRAT5OQbFR-owyyjLJ7mZZnM',
-        w1_f4_elemento_04: 'https://lh3.googleusercontent.com/aida/ALJJyrB21c9KksFkY69nx_vIQeQVgEpupNBC_XwNBaV3EocHWom20MhgmQUDjY0u_tm95zN9FKJpoUrWZdyE6l4M239-E-fwI2XRWTH4dqhjUAh6oMhImFzS-J_lEGgvQigk_fcypHe0-KF790qtws-8TO_Lm4Xt0PiVXjGIFs5rpj0VzVBy5FVNfSCtK00MBMQohjW9zBFfCgl5HMDtDChA9Uy072EdsS0wDZR9uodVWcUNhtPUcQHZpsDeYQ',
-        w1_f4_elemento_05: 'https://lh3.googleusercontent.com/aida/ALJJyrBRNlAZajZkZb7wWvn4R9SmTMjNz1UM8gS5yK42zP47JbozZrDdAQW5xbLVLXUgvdAavXyhi00ZwZSBsJGRMasDrc3WVt1zDoNj79OGA8lgF4SI3zMuLh3zMh3sCRK94_V1crvAt_OLef8QK3QnUNtynh-4KKCuvS4lBOw4Bb7dVx8ZgGu9311JGZVM_X2dhErg6MZbB36Dg1u32H5a4Zr-CvwUb7xvXUzhFoREEHBcsc9ryfbwOFXaQA',
-        w1_f4_elemento_06: 'https://lh3.googleusercontent.com/aida/ALJJyrBc9OB30RE5C3ylO6IuZwmCtfuZ3BwV44Vn8zWvORr6ZffYbK95XxgN_x_XL3P_O16ugs86kymIiofepudYjbiEUaUDXJe4qIRdd9BYtaHOQP9mDxhCheZq5mifgo2BBrarcqyBHWcvh1gFIyFTpbdqAHZqwRjcj0uWx33K4S-xxdNPZXwsLhHpEZgEXkMGcvw28z2bCIMqJ4qdwq2G3VozRFj3D9UV82sVRyJeB91SkjPePXqtu7sHYdg',
-        w1_f5_arara:       'https://lh3.googleusercontent.com/aida/ALJJyrBAlRnEBbBaw8gYtQYNyXiVR8_xzA1z2qpiCPzCRwjC-3fBy_oswmYcbRPHH28LKFl_iLmQDltARSFpXCQ11dDjMswTPINviSoT13VQFo0sSkPiewl7jEpqarr-_jNjVNKmIepnLBBO6NqMOvKdLs9eP4ZEc_hSwOOxbsVbMSAR7pRBrdnlFXX25vaCMzPjYl13kwB1cvuWqC_T4rUZ60xDfsfPXpzuw0NpsWOi5le_2vsHsHqfBEzE6QU',
-        w1_f5_elemento_02: 'https://lh3.googleusercontent.com/aida/ALJJyrBAE0PxX7IQMTN3J6JjrdmXpQ30yhSqQIqZy3YyZzfMQXTJPKwkCQ4PSo9sgfxEtFqBdWYDgJSVC7X8MLozFM2CVdaGrZT0NgJghwxkSb1FyUj2i9hXmm2vw-KT9XAuNJ_gPee1yKecm2psvhIyqIEtIBM-NysoA8g43v773t-SmRaFObUoyGz5LvX6jEtPsIH1G9qHUwJk8DEt9tPE1LODSHQ4Q2zPJ9ZLtgGr7eTgXJzgW_qjHSMubmQ',
-        w1_f5_elemento_03: 'https://lh3.googleusercontent.com/aida/ALJJyrCYKLtmiAesE-vtTmMkH2zRr_oqXngLhGXMmZLNZ9OiA4N85s6ZZQHSlKlhobGBeYbwsAFXFG7d5FTGoz46e0YjDMN1G8FwMYEUuy6rrjh7Xp0XvrBHbVPfpmcSGoLDChFla6jCAou-_BL9Orkj1y4dhLFZs_rmaikXZ7JKIgrl_e88Dt1aVnDXlMF1w1cSfi5pQEbbMjEXX_GOw9Qru1lM--1SYQ44ekYQJDlAKjksxFWOLP6xGOXsSmQ',
-        w1_f5_elemento_04: 'https://lh3.googleusercontent.com/aida/ALJJyrB6kXmIqhVQUyUYME8ECc-NSmZDgTqul7Rjf1-lTrAEFI8D-ff_Mt51xg4EAqOEimgDi3U1rYTwd-wS_jGESvb4YSXjmDWcFWk2Mp6Y8YizA1TnPpSHWD4qnmCWv4hy7jzROfMVpiRRcBIkmgdgMrzn-4seanrZQ62nL86b6HZKfzOQ9mlOpbdn_c5g0IAx7bzMU_3L47DWOYg-CEPOreBcYLbUijv0nR6sNpZ6hxWs_vmtPWRdfIfIh5Q',
-        w1_f5_elemento_05: 'https://lh3.googleusercontent.com/aida/ALJJyrC4m-ETp3GmuIBqP6iS7VABID8WE0b2pH0W1rItOX4c4d_EaskzTcHiw-GqxE2-zILLUAX7BwPIORZAhn15WK9mTQ7VroUPF5mSbcnGWF4ZNQwO7DySI02yJONBseZiaGjMLYqXy_imbXl9-n9e01eEMo4roeD7uF_5Js79KGHmsMq3CY2xceK324-Gf95W0R8DjIgCyJjOQ0G540Po1togPimdJKlVHnlYJgXSrYtEC9R1yyKTXdd8f-4',
-        w1_f5_elemento_06: 'https://lh3.googleusercontent.com/aida/ALJJyrBWUKtbb02d4Wg1YwEGG8lBy4sK1y21En9pdVp3CY96vHvA6Y-SnRiM4GZL4su0c7kOENiMr2zUbX6jG-Pu2Maa0IG_vY-E9-8AmwvlIZ4oanrhQhfBoJG8IYobM_p2SDrcg65HVRVqBMM_BkkOvYnV1CkjtnzQYscrNDZ_5OoBVIg3TRg3qvj1i_55_EodjUkudokY2CM36N2hBsgJ95vIcmF1y5spbFGBTFqE77RAJoe7PRGRpTu_-1E'
+        w1_f2_macaco:      '/stitch_no_a_grande/w1_f2_macaco_8e552d.png/screen.png',
+        w1_f2_elemento_02: '/stitch_no_a_grande/w1_f2_elemento_02_9e2a68.png/screen.png',
+        w1_f2_elemento_03: '/stitch_no_a_grande/w1_f2_elemento_03_dd7d4e.png/screen.png',
+        w1_f2_elemento_04: '/stitch_no_a_grande/w1_f2_elemento_04_f03658.png/screen.png',
+        w1_f2_elemento_05: '/stitch_no_a_grande/w1_f2_elemento_05_38d1af.png/screen.png',
+        w1_f2_elemento_06: '/stitch_no_a_grande/w1_f2_elemento_06_5a0c2d.png/screen.png',
+        w1_f3_onca:        '/stitch_no_a_grande/w1_f3_onca_1595cc.png/screen.png',
+        w1_f3_elemento_02: '/stitch_no_a_grande/w1_f3_elemento_02_8b395f.png/screen.png',
+        w1_f3_elemento_03: '/stitch_no_a_grande/w1_f3_elemento_03_dc8f51.png/screen.png',
+        w1_f3_elemento_04: '/stitch_no_a_grande/w1_f3_elemento_04_ae2588.png/screen.png',
+        w1_f3_elemento_05: '/stitch_no_a_grande/w1_f3_elemento_05_0aa889.png/screen.png',
+        w1_f3_elemento_06: '/stitch_no_a_grande/w1_f3_elemento_06_12e6e8.png/screen.png',
+        w1_f4_preguica:    '/stitch_no_a_grande/w1_f4_preguica_5da6c7.png/screen.png',
+        w1_f4_elemento_02: '/stitch_no_a_grande/w1_f4_elemento_02_d82c14.png/screen.png',
+        w1_f4_elemento_03: '/stitch_no_a_grande/w1_f4_elemento_03_62d836.png/screen.png',
+        w1_f4_elemento_04: '/stitch_no_a_grande/w1_f4_elemento_04_bd357d.png/screen.png',
+        w1_f4_elemento_05: '/stitch_no_a_grande/w1_f4_elemento_05_a8390a.png/screen.png',
+        w1_f4_elemento_06: '/stitch_no_a_grande/w1_f4_elemento_06_ce6cf2.png/screen.png',
+        w1_f5_arara:       '/stitch_no_a_grande/w1_f5_arara_3c6590.png/screen.png',
+        w1_f5_elemento_02: '/stitch_no_a_grande/w1_f5_elemento_02_e31189.png/screen.png',
+        w1_f5_elemento_03: '/stitch_no_a_grande/w1_f5_elemento_03_d8508a.png/screen.png',
+        w1_f5_elemento_04: '/stitch_no_a_grande/w1_f5_elemento_04_dee097.png/screen.png',
+        w1_f5_elemento_05: '/stitch_no_a_grande/w1_f5_elemento_05_df9d4f.png/screen.png',
+        w1_f5_elemento_06: '/stitch_no_a_grande/w1_f5_elemento_06_a6b8b5.png/screen.png'
       };
       const m1Imgs = {};
       Object.entries(M1_SPRITE_FILES).forEach(([k, src]) => {
@@ -2238,6 +2331,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const sky = ctx.createLinearGradient(0, 0, 0, H);
         sky.addColorStop(0, st.skyTop); sky.addColorStop(0.6, st.skyMid); sky.addColorStop(1, st.skyBot);
         ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+        drawCustomParallaxBg(camX * 0.22);
 
         ctx.save();
         ctx.translate(-Math.round(camX), 0);

@@ -1,0 +1,409 @@
+{
+  "frames": {
+    "ilha_floresta": {
+      "frame": {
+        "x": 16,
+        "y": 18,
+        "w": 176,
+        "h": 206
+      },
+      "sourceSize": {
+        "w": 176,
+        "h": 206
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "island",
+      "static": true
+    },
+    "ilha_deserto": {
+      "frame": {
+        "x": 208,
+        "y": 45,
+        "w": 174,
+        "h": 179
+      },
+      "sourceSize": {
+        "w": 174,
+        "h": 179
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "island",
+      "static": true
+    },
+    "ilha_montanhas": {
+      "frame": {
+        "x": 398,
+        "y": 16,
+        "w": 169,
+        "h": 208
+      },
+      "sourceSize": {
+        "w": 169,
+        "h": 208
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "island",
+      "static": true
+    },
+    "ilha_neve": {
+      "frame": {
+        "x": 583,
+        "y": 25,
+        "w": 167,
+        "h": 199
+      },
+      "sourceSize": {
+        "w": 167,
+        "h": 199
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "island",
+      "static": true
+    },
+    "ilha_oceano": {
+      "frame": {
+        "x": 766,
+        "y": 20,
+        "w": 173,
+        "h": 204
+      },
+      "sourceSize": {
+        "w": 173,
+        "h": 204
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "island",
+      "static": true
+    },
+    "no_bloqueado": {
+      "frame": {
+        "x": 16,
+        "y": 278,
+        "w": 136,
+        "h": 129
+      },
+      "sourceSize": {
+        "w": 136,
+        "h": 129
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "node",
+      "static": true
+    },
+    "no_disponivel": {
+      "frame": {
+        "x": 168,
+        "y": 259,
+        "w": 137,
+        "h": 148
+      },
+      "sourceSize": {
+        "w": 137,
+        "h": 148
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "node",
+      "static": true
+    },
+    "no_concluido": {
+      "frame": {
+        "x": 321,
+        "y": 278,
+        "w": 126,
+        "h": 129
+      },
+      "sourceSize": {
+        "w": 126,
+        "h": 129
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "node",
+      "static": true
+    },
+    "no_chefe": {
+      "frame": {
+        "x": 463,
+        "y": 272,
+        "w": 130,
+        "h": 135
+      },
+      "sourceSize": {
+        "w": 130,
+        "h": 135
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "node",
+      "static": true
+    },
+    "doca_arca": {
+      "frame": {
+        "x": 609,
+        "y": 240,
+        "w": 186,
+        "h": 167
+      },
+      "sourceSize": {
+        "w": 186,
+        "h": 167
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "landmark",
+      "static": true
+    },
+    "ponte_madeira": {
+      "frame": {
+        "x": 16,
+        "y": 437,
+        "w": 181,
+        "h": 120
+      },
+      "sourceSize": {
+        "w": 181,
+        "h": 120
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "connector",
+      "static": true
+    },
+    "ponte_pedra": {
+      "frame": {
+        "x": 213,
+        "y": 434,
+        "w": 175,
+        "h": 123
+      },
+      "sourceSize": {
+        "w": 175,
+        "h": 123
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "connector",
+      "static": true
+    },
+    "trilha_reta": {
+      "frame": {
+        "x": 404,
+        "y": 524,
+        "w": 197,
+        "h": 33
+      },
+      "sourceSize": {
+        "w": 197,
+        "h": 33
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "connector",
+      "static": true
+    },
+    "trilha_curva": {
+      "frame": {
+        "x": 617,
+        "y": 423,
+        "w": 186,
+        "h": 134
+      },
+      "sourceSize": {
+        "w": 186,
+        "h": 134
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "connector",
+      "static": true
+    },
+    "placa_seta": {
+      "frame": {
+        "x": 819,
+        "y": 431,
+        "w": 112,
+        "h": 126
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 126
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "marker",
+      "static": true
+    },
+    "lanterna_checkpoint": {
+      "frame": {
+        "x": 947,
+        "y": 424,
+        "w": 112,
+        "h": 133
+      },
+      "sourceSize": {
+        "w": 112,
+        "h": 133
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "marker",
+      "static": true
+    },
+    "nuvem_1": {
+      "frame": {
+        "x": 16,
+        "y": 614,
+        "w": 174,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 174,
+        "h": 100
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "decor",
+      "static": true
+    },
+    "nuvem_2": {
+      "frame": {
+        "x": 206,
+        "y": 623,
+        "w": 163,
+        "h": 91
+      },
+      "sourceSize": {
+        "w": 163,
+        "h": 91
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "decor",
+      "static": true
+    },
+    "onda": {
+      "frame": {
+        "x": 385,
+        "y": 614,
+        "w": 143,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 143,
+        "h": 100
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "decor",
+      "static": true
+    },
+    "cachoeira": {
+      "frame": {
+        "x": 544,
+        "y": 604,
+        "w": 111,
+        "h": 110
+      },
+      "sourceSize": {
+        "w": 111,
+        "h": 110
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "decor",
+      "static": true
+    },
+    "arco_iris": {
+      "frame": {
+        "x": 671,
+        "y": 626,
+        "w": 173,
+        "h": 88
+      },
+      "sourceSize": {
+        "w": 173,
+        "h": 88
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "decor",
+      "static": true
+    },
+    "arca_chuva": {
+      "frame": {
+        "x": 860,
+        "y": 573,
+        "w": 178,
+        "h": 141
+      },
+      "sourceSize": {
+        "w": 178,
+        "h": 141
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1
+      },
+      "category": "ending",
+      "static": true
+    }
+  },
+  "meta": {
+    "image": "overworld_map_atlas.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1075,
+      "h": 730
+    },
+    "count": 22
+  }
+}

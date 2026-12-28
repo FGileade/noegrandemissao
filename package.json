@@ -1,0 +1,19 @@
+{
+  "name": "noe-a-grande-missao",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Noé: A Grande Missão — Jogo de plataforma 2D bíblico em Pixel Art HD com 5 mundos e 25 fases.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

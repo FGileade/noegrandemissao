@@ -396,7 +396,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Standardized 24-frame Noah Technical Atlas (72x72 cells)
       const noahAtlas = new Image();
-      noahAtlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBElq7VzunHdi3LbHE2qOZt8v5rRBmF4OuVYrJt10SmiwsNSZxDyy63VSw_8lU1-QNzoTyl8BlTbeANTnrhioxQAAN02HaQDXB1GwQwWHvPBa6ChzFAvOeOQ7Wp20PPX_EyzaBZ2Y4D2uvOjVRSHqX3aUDlrERswlJkMq9Rv_QY7HxkqPnUhmE7aiArB41z3pXZKklxIoBaSyNQD-iMUyI4YezGJcTHctumvXuO7NiClj5s-A';
+      noahAtlas.src = '/src/assets/images/noah_atlas_576x216.png';
       let noahAtlasReady = false;
       noahAtlas.onload = () => { noahAtlasReady = true; };
 
@@ -419,7 +419,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const noahActionsImg = new Image();
       let noahActionsReady = false;
       noahActionsImg.onload = () => { noahActionsReady = true; };
-      noahActionsImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBl_Hh4PBK9fu0lTTHkh38WtyFUK3RMjkrAUo4iIYyPvsZ6AAWambBukPSHZpGgAw1_cLkPM_bzS5_qtKox0tReGEStcEzPoQ4B1WhdyG4uOAC5_UM7dg7fmdHHWtbX6djvLLccheLeGJRiR6twWRl19TcjdeS7OesbGU9Thie-uOVhYeWu52dnjwGETlRnXHpiBKjQCbFGCG-JuOnfY-vE2l5zTfJeuYOK3gRgCXNA1vxJYEM7vZ3ZGDAOvcxvrMfwEg';
+      noahActionsImg.src = '/stitch_no_a_grande/atlas_transparente_no_a_es_extras_mergulho/screen.png';
       const NOAH_ACTION_FRAMES = {
         staff: { x: 20,  y: 56, w: 272, h: 201 },
         dash:  { x: 565, y: 64, w: 227, h: 193 }
@@ -428,7 +428,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const collectiblesImg = new Image();
       let collectiblesReady = false;
       collectiblesImg.onload = () => { collectiblesReady = true; };
-      collectiblesImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDeaDhBQrKYLONztCue3TZgBXAJH8lEFnSiKTp78nvCiE7_9JMwQYK_ipm-xUuXExwpvTbPsYubSkj176xvfN4sBxF2cWmZwqsAGiOnjuBxPFnS-F-HCs1HENnHffJAD__ux1KGvXeIOMj-ta4FxzoEAXse-qLRUPBa87v12fpv97SL0xQ1CwwaweSYE_7m3Hiee46v8jFtv2BbD1eL7LSwVxHXlvHSDbjKbPOhNX4s6wksQ34ngt0KBxVL5c7zodxkS2pilw9R';
+      collectiblesImg.src = '/stitch_no_a_grande/atlas_transparente_colecion_veis_checkpoints_arca/screen.png';
       const COLLECTIBLES_ATLAS = {
         grain:     { x: 15,  y: 25,  w: 221, h: 232 },
         scroll:    { x: 266, y: 25,  w: 231, h: 232 },
@@ -450,7 +450,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const opSheet2 = new Image();
       let opSheet2Ready = false;
       opSheet2.onload = () => { opSheet2Ready = true; };
-      opSheet2.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBY_bqCN3eiuu-aT7WseGr84UUYMVTY944Mz3s1uxnfcUFdrbPvHU3Qc_GeIF953AiQv-LfTEvQEl72lPwgiR0ApJaI0J8gZNIUktQ9cNHAq8Lb8wXEt8tlpaOLZYr_1mtby-d9F4J93Y1PBPJqiTEJ-or_XBBYz_JLz9VTMOVWXZsGQLJ9adYc3MNoFELRUnJ7qThajWf_dGBQ5PaiEAv87lbJxFXXKHwzsZCOXRvx6skop8dAyKUruitUqkL_tUsZl6BDitU';
+      opSheet2.src = '/src/assets/images/oponentes_mundo2_transparent.png';
       const OP_ATLAS_2 = {
         besouro:{idle:{x:50,y:68,w:146,h:85},move:{x:296,y:68,w:160,h:85},attack:{x:564,y:43,w:151,h:100},stunned:{x:826,y:57,w:139,h:96}},
         besouro_resistente:{idle:{x:39,y:213,w:173,h:111},move:{x:291,y:206,w:182,h:121},attack:{x:541,y:206,w:200,h:123},stunned:{x:806,y:196,w:180,h:133}},
@@ -479,36 +479,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // All 30 Mundo 2 Individual HD Pixel Art Sprites
       const W2_SPRITE_PATHS = {
-        f1_camelo:  'https://lh3.googleusercontent.com/aida/ALJJyrCiKUu9obidYgWjQgPNJjHwXIUfnjqQIvkrwHKnxlVV5pX6MrS5ppemCwoKml6PsTF2y4f4DO94mYztY5SPOZ4JzEj3gJLJILexALaa1YQFExaAEL5loAvZtYuZdIIAQDTCjj9q1FQtdB0gH1XAG4AJTz6lKHP9d9tuOZxlLa6fLxSF55rYyAadluT3sEaAhxQnzgp28ESWoSz393Y2xVtRAcyK-5sYc1igDi6vg-DVKYBL40eW0ALo9ro',
-        f1_el02:    'https://lh3.googleusercontent.com/aida/ALJJyrAtzahfcWA_LOCmEJviIoMGwQblWQO1mbiajeHrZ0asrpO5-DaVVDkggyvIR_0VI-MiRkekcc5y_LNQ-XshF0LxRbBbPuF_4Viz0CSXSpgyBWS_Vc1X2vEM75T4X0r3Rs2gNBRvjibr1Im_PAUeTEFCqosRZY7P6NcbhrFBGmzGO6gR5L5FWMB3pdRdZ0btYiaCcBsEruEcCDrNXup1YCedusyCMfwVRZLKrSTC8jXq3isy1dRPkE8yBP0', // Besouro
-        f1_el03:    'https://lh3.googleusercontent.com/aida/ALJJyrDIenKM5-CM2phnXv808v_34j7FDt1yQsAFUpLxUOO4OBvedVsXk7Ud_QOxDQAHDMCzy4HndUcEZO0dX6uczaZACejxmQCEbWCW3xx2wqwxFKzAMPxkjE5fBOMfnPrPiIEmAL0sBq8UkTO81-RwlT7_zx_G9HBl4OEIy5U9QtwB1JmYzid-YQ44tiZaLmwILlr9DABjffXyOBkQ2WFO1lX1wx-t9UBbEweE3JkkfBEs0KelgVIkylUwcNU', // Escorpiao
-        f1_el04:    'https://lh3.googleusercontent.com/aida/ALJJyrD7cS7ttX0BLuMUIcnqAk4H-nKyyGQxwNJarfosGDcijxs9Hr8kqXmQBx1y_9gf2rAReAy8T1fzJLaeMYQSPYnybCtOeuajE_etvUOG6RFULEEfGW-3Z7gY8YpfVVn-ZRM6NlAOjWEZDBBCjwgxcromMqzewPWUVaVX3VT6Lp5fOHSulTqKG394_NtBj20l2v6I7kTR091P2UzY8M-NOLRmzuZB8_AHcOvp846omri27gbwynD6lxl9kyU', // Chão/Plataforma areia
-        f1_el05:    'https://lh3.googleusercontent.com/aida/ALJJyrCnvXRndfmkHJ7jnGXbu_BISUQ5tIqMPcS6QITZLY6qo9xrr1q8rqZcEo7iWjZhaH-B9zW4jGfTrb09e-I-Ni4V1J-kRf2CTHDdmpRtMq7fTpjS51hD8Pn942bkF-HImaLTIEm-J-8cLSc84oZAxVUBcrv8jpoYuhtvkvgD4Iopq784u6pZ4FBEZYPPXnp7xoANF-Ro6RxEgDfeG3oc7ElodGrEcKcfbVW56ViGBHMTmQOwn40h81fuYI8', // Areia movediça
-        f1_el06:    'https://lh3.googleusercontent.com/aida/ALJJyrDAENmx0JaSW5vTHQ_pf8J2KeHQ6meOOas8JItYgFqeGOvcA17erhRPD0Mv0Rr4NEHB0I6JA4QOP800Szf-xGzPs1XHEVHyEepiOKYZTmmWRWRC22RIvKlBr3vyN9ON6uQ0ctQUjwN5eirT5YAAE3BDRQjWnSfU8WdTdnqmvRZMz3QdOzKflb4gAAsU22uROLv1roxgN7Gvi-py9vbgEZSPMOnOFsKQKiYLM_2XFPZfyydpp871OLKtFLo', // Recipiente de água
-        f2_escorp:  'https://lh3.googleusercontent.com/aida/ALJJyrB9Ph-f7Lj6pazdE5QraVToN6yYa_UzDbCVh0q1HO1h_WVUhgiqXfClQezFAojEb46ee6TvR5zXMFv-NmZw5MTMnxocuBtWmeO5IU6jeUiFx9-cOmYhO39Jho0MnNWhMXm1uF801bfjFtfa4XHXiFZk-a4j9gnXqYzyASJzIZ75qSdrVuthD73W-LczICepUoM5wHii-l7c9i3B9znO4POG5uOv5dRwgAnCbv5-nwUL_JXEs6U3DY6tx7w',
-        f2_el02:    'https://lh3.googleusercontent.com/aida/ALJJyrBOLwog6ba3AmMH5vb2ZtjYWKmj0KLAgnIcdoMzWHkRpZlWiA_gRHx448LQEmxDEV-guAhM4LEM2g1ArGx3THeuxj5kzr0FhO7PnJ9npuAA3RxdqPpwPu1mV_KGbWMe_A-zpehCQvajmehGSq_DrkIyjPdQqv8ZeJelMjXw2_vYGbs6DmOoVKTeLvFQM_5opMsXZXAft0fX52PpdPPt1Zo02DHrXFIBL13Q0ZK-j8opzZL3PwpVToT1Hg8', // Cobra
-        f2_el03:    'https://lh3.googleusercontent.com/aida/ALJJyrDv9_MMWP9A7Xm5RfB2a55UL7uSpDUhHtAJWgL40I2k7ouRx2Ut62Yl2Lwqz5li6Dx_-qUbhXLq01TYb3Ebkj03KUg2iag8TGMNfivYJpEZFEUKO9mCiy2TJBCVrp1SVrE5gf35h80VBzeVG0KbhJxZPJGGWB6Yxhj-XkWJtmepNwprZ6aIrdFI3-PMO-7VoNyYw8GxhgJ2zr4xiCgYr5uX0b1dFPnDNvXihjvOSVPR-OkrWOFabkgnTFI', // Besouro teto
-        f2_el04:    'https://lh3.googleusercontent.com/aida/ALJJyrDnxC5HSvb4AD55GzRSRbycSO4ocNgYJkq4ZKuHKH_c8rlMPga1ubm1Y72h4HY5Us1RQX-tCQNdzMhV_SW8e4jwXQKpQys_qcXtAmnR-PQO92NrLttntUCl1KWUyNB4uLIFTrwhIceukgnm1xYgINE7S57Pt_fXJC9NoGblWt1WNLpk0F3T7lRucVKns0UdOv9-RyN26g72i2HEaQsTjLZhLoXaHBiZ4gdQtx3W6LwEvHNHArCKMej7zA', // Plataforma pedra/caverna
-        f2_el05:    'https://lh3.googleusercontent.com/aida/ALJJyrCWGOpmLkt5M-T3YIPthxYD6oHTpxjzwWG7eohXNEzCViZmk8vDcRiWui78jXoovORy4Iosvks5c0fwS_gSYqr35pZJqPt5eIJjMeIoLRWZO9Z8KqXi7hvriWvIBb-bUAx4KVI9YOzcotXhpH47-T0leNAkM2xfKHsWI65XB55C014Pn3bXsiTGf9pLruRkDINzCvQqgjfjN6MyVRIkY5faQh71gPk9uUeulSFQ2eX0m1cKDQs5iGTMDrs', // Rocha empurrável
-        f2_el06:    'https://lh3.googleusercontent.com/aida/ALJJyrB6IoNod6vu-iiVAPN-IgX15mfqegjorPeCQsoS2q6HmpHbnz0lEhbp5R34oM7UKoEipF65AWjn0e55_nfSIj-ZSjiCCUEF8eQpIrsvWWAB4xgX1n46zdeEK861WX5bVJ9bxpuYdow99T_KGqn8iZ6_6iONGp_xvcdkUppUmgFyaqV768O6gePo9pdOfWHM3Ocyw35dguc34iFD4J9JduygVce_N1iakHTA0Uo_K63c83QKcevSJ5o_4uA', // Lamparina
-        f3_lagarto: 'https://lh3.googleusercontent.com/aida/ALJJyrBDxWSSdQvr2LFdUokBX47sgMl00h-ZhkuCvP_Zd4-vQ-HNFNn0O7XyleWfMzwa4342a8eDZlrJzUddMOC3hVHcDM_otD_4d5vuz_8EA0B6MolTgCSNuMOvj1RfWqO9RvZ5C6jk77tj0FVLkjcz5uXUz3r8UXwX7J141B7Gio21mXG62GNx-toy4eUrY8XYQ9GjJQYl8SnjnHdm6CpiMw3xZazcA-zk8DtLNxCK2ml0PNrI7EnnieXlaGs',
-        f3_el02:    'https://lh3.googleusercontent.com/aida/ALJJyrAQatsSAJQOOaBXYbefMZrWbW7VIdwhxHNv48OemFyGoeOsuShsvGUWM587-pyWuGtHp39VvLY9XTUGb_Q47n3m262E_ybBy6iM8bEEr5WKKo7y0o3cVTWr0GZifFmbi0MA9su48H1G_tjK3fC1qfq5fNFMiZUXBcpX88DlSU4PyZtWDRQY0VJQ0DvcOylygkxN8XJiNODNldGwRhq8xWr6RY2RxVNocyecyxU_gfvtNsrBg8-ZGAtnCw', // Besouro resistente
-        f3_el03:    'https://lh3.googleusercontent.com/aida/ALJJyrDN2lQrxH3cd7KdCAmZwgde3UfbtEHVknI4xyR2MD6slvdokpMKtU-I8_yoXapkAFLxuyl63D-F_NGhNcrwTV0j9baHLdOJuEvZKEGlu-NJ-gkDHC3LP5ztOv9Mpa9SMLeHe5PhWtZpjRH6ep4oITieqqgOFfFjfi-Q_b2Jgl0TzoAxsQYGzf148o7R3JSxd2lS9LQTGRtIF80eDIb4pFxrxOsd6Ixm4yjIkstBnEOiS1HyqQKdqItEA-w', // Pilar ruína
-        f3_el04:    'https://lh3.googleusercontent.com/aida/ALJJyrBuyFN86vx2RQetP22JAWIuQ5kD6aHLopOTEODzXF0KmqzygVrXBW94tAhxLKuziZG5-R5eWVdh4I7rEdIUf2vDdOWF-NHTO4MhUNngbfMx9wlEcr30ASJ74tUYHNIFADedm9v4KdYGuPHmRKPOEsuy6MuC6Gl6-NYTPlnF6bTNLHHlsIHTTz8wXlOdWRH4HV_RleWxeB4XncLM9q-Drq3yRgy4UMd8pkNdOoouCxrqdNRFElmki9PKOwI', // Plataforma que afunda
-        f3_el05:    'https://lh3.googleusercontent.com/aida/ALJJyrBHkMky3JzXz-43vA0UNEQO2TKQcyOnd9cbIycbJqPMqkmXFANnPEza0UL0ORw5RcyPA8wyRp7a4QYXjtGE5ASRfqbS2j0d_J6sImFBcwOm-fxlkuotuppZYeeHtNbqe2g5YvwQ2hPWLJKM5qQiYA-JoHU2TUmA2wEtIaxeACfKQYEKUbE-6zXi3I5BkG_A5S29Gd-sKkFY9QStKC6exUXLrz5-mBuG2c9ysbo9z7agdcK1Pto', // Bloco móvel
-        f3_el06:    'https://lh3.googleusercontent.com/aida/ALJJyrBsA7srXkhqHr_cDvbIqpha6ZVc1qK0wkmzoshOi1CkHKychaPmOKOkgaFXY-zeVS-NXCamVRCKNFMu1wSjHhrBUobgirTQHkCw61XuWbsI3Q4XwZay4axyuLDzlCsQS6B8UGbQAGwcjv9ydAY5dBxKtKVMd18YKLuO7gq5tFETRKB_uKPMvtg1feNvFTn9dJsqWZQAuFXg-lRho7opnxgGnx1R4RBcx-MJ0b1Sx9ndVbWmhQiClDLHEg', // Mecanismo ruína
-        f4_suricato:'https://lh3.googleusercontent.com/aida/ALJJyrDi4GAupj5pbmWskfmkEMj1K6hXTinRyI6kaC7u7PYraJ26i3PuNuHtgYtorcEiz4QBm3EgRZRglNrV0ZZNSA1gEEyj-uAcgdQsUMV-Pu_5HIEvsMS3-E2WYujcDhBQa-4BmzqDVr-yHu9pMqj9fHmOj5pegg0Vk_iiIL_t8SY3aBbyCEAF2n3fj6d5ylnxlFl6dILlLmyDxG9n592vw6CzS6GK8dt5gFoPxnDyzyzczkWSJSLC9x6nAt4',
-        f4_el02:    'https://lh3.googleusercontent.com/aida/ALJJyrC1b1lpc_dFnXqhVRRDDvoSRKF5J1EAYnEpOkwG18ue0iw7JV2XMFr0yPAzJyQYQqXKg0CnEcufq47PwMwnYdz7X8oCOZ2yZ0yGaj89mq6rmyN6dJsHUEhe-KkF584EpUCbPvkyJDFBLrKMONPOLp92uECYmdxdZED3TGpWcOgfA5qDSefpgJeizEr8HZiugKHRG1W3Oywpymny32lII9LLq7NEfExxTJxJsRNH7pZODDTffRkaBOIdaio', // Ave territorial
-        f4_el03:    'https://lh3.googleusercontent.com/aida/ALJJyrDlVLHkYhgDt-fG0OK5jyVNPJpK27AAfKxmW615F2hoREf39OX6yYOUxlD80RiqyOwaMe3twtDgIRr28DR8aRqMpW7l8gCeIq1gTbFr90uJ6hQdN3xKqqQuOPkxa65yWI4IFkLrXoMO85HxLId3eepjNO1_2JjiaHQs2TFib4L9LMQYe039T28g7FTm_pmCWhts_2F61c2xsGlz5ZZgi4cHc5iRwWTq5kUNcq17OLWEil8-L_8qVpyjm7s', // Plataforma cânion
-        f4_el04:    'https://lh3.googleusercontent.com/aida/ALJJyrBQbdovQLoi-Bu4UjwUd8MtoW3CI6bzViyA5nQGpV5dRdhenBfubXquVZxfmD8IChttBIO8hmeo85SOxJnUKEVOlu7K_rjGtAxayrLY_UCGphwR-DhE3-MNYxI5Nc0H9E-H-kQBmQHF5nuIK1W0bOyR1MW_82toSssrS1i-4uzvm9NYGtdtXGHYYmJY1bztHovqDycQhW4fJ4PvfM6PMNltdwShjH_2HxhJxPlapR30gqJhALJ8kSyCmKY', // Bloco túnel
-        f4_el05:    'https://lh3.googleusercontent.com/aida/ALJJyrBbBnDimf7xyuDt3HKkt2tDpMS2myTWdjYYk1TjUTytetXhcrjaQ8zUDkSfblpDQ9tFS5OF8ADBT0Wc-7WugwXAlhNgvRokka_PKIpjnHWhSUEIltSrH3YNpoWgQGu0FXD4Cvzvu06qPF7Z7qxV82QbHjkx1001swCgsUmsuK26h3NwZvVKG_61-BG_iiNvDyaVoAzuRbMnBxpnNcwPL7_k_QTArnfQddsxp6RQNdxfnxJwMoxpmG2kbRc', // Interruptor
-        f4_el06:    'https://lh3.googleusercontent.com/aida/ALJJyrBSQOk-V1KI6mNQ1Urn36C8UC_buQgAN5vGzxE1VrRV8q9XazPs9gcsEwmWMGxuSTqiobrCQ-pM0s-kRqX6vrewXgYGMtGYt--lbBhppiSBeqlz6lL16vJz9uQwt3iKjNno43flu-7NBBKQj_zAyljh2zGajUuGXbUZ1pF1IdGC5rOyoP07_2JZEBi_epobf_PPQfzyNdd9G5iJGuC88b2kzyDr-fqov9Cvg4YBvEZkX7Mpxs5iXlo4l0s', // Porta/barreira
-        f5_raposa:  'https://lh3.googleusercontent.com/aida/ALJJyrAoRF-HR0L4NRl7chPppQpW3ElJaDFYHBD1kX_XshUaJi3oK0Azfa_Grz3eTCngrob1ocqh9-k7ClXp4SIPZ6YHNAQpaGtrvBgTh0aq4hLGO1sCT2iHETrzFze5x3UJxBD-9gdZ_4IRMiW13VaxJhAw96d7S2dlf4fjfi2Kdp6ZV3aOkdcWSl_HMSRFGOy06usQE5-oPPDXwhC-bE9u-_2iRha3SlReZWOQfTqSm1T60Wt3rCzaNKjMyg',
-        f5_el02:    'https://lh3.googleusercontent.com/aida/ALJJyrB23XHhSCh4IFkyJlVK1lFbvBqpuQ0nBRbM5wPaHeBP-8l3UMaXj4_Aw9RtfsBsauChFUlcRGt76ZJXP7-W3CfYnvNV7Tsv0lewcW0C_xwX9wpc7cmDl9eOminTNzpeQ-jXVdPAoayofTavyGrmEX9-cMoiqTh6t1PokOeXYCeqGJtJK-y3ToIFwj9ZMFQUtavyvc9V3uT5gO5yopeHeLJmf9GCVXVo0ZYNqxEUxamNvLV66I-F2ZCfi2M', // Escorpião Gigante (Chefe)
-        f5_el03:    'https://lh3.googleusercontent.com/aida/ALJJyrCWTPAJynGfaubbOtB3lFznauQDXkCii0KeUlwptmr2CtFHYZUnaYRJKU_ALxxd-BAI0uwAn2lf1H9Bya8VXVZrBfM6BSUbbVNTgSaPN5tx39mc9TvgAS2auo8ILPCwWn2xJRRNF_tgzO2syUZml02WfYaPUngbgqd6ZIA3bBX8Vhs_KdBHrkFUryebx7_smsI2BVYYt3mFF4eH1g_1WrPFAcUdrNdMQwSdkbT2ayV3qptjW_DSEi3Hmho', // Plataforma deserto profundo
-        f5_el04:    'https://lh3.googleusercontent.com/aida/ALJJyrD-6PjX--su0YGJK7AEXt9GyTlQbvgGt_-dCDDr90ietym4OjU0PXH8GFtbi0qh5jNYsB-2akjQJ9bkjaW4V1gjKVxKOLyqs3R5iyes4nyOQxEd3aoRMvfWHOBrKCgkD3y9WWJO3WTBRRd9jMok38yMcq6cJPpC9Me4_sF3cB06Xs6E6YvIRy1AUDCFSaOlNnjePAk6ajHBDU1XvYkQ2Sq2TTZ2E5E8dXDp0lNC2ztVScpVr59f4kR4zco', // Rocha arena
-        f5_el05:    'https://lh3.googleusercontent.com/aida/ALJJyrBSP9DQ1AszsAl9T1_7Fa3udeA7sKd_ZeB01D1zGRiL7jCU-s1qy80IEGpJobD8AVa4YuCG5QZBwsJpYnNyLQLGtW5kno1M3phcaUOrg7d7-4AjoyeFlQtkhvrZ-0mbi3GrREBf_C288BM-KhnbswX4zNi5VqxrWP3f45GnxDnw03bNaDzmNBcGB_QXhpvaOgRBTXJfNLTSWaOtwA4vtAslrZPj5Dyreh6_Mmo_DcOIpGBOe25kWflmFCo', // Mecanismo barreira
-        f5_el06:    'https://lh3.googleusercontent.com/aida/ALJJyrDPKdlGNXxiVf0_1thEwFwzkcnZBwkVtULYNMcNA32FXilbmdVh0A44Zniqm67rtnMcf0QvUMs2HYsPSODrDO37rxZ5SJOQRqyxezWTvOpce_c0NUMwzzT9B6t9txCcGbsajIkkBAELGtzcVT6MvkPebWvsu9oSdlVgCMVyviwp9iAK_JqfhZMPusJGrSDUyZe32FB5n7FExVgVkbxZdTgtDKKmvcf5tPKfk6n3FywNgoaIKD1mzKwmwR0'  // Portal da Arca
+        f1_camelo:  '/stitch_no_a_grande/w2_f1_camelo_c2e79c.png/screen.png',
+        f1_el02:    '/stitch_no_a_grande/w2_f1_elemento_02_aa9484.png/screen.png', // Besouro
+        f1_el03:    '/stitch_no_a_grande/w2_f1_elemento_03_a27f19.png/screen.png', // Escorpiao
+        f1_el04:    '/stitch_no_a_grande/w2_f1_elemento_04_16bbde.png/screen.png', // Chão/Plataforma areia
+        f1_el05:    '/stitch_no_a_grande/w2_f1_elemento_05_8bde17.png/screen.png', // Areia movediça
+        f1_el06:    '/stitch_no_a_grande/w2_f1_elemento_06_758952.png/screen.png', // Recipiente de água
+        f2_escorp:  '/stitch_no_a_grande/w2_f2_escorpiao_a18848.png/screen.png',
+        f2_el02:    '/stitch_no_a_grande/w2_f2_elemento_02_938138.png/screen.png', // Cobra
+        f2_el03:    '/stitch_no_a_grande/w2_f2_elemento_03_3fcff3.png/screen.png', // Besouro teto
+        f2_el04:    '/stitch_no_a_grande/w2_f2_elemento_04_62a6b4.png/screen.png', // Plataforma pedra/caverna
+        f2_el05:    '/stitch_no_a_grande/w2_f2_elemento_05_ccaf2a.png/screen.png', // Rocha empurrável
+        f2_el06:    '/stitch_no_a_grande/w2_f2_elemento_06_7de7ac.png/screen.png', // Lamparina
+        f3_lagarto: '/stitch_no_a_grande/w2_f3_lagarto_9e4440.png/screen.png',
+        f3_el02:    '/stitch_no_a_grande/w2_f3_elemento_02_efd9f4.png/screen.png', // Besouro resistente
+        f3_el03:    '/stitch_no_a_grande/w2_f3_elemento_03_46f883.png/screen.png', // Pilar ruína
+        f3_el04:    '/stitch_no_a_grande/w2_f3_elemento_04_b8ae90.png/screen.png', // Plataforma que afunda
+        f3_el05:    '/stitch_no_a_grande/w2_f3_elemento_05_76bdf1.png/screen.png', // Bloco móvel
+        f3_el06:    '/stitch_no_a_grande/w2_f3_elemento_06_d28411.png/screen.png', // Mecanismo ruína
+        f4_suricato:'/stitch_no_a_grande/w2_f4_suricato_e652d3.png/screen.png',
+        f4_el02:    '/stitch_no_a_grande/w2_f4_elemento_02_719bdb.png/screen.png', // Ave territorial
+        f4_el03:    '/stitch_no_a_grande/w2_f4_elemento_03_959c07.png/screen.png', // Plataforma cânion
+        f4_el04:    '/stitch_no_a_grande/w2_f4_elemento_04_acc422.png/screen.png', // Bloco túnel
+        f4_el05:    '/stitch_no_a_grande/w2_f4_elemento_05_80880f.png/screen.png', // Interruptor
+        f4_el06:    '/stitch_no_a_grande/w2_f4_elemento_06_7094dc.png/screen.png', // Porta/barreira
+        f5_raposa:  '/stitch_no_a_grande/w2_f5_raposa_6485dc.png/screen.png',
+        f5_el02:    '/stitch_no_a_grande/w2_f5_elemento_02_59365a.png/screen.png', // Escorpião Gigante (Chefe)
+        f5_el03:    '/stitch_no_a_grande/w2_f5_elemento_03_6af7d5.png/screen.png', // Plataforma deserto profundo
+        f5_el04:    '/stitch_no_a_grande/w2_f5_elemento_04_e80c3a.png/screen.png', // Rocha arena
+        f5_el05:    '/stitch_no_a_grande/w2_f5_elemento_05_bee549.png/screen.png', // Mecanismo barreira
+        f5_el06:    '/stitch_no_a_grande/w2_f5_elemento_06_012e72.png/screen.png'  // Portal da Arca
       };
 
       const w2Sprites = {};
@@ -1419,6 +1419,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
       }
 
+      const parallaxBgImg = new Image();
+      parallaxBgImg.src = "/src/assets/images/bg_mundo2_deserto_1798440410848.jpg";
+      function drawParallaxBgLayer(scrollX, scrimColor) {
+        if (!parallaxBgImg.complete || !parallaxBgImg.naturalWidth) return false;
+        const scale = H / parallaxBgImg.naturalHeight;
+        const tileW = Math.max(1, Math.ceil(parallaxBgImg.naturalWidth * scale));
+        const period = tileW * 2;
+        const raw = ((Math.round(scrollX) % period) + period) % period;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        for (let i = 0, x = -raw; x < W + tileW; i++, x += tileW) {
+          if (i % 2 === 1) {
+            ctx.save();
+            ctx.translate(x + tileW, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(parallaxBgImg, 0, 0, tileW, H);
+            ctx.restore();
+          } else {
+            ctx.drawImage(parallaxBgImg, x, 0, tileW, H);
+          }
+        }
+        if (scrimColor) {
+          ctx.fillStyle = scrimColor;
+          ctx.fillRect(0, 0, W, H);
+        }
+        ctx.restore();
+        return true;
+      }
+
       function drawBackground() {
         const th = st.theme;
         const sky = ctx.createLinearGradient(0, 0, 0, H);
@@ -1427,6 +1456,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         sky.addColorStop(1, th.skyBot);
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, W, H);
+        const hasHdBg = drawParallaxBgLayer(camX * 0.22, st.darkness ? "rgba(15, 23, 42, 0.62)" : "rgba(38, 22, 6, 0.14)");
 
         // Sun / Moon disc
         ctx.fillStyle = st.darkness ? 'rgba(226,232,240,0.18)' : 'rgba(254,240,138,0.45)';
@@ -1434,6 +1464,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ctx.arc(760 - camX * 0.05, 92, 46, 0, Math.PI * 2);
         ctx.fill();
 
+        if (!hasHdBg) {
         // Layer 1 (0.2x Parallax): Distant dunes / cavern arches
         ctx.save();
         ctx.translate(-Math.round(camX * 0.2), 0);
@@ -1448,6 +1479,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         ctx.restore();
 
+        }
+        if (!hasHdBg) {
         // Layer 2 (0.45x Parallax): Mid-ground dunes & ruins
         ctx.save();
         ctx.translate(-Math.round(camX * 0.45), 0);
@@ -1461,6 +1494,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ctx.fill();
         }
         ctx.restore();
+        }
 
         // Wind sand streaks if stage has wind
         if (st.wind !== 0) {

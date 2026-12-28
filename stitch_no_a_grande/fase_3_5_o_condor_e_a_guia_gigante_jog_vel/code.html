@@ -320,12 +320,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const noahAtlas = new Image();
       let noahReady = false;
       noahAtlas.onload = () => { noahReady = true; };
-      noahAtlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBElq7VzunHdi3LbHE2qOZt8v5rRBmF4OuVYrJt10SmiwsNSZxDyy63VSw_8lU1-QNzoTyl8BlTbeANTnrhioxQAAN02HaQDXB1GwQwWHvPBa6ChzFAvOeOQ7Wp20PPX_EyzaBZ2Y4D2uvOjVRSHqX3aUDlrERswlJkMq9Rv_QY7HxkqPnUhmE7aiArB41z3pXZKklxIoBaSyNQD-iMUyI4YezGJcTHctumvXuO7NiClj5s-A';
+      noahAtlas.src = '/src/assets/images/noah_atlas_576x216.png';
 
       const opSheet3 = new Image();
       let opSheet3Ready = false;
       opSheet3.onload = () => { opSheet3Ready = true; };
-      opSheet3.src = 'https://lh3.googleusercontent.com/aida/ALJJyrC0U68XwZDPrggvRDh7fnzOprTdqHq50Zh7sT0VaFwFj67wUWHPT1URe7ax3Ry84gwq_KBeK1lZKp2BYJvG2KYaFNTVhSFQLauojOJmp4cOwUHBMrm0uum9s8ntTaOc8T-RFauaU7hchQkBQLRSJYFxCZ3RDVwUXUH2CYC_6jy6rQ0yl_viQB8gHdt26v6PYI5lNBxVC5x2eroL2XfA_L-NcFJDu1z-0Sd6iLzVMIk_pxnnbvo1WL7x3Q15GrmB4lcDCejBUoo';
+      opSheet3.src = '/src/assets/images/oponentes_mundo3_transparent.png';
       const OP_ATLAS_3 = {
         morcego:{idle:{x:76,y:15,w:104,h:170},move:{x:289,y:30,w:188,h:155},attack:{x:527,y:61,w:226,h:122},stunned:{x:801,y:30,w:190,h:158}},
         ave_territorial:{idle:{x:66,y:253,w:124,h:149},move:{x:301,y:231,w:163,h:148},attack:{x:555,y:217,w:168,h:186},stunned:{x:808,y:231,w:167,h:153}},
@@ -354,7 +354,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const noahActionsImg = new Image();
       let noahActionsReady = false;
       noahActionsImg.onload = () => { noahActionsReady = true; };
-      noahActionsImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBl_Hh4PBK9fu0lTTHkh38WtyFUK3RMjkrAUo4iIYyPvsZ6AAWambBukPSHZpGgAw1_cLkPM_bzS5_qtKox0tReGEStcEzPoQ4B1WhdyG4uOAC5_UM7dg7fmdHHWtbX6djvLLccheLeGJRiR6twWRl19TcjdeS7OesbGU9Thie-uOVhYeWu52dnjwGETlRnXHpiBKjQCbFGCG-JuOnfY-vE2l5zTfJeuYOK3gRgCXNA1vxJYEM7vZ3ZGDAOvcxvrMfwEg';
+      noahActionsImg.src = '/stitch_no_a_grande/atlas_transparente_no_a_es_extras_mergulho/screen.png';
       const NOAH_ACTION_FRAMES = {
         staff: { x: 20,  y: 56, w: 272, h: 201 },
         dash:  { x: 565, y: 64, w: 227, h: 193 }
@@ -363,7 +363,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const collectiblesImg = new Image();
       let collectiblesReady = false;
       collectiblesImg.onload = () => { collectiblesReady = true; };
-      collectiblesImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDeaDhBQrKYLONztCue3TZgBXAJH8lEFnSiKTp78nvCiE7_9JMwQYK_ipm-xUuXExwpvTbPsYubSkj176xvfN4sBxF2cWmZwqsAGiOnjuBxPFnS-F-HCs1HENnHffJAD__ux1KGvXeIOMj-ta4FxzoEAXse-qLRUPBa87v12fpv97SL0xQ1CwwaweSYE_7m3Hiee46v8jFtv2BbD1eL7LSwVxHXlvHSDbjKbPOhNX4s6wksQ34ngt0KBxVL5c7zodxkS2pilw9R';
+      collectiblesImg.src = '/stitch_no_a_grande/atlas_transparente_colecion_veis_checkpoints_arca/screen.png';
       const COLLECTIBLES_ATLAS = {
         grain:  { x: 15,  y: 25, w: 221, h: 232 },
         scroll: { x: 266, y: 25, w: 231, h: 232 },
@@ -382,35 +382,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // All 29 Mundo 3 Individual Sprites (uploads/w3_*)
       const SPRITE_FILES = {
-        w3_f1_aguia:        'https://lh3.googleusercontent.com/aida/ALJJyrDY9VBt2-GNJlI4W0egASPFcyIphg2Ku3nG62erjtajtiYGcrEd56du1Dkyp7ngzVXFg6Hk1KPheV72aaFjynZP7mnRloQEFSSZ1kyda83UnU5DD0oEMbmKGQqQVsEMDH2p8H0hA2pKf8apGKF2Pdo4bEQoi58__wLMZpzmLxovOgRphPANi6BuV0ShU20fcNih8NRvpQMe69rE2rPcCwj9pQ3xrrctyCWylmxtlHk-pSF5dVRwJMQYc1Y',
-        w3_f1_elemento_02:  'https://lh3.googleusercontent.com/aida/ALJJyrB1HZ11Gjb5k0uoiPiHz3xelMlzTlWQH6A88HdLAUD8dDPkTLN6hTf6vx0hsJT4BWSroatiYz1IZbCGirLDj60B1kE4SYpIO561HEnUU4-XnwaXpketlngtF-k-98KTwYXPh826fQY5EBmtLq-RG_yzHX7n8NIx3BveKBYJ8kIIqSFBPWN1lrgsmu8mwcW3jvR48eV9I52kXwOQgk37X3RDwVuAsTGeejnfoSDTZxI3dg05p5fkFyPt9u4',
-        w3_f1_elemento_03:  'https://lh3.googleusercontent.com/aida/ALJJyrCy1T-d6CfBzoLyohdHctp3GcDRiv8994phvFK7NZ33X4IxaGNT8UHQMRUkuwiM46Nt91qEGn-nJDLIV7KsodgPo5BefXV7wHPOryOizKxQYImhUGr2FPKiXSnhuV43KI8Ol9GnqX0nUzb-kGz-4NAcrbulLjsoRUdLbNH2vaRo7tk4uNJwuwkWe9zncfgKL7COX-pBdiTBv1TlHBmePM1hvA0UT8jh2awDSqdFN36IXVmWVS_ZwKLhX8c',
-        w3_f1_elemento_04:  'https://lh3.googleusercontent.com/aida/ALJJyrBheUQHWX9S_wR6DPNAjAQowS45kDeadBEgAsFKgPmQ0xJ3rsZzoimucbZAnzMqzcP19rp_jR0HjjXILh9cZvyCg20o2xskATq2WnWRXlmCVwnd4QzpvJUfeaCB_CU7Go1GKy7CbQiW0KhgkwGBwMJLAlSptSynnDZE44kt7A1np-74h9fRkcCVcQFOca3dUmNAq7VO_tHyze7Kixe1FYIqbOXdmt6YdHb8enQJJlsTcWvEGqU921ZInHM',
-        w3_f1_elemento_05:  'https://lh3.googleusercontent.com/aida/ALJJyrD-VHRnnRe-vGuRhWgGTjcTAo4gp5j4ObjFsYQ2tZD6vv9gbOfI6wH_TnIL7wieMKIMuFVVVNPyFWsqgLSq4cG_2r8Vhhrdc2h0wug2oTA0sODEeeSSif2NHfsjcLNlQrm9rfTovoblIWpTTOi6iZZH_Nbps9kBSEo555LHcu3FR_YI__QE7sK0ZLMEwFKitllbzlr0r-PjOlFI1Rbg7l29v9F-ZPabuHTVsQH8W0NB9EQB_19CZZpOynQ',
-        w3_f1_elemento_06:  'https://lh3.googleusercontent.com/aida/ALJJyrCBQPIELf_nX_HDzONgp0xfYqQccGfLagLeR5tTO0HyPYiOdishFlfEuf420K9pdnPhFp0_-PA1L7nq_IYlmlLarZEuscJwNAo9DRiVfOeZWv2oM566oQEgs7rc0G3IBVfJNBZWal-W7m7p6D5HiDq2ZkpHSJ1JDXdIXGyiYKE6ZThWOoGhRUKL6mt7tnuinIpuTKIelagamtVl-FFSy3sEJ66QF7Mr0dbffBKond2cOEz-g8CKaBFTKQ',
-        w3_f2_cabra_montes: 'https://lh3.googleusercontent.com/aida/ALJJyrBEAs5eHzJoRpOFFPKzpFzJNfTcHkv6xqHvLJqq2wvN5KVIEB9T11Gt63pyMClYggI1UuoKYgMb4MO-qsl97wfLVv1f9Q7kZqp6UZcRJ5S1eSZZ_xBHAMTO9MaMBIZ5qptHSr8IYrhxxVj1vEI0T3l8DvKHx5nvrtGkDPfnBUOLfqO5dyCTb2b7nE4S2FMLt2lcPIWL7N-6EgOI7FEvoj8iP19a7HFMv2t6txAagwyz0VVcXlL8s4o1huU',
-        w3_f2_elemento_02:  'https://lh3.googleusercontent.com/aida/ALJJyrD1RNLpb4zgZNr8j8vMKkbM3SLuytuFPbE4ogq1NWSwAu8t-7TmW5E_zd_k5pFNSbtI3zShigKAqLo42jsujlAPH21UML_JwH3QBl1X7i04pNvpTTQGgyEU-xoV1ruMd18JwAHO2O90Uy8auDSzoQSufd5C-Kiwk5oi60t13Qu4xP1xZ6c9GMQ7-elfAVNHnhu1g1FxO0U3W7WkF52fTygeT9zpIjwsfbIFUCVfSWuZUEXaT9kc2SSvVFk',
-        w3_f2_elemento_03:  'https://lh3.googleusercontent.com/aida/ALJJyrAzVnwWYerujK_HL0Rr8RHhb8LKm-e222ZYglCy3kHF_wJlUq2f4D6MiDnaVDoVkagFDdwhLseVVvj0aZuBguwxvtP0flewOQ835AIKvYrbxdW738b8HwyjpIoJuRfZL9CQP6Q4AH_MsgvUWZ7JWjAit7ikaW-jFPR0n_hfIUTLzo4J3muUvJUXB884s-6Rdbmbn75jbunJIXrA79scA9plFyLb_pobZTa_CHHT6cuTIdIbTnFvoR7RpP4',
-        w3_f2_elemento_05:  'https://lh3.googleusercontent.com/aida/ALJJyrBqIuIfwRrEjEaJnTxlDyiaH-CGCA1e6rlFW-xvj2nFEff-iwWgkSluXPRJGH_jY4vM1MUcskLMcb_uVlnml2s_DB7P73pFQZLRtuGyoteebmKvTlGALWiGwBFfs7MH71t9vsRJ3ZXUQxmAlH8ieDzs74_7hBRfOP0UvbNeTl35ZkEku9ebbbr8kK1KFdDJEO9kDj7YIWQEQE4rPvn5g5hOVC3OUNYlns3qggt3lhrpLB8eipRw9e9wqw',
-        w3_f2_elemento_06:  'https://lh3.googleusercontent.com/aida/ALJJyrDDcHdbA4aLNtSY3t4B4otwhZmISZqgO6W3jXFmDK0DAu02WUYafBv-MHzZzqy-MqpSvnwRjYwWXNUwlgcZCbybSNfZ6Gy_1W5yPH7lKMyj3BwMD-OwuiflnRd32abiDSEOKfqf8nw2Dv8xHpLXR00SEaxHdOvtalyGQRqKFzaCEn9YXulYW6qwdGa_Rx7TU82Rng3r2YYQgn7qL-7xzYBbl3sku_qP_PAnQJQN0ttpFzydbDO5Hxr4Nw',
-        w3_f3_carneiro:     'https://lh3.googleusercontent.com/aida/ALJJyrBOG6dC4KH1dXezeJmMFOz4e0uePnSqjTlQA1T757waz9Vd7yI9rW8HLefOIf8tJYAdYuTeDr_GQLSvnz_BtaERMpaLBwvPnacC2XPqL1tFgRbXuRB0DKx4d4Wvb7mCuSUmySdgwZD_1-9v3KglXsWyaEGA3_XPybocKfsX9HkEkepeg9XWS6SNe9ddKM2UQHPOSUFs6DqCYqkGwrNDEYmEvgeixbh4G6Dizfh-nQoBnBxtRqmJOO4GmH0',
-        w3_f3_elemento_02:  'https://lh3.googleusercontent.com/aida/ALJJyrBDEm3WmjuH-GrfDodBGz_8ztfUDdbV3bly1-MDGa7UdG_ABtE2Fyj0Qz4Re0EfYA7HlZ0k1PXAQ0_Y_9Gtz1xbAw_pNLcFiDq3cZcPjaZiOmEzKoHF_w9-Q8YJHv99MVMO65Xfje5HvXSKtHsIePsQetmbAY06bbLsUX8TXBGsLwoFGG1_74vvdzJQaXzMthPsypnrQw7C0Up9QgJ7p4L5NU_blz68fBWXSW3q-H4RertfOBo-v_5gyt4',
-        w3_f3_elemento_03:  'https://lh3.googleusercontent.com/aida/ALJJyrCay3veYTgQOJCZnOZy_qP5T2yRPEBLh3NjlZcerlLcMd-YrXnww4hz-RDYEOz8crPJ7HdxNBMIchWbyrb8cJkhD0oD37GgrAXbkOY597Ff16AsPGXVDC8pB34f9gZUKsdDUOa44bQ_DNWKwiXcpoLhjk4Ywg_IwJdum3yVfpdprgHCp5kYrkKE6q0zt0mp5Z81fnkWuXRm4TuCu6JSt83VR0nowP1HaJD2yz0Q8kByzfL9TGzHhx-WAQ',
-        w3_f3_elemento_04:  'https://lh3.googleusercontent.com/aida/ALJJyrCmufL0K04lZMyMmJ6hkPw5w08xmqycupgo8N_bs276t7u3uiP3vpjq9AH8oXT5FT0uVCl-owHeQBria7hUKlVIK5_7lllesqt2MQEA1kQziojP4B7Qjvo3_biGK1FvU78FCwjR08qirs5nNoaJri9-U1MECai9IH57UMsaV064SgygZWg4cQcr7NjvN55TJP_Yf65KdwCoADvpmfku0gYM_uXhBRH3hSB3z3zl5AuGaLMTGzKKeofNmlc',
-        w3_f3_elemento_05:  'https://lh3.googleusercontent.com/aida/ALJJyrCelpNPNbVMDW1x26TRXlBqLMWH60nBSxq2L9GppwSgsEASkGagfamCwNrcRf-PQoVRw_fJwOOV6tOfnB6Ebjvkj57HStEn9K8Zt12ae69hclPWRxCrMEm0NhLvlXo7waWHHXXhy-av-DNHL_qR1vLet87hh473FbUyjTHUJ4DYY8G95ADgQEG5ifGt8UzlXj5q2V3HcfSznfRn_M-Qo7uMoY8jhaVSNJJS5Zx5egN37ABRTh9OxSdw_88',
-        w3_f3_elemento_06:  'https://lh3.googleusercontent.com/aida/ALJJyrBA5Cjf55Ed-fRRvbyRii86jJYD_1CU0O_XwehBzt3wy943H_xUdaF9l4YqwsT0Be_RYFb1KZAbKsj9AnYWJsvRufYw83Fj6JLfriL0qM9WBQ9iCjQhyihf4UIlLYJhpTJVxDEt5dXnAQGlsYcd66Kf1MQ_tgzNlZl0hVPhCI8a7ZbUr2l1fXHKX7xDmdYt-viW7jM6R941RVOEVX2gaP5FuCiafw64I0WWcs9gLOLO3XVTgdNgM5zJvw',
-        w3_f4_puma:         'https://lh3.googleusercontent.com/aida/ALJJyrBZN_1bB_oaBbBmxhk-oWcpaWtM3KpEIMfl5vZ3djX626vdlH1yBP4VZsbj6syMpTl1lwGaMgYQtAuf8nJRb5FgE-uf3qFUyfJT43NJAm6Z7hZ5wYYmnR-GJ459ihWwbASU8M4OEAso0yygz0Qc0EkVI9QjbIyrY7sYAAHemaG6frG0ea_UW4Za_gLrUS0J-vYpe6WhFh7jI7b8OMe9ZPSiqpawzPQeRk3OjlHpTyi35VeS4Tjg1Ajj2AU',
-        w3_f4_elemento_02:  'https://lh3.googleusercontent.com/aida/ALJJyrBNvCQ5O7yA61S7sL30Qlc431p8wwJODbvRXYe8LG_8fQSReNdQCQNFVpwEv26Y8UVBNI7FVSsTg6ZJeeAAy9crz_sFmAfVs6mXxHOuReEX2KUGKNbXrabTo5NY5yqS9GBld2eUjTGqLgpCGKztwntFUoGXk9NEoqV2GsHLeG1WeGA1j1WyVFHfVMl69ST0f2YOSqfuwAy43Rk48_SX6faUBWbdC_BZ2C1i1zM-x_Iki12eiN1YwJHnxg',
-        w3_f4_elemento_03:  'https://lh3.googleusercontent.com/aida/ALJJyrDZY4KVZ_a0OqEl6MHX8iw5crd9heY_2tFi89JX4nuUZrZbRS97Am_ZYnYV3X1zfcoHbx3yv79HSBNh5yqVpBA2oaQ73JwspMESkw8eKyJyZL9-BCTAh25TynG1yGix90HgYEYW-NdgOZkHeMSyGcOv_p7V54upbuDSRhvX-BYlL2E6Kkva7myx4B-PRQHsxV5fOgrHHjL_N34xI-nrfdPe4kQAlI9HnLooaah8-px3c5Ud5v26V7waGA',
-        w3_f4_elemento_04:  'https://lh3.googleusercontent.com/aida/ALJJyrDRGiJvgOaZb4_Yg0XskRHha33EuHPW1fzEkG4vD1Er2i-B0saH0tqwsAIFyrIYYpf6d7PKF3_z_0Z-oJpNNBLfeaooZ4sRcFMJcQYF3fp7Iebf3a3TcUqKctg7fDBXmsDWnj92aby4GpvstKqewPWd0M1IWU4GFY_3atgyLpaNdN2HGjTXUf41p2fRNwPySvgLHLI-sInbRLsKnaO4QmNzqd0PGzDLTZ7axE-oluqRwqIeZz8fIYFzmw',
-        w3_f4_elemento_05:  'https://lh3.googleusercontent.com/aida/ALJJyrCrXiG7PNd6Mo1mqIyXhh0dqsdwIBqp96CefX6gPK-HBOE8g5nzm2743XMqXPkIxdBZhpGHzcEMwuLum1qU1feSh7JOZfDawdrksHP4bCTvhYCywY7uH_SOmIGKDhmlmAK1WqcMJsTD2SrEvCDSLEdCTjsWiX9BBCgNn6AiccU139xtLSmu7AQGNuyHjri6tVQzTR0ywGxKr-yv_k0D5x76eN-MDevduK8xJEAei3U5Ci3p71GRMVF-Y_I',
-        w3_f4_elemento_06:  'https://lh3.googleusercontent.com/aida/ALJJyrDBlgmfyr4puD8xirgUylOrScQQIGSYg9EHe9gpH0hALA4u3_JHxgOb5AmnuqFqNo8uB3p5kSAX27GkB88Mtfx20mroG7LUAeL5gAAr0zh67N2y1KhkjrkoJE1C7vvrF3cU0al0b_iyERXkFFfbf3vp4TfTi8fUH964ZIJ0r1Il4hjfdnUhePvG_u0LCzsLDmTrxa5Wm-9RtCe2rc9-SrQZnYb-sEyU1F9aPNvyq--WtzvVkL2bNA_28bw',
-        w3_f5_condor:       'https://lh3.googleusercontent.com/aida/ALJJyrA6tZ8_9aHzDqBGuLX08XEmbASkgOJrSXah4FpFw_W2lOgrdvyoEWN_T8RaX93T16DMvKz71scjGiuDzYMvq2Fgh4SWDnaBFOdptoYMVnROlg2uun0Bim-OoyvdX1Tb3wDO9RZQjUJPhCOI2sY1AyVBmpKhI7Da7Skh5Lxgp63mGuBKkw4bm4wd5Kp9wnOhBEUuqUGmI0xdGWqqhD9ZWqqupgMf6R4V9xZJE4869m_1BFyNx5Ele_xmdAk',
-        w3_f5_elemento_02:  'https://lh3.googleusercontent.com/aida/ALJJyrB3oj5uyf0dEO7fqip6CEAT-y8Bj1vNi5YDNBIyX44gtTGxWDI3f2BdLo0H9jgMKN27FgqAftEDChes5k_tv9rVCE6ifjhN0XkILWlam1KV2EW3uxBRQecFgSf7S3eT-weS1njolOcPc-M243t0JItbRfTh12UNqi0eKEmEUIdh8cgUiuT0NarpRcyLbp8vRFLJzM36HiCHNm862PUKA5Po7aidVJwenJb-B36yn6JQWBsZXL-L8SdYTxI',
-        w3_f5_elemento_03:  'https://lh3.googleusercontent.com/aida/ALJJyrCnASpHu2I0bjljq-0-LhynTqpio_zDsVGRe7uIH6gaG8ue7HD8ih03sutvgYoMkGVD2T7UBLawBV16f7SwsKgTFdoGcbTaQaC5pNE2uQfHTgjlk8rT36WMr9_R0BBQ5JHYEOiZM2p1imCN7XnOjVnMoI4Wh7b8xGsU7nszZn9eK2xvI0pJpp4-1r8CYji6EpIoF4p6SVK5f8bbEe6b7UjHTl9KIEIekPVT8MD1ImpPAQY2p6vLoj4iiA',
-        w3_f5_elemento_04:  'https://lh3.googleusercontent.com/aida/ALJJyrCKEGgOJjujBntW1QkqwcKn6GnT5y1moqCUuGl4ezegmSd5iyjeLafQLR-rjSzz15fKIB-Qzcdgpq4w25yg7pHWrhAw2TXpp5w3TPw3ORZd55e7GfBnLsL0_-6MqIQavUGGjKtjA_MULqkQaLq2NBbDEjBb6sZPB2BVMjC4xsNFv_b6k1ScWPT9QgK8RenI5Pn4BApC_FYCl5ztEAXNGS8gxsf5RYEkpsPlzXGzpVDviLxGbgeYN93w7A',
-        w3_f5_elemento_05:  'https://lh3.googleusercontent.com/aida/ALJJyrAiPmahSK92Mr3bU9-_ojE0n1QsHkIw0RpHhqZijtK4tw7g98j_pkPPafJds_a8SNqARvpdi5GMNhldjjcDdbS3n7e6vg49g7roPM4d3b4d7luc_1rFzkIS9fOvq00VfAP-rz759yCn9p8Ko3d7FQzbadjH_QjqjZw1gdkko3A39diXwPGf1Q1eLPvsrCCoVhYUHEe9Vmck6AkEk83sbuYboV1nTfCh6hk6yFIkRhHqO4iiWFDjtwtRzJg',
-        w3_f5_elemento_06:  'https://lh3.googleusercontent.com/aida/ALJJyrDXJex_d71yPscXE_F1Mgg5oayvJNOidYjvR3-ZySRly4TgWTtFaBlAg6LoGaXRF_fRzoAGtueC7euvcfv3AMS7xtB0M3Hvf8qkxw67VRca7soSB3bkvBj5L-SVJwvaCjYWShe35d1gjuHG6VJyMXchg15Io8kkMoGjAtsEp3YCa-Xgq91RWbdzyOwOnSEjIy1nhdkFTfwbOq0OvVakAzgHHIro1WITuaYhv6-XQmW081TMgv4h_Re4IA'
+        w3_f1_aguia:        '/stitch_no_a_grande/w3_f1_aguia_26fe0b.png/screen.png',
+        w3_f1_elemento_02:  '/stitch_no_a_grande/w3_f1_elemento_02_67ba3b.png/screen.png',
+        w3_f1_elemento_03:  '/stitch_no_a_grande/w3_f1_elemento_03_4f4dec.png/screen.png',
+        w3_f1_elemento_04:  '/stitch_no_a_grande/w3_f1_elemento_04_3e49fc.png/screen.png',
+        w3_f1_elemento_05:  '/stitch_no_a_grande/w3_f1_elemento_05_0a87ca.png/screen.png',
+        w3_f1_elemento_06:  '/stitch_no_a_grande/w3_f1_elemento_06_3b3828.png/screen.png',
+        w3_f2_cabra_montes: '/stitch_no_a_grande/w3_f2_cabra_montes_c45ece.png/screen.png',
+        w3_f2_elemento_02:  '/stitch_no_a_grande/w3_f2_elemento_02_c46189.png/screen.png',
+        w3_f2_elemento_03:  '/stitch_no_a_grande/w3_f2_elemento_03_1501c7.png/screen.png',
+        w3_f2_elemento_05:  '/stitch_no_a_grande/w3_f2_elemento_05_bd1a81.png/screen.png',
+        w3_f2_elemento_06:  '/stitch_no_a_grande/w3_f2_elemento_06_1ab4df.png/screen.png',
+        w3_f3_carneiro:     '/stitch_no_a_grande/w3_f3_carneiro_c7c882.png/screen.png',
+        w3_f3_elemento_02:  '/stitch_no_a_grande/w3_f3_elemento_02_a91643.png/screen.png',
+        w3_f3_elemento_03:  '/stitch_no_a_grande/w3_f3_elemento_03_4ac4f3.png/screen.png',
+        w3_f3_elemento_04:  '/stitch_no_a_grande/w3_f3_elemento_04_7f40e3.png/screen.png',
+        w3_f3_elemento_05:  '/stitch_no_a_grande/w3_f3_elemento_05_7fe4a9.png/screen.png',
+        w3_f3_elemento_06:  '/stitch_no_a_grande/w3_f3_elemento_06_b47941.png/screen.png',
+        w3_f4_puma:         '/stitch_no_a_grande/w3_f4_puma_02d154.png/screen.png',
+        w3_f4_elemento_02:  '/stitch_no_a_grande/w3_f4_elemento_02_22d108.png/screen.png',
+        w3_f4_elemento_03:  '/stitch_no_a_grande/w3_f4_elemento_03_0ca9b3.png/screen.png',
+        w3_f4_elemento_04:  '/stitch_no_a_grande/w3_f4_elemento_04_5c60a9.png/screen.png',
+        w3_f4_elemento_05:  '/stitch_no_a_grande/w3_f4_elemento_05_65b7ca.png/screen.png',
+        w3_f4_elemento_06:  '/stitch_no_a_grande/w3_f4_elemento_06_1c3e36.png/screen.png',
+        w3_f5_condor:       '/stitch_no_a_grande/w3_f5_condor_08edb2.png/screen.png',
+        w3_f5_elemento_02:  '/stitch_no_a_grande/w3_f5_elemento_02_adb6b5.png/screen.png',
+        w3_f5_elemento_03:  '/stitch_no_a_grande/w3_f5_elemento_03_b2c653.png/screen.png',
+        w3_f5_elemento_04:  '/stitch_no_a_grande/w3_f5_elemento_04_e7601e.png/screen.png',
+        w3_f5_elemento_05:  '/stitch_no_a_grande/w3_f5_elemento_05_cbaca5.png/screen.png',
+        w3_f5_elemento_06:  '/stitch_no_a_grande/w3_f5_elemento_06_186565.png/screen.png'
       };
       const imgs = {};
       Object.entries(SPRITE_FILES).forEach(([k, src]) => {
@@ -954,6 +954,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         cameraX = Math.max(0, Math.min(WORLD_W - W, player.x - W * 0.35));
       }
 
+      const parallaxBgImg = new Image();
+      parallaxBgImg.src = "/src/assets/images/bg_mundo3_montanhas_1798440411657.jpg";
+      function drawParallaxBgLayer(scrollX, scrimColor) {
+        if (!parallaxBgImg.complete || !parallaxBgImg.naturalWidth) return false;
+        const scale = H / parallaxBgImg.naturalHeight;
+        const tileW = Math.max(1, Math.ceil(parallaxBgImg.naturalWidth * scale));
+        const period = tileW * 2;
+        const raw = ((Math.round(scrollX) % period) + period) % period;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        for (let i = 0, x = -raw; x < W + tileW; i++, x += tileW) {
+          if (i % 2 === 1) {
+            ctx.save();
+            ctx.translate(x + tileW, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(parallaxBgImg, 0, 0, tileW, H);
+            ctx.restore();
+          } else {
+            ctx.drawImage(parallaxBgImg, x, 0, tileW, H);
+          }
+        }
+        if (scrimColor) {
+          ctx.fillStyle = scrimColor;
+          ctx.fillRect(0, 0, W, H);
+        }
+        ctx.restore();
+        return true;
+      }
+
       function draw() {
         const st = STAGES[currentStageIdx];
         const sky = ctx.createLinearGradient(0, 0, 0, H);
@@ -962,7 +991,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         sky.addColorStop(1, st.skyBot);
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, W, H);
+        const hasHdBg = drawParallaxBgLayer(cameraX * 0.22, "rgba(15, 23, 42, 0.16)");
 
+        if (!hasHdBg) {
         // Far parallax mountains
         ctx.fillStyle = st.mtnFar;
         for (let i = -1; i < 6; i++) {
@@ -985,6 +1016,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ctx.lineTo(mx + 220, GROUND_Y);
           ctx.closePath();
           ctx.fill();
+        }
+
         }
 
         ctx.save();

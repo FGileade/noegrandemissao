@@ -330,24 +330,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const noahAtlasImg = new Image();
       let noahAtlasReady = false;
       noahAtlasImg.onload = () => { noahAtlasReady = true; };
-      noahAtlasImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBElq7VzunHdi3LbHE2qOZt8v5rRBmF4OuVYrJt10SmiwsNSZxDyy63VSw_8lU1-QNzoTyl8BlTbeANTnrhioxQAAN02HaQDXB1GwQwWHvPBa6ChzFAvOeOQ7Wp20PPX_EyzaBZ2Y4D2uvOjVRSHqX3aUDlrERswlJkMq9Rv_QY7HxkqPnUhmE7aiArB41z3pXZKklxIoBaSyNQD-iMUyI4YezGJcTHctumvXuO7NiClj5s-A';
+      noahAtlasImg.src = '/src/assets/images/noah_atlas_576x216.png';
 
       const collectiblesMapImg = new Image();
       let collectiblesMapReady = false;
       collectiblesMapImg.onload = () => { collectiblesMapReady = true; };
-      collectiblesMapImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDeaDhBQrKYLONztCue3TZgBXAJH8lEFnSiKTp78nvCiE7_9JMwQYK_ipm-xUuXExwpvTbPsYubSkj176xvfN4sBxF2cWmZwqsAGiOnjuBxPFnS-F-HCs1HENnHffJAD__ux1KGvXeIOMj-ta4FxzoEAXse-qLRUPBa87v12fpv97SL0xQ1CwwaweSYE_7m3Hiee46v8jFtv2BbD1eL7LSwVxHXlvHSDbjKbPOhNX4s6wksQ34ngt0KBxVL5c7zodxkS2pilw9R';
+      collectiblesMapImg.src = '/stitch_no_a_grande/atlas_transparente_colecion_veis_checkpoints_arca/screen.png';
 
       // Load Fase 1 sprites for Tucano & Ark gate accents
       const spriteImg = new Image();
       let spriteReady = false;
       spriteImg.onload = () => { spriteReady = true; };
-      spriteImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrCGn3ebZ2ux9Wp3BhCyW5kUlmW7X-ka4kFzYH3-0CW3e_6KaFdQ7pPJi3TE339u8ZP7xygWrTT16VGc0R-d0PsqIo0DjjyF4YGHdeNNaJtYpXj5MW9408aweNZRbcs-PyhfOWDenhDx98RYND11K0yXymamwJ4T9MRBmnGbf2FWUu6F6hg-qwx_MJAHNfLAnlmnkD5N9vELJCI9qDVyG1BM-EN7PgORC7Cec7fni9grOoDcdCg0';
+      spriteImg.src = '/stitch_no_a_grande/copilot_image_1798390833707_a32ff8.png/screen.png';
 
       // Load Overworld Map biome islands & scenery props
       const mapaMundosImg = new Image();
       let mapaMundosReady = false;
       mapaMundosImg.onload = () => { mapaMundosReady = true; };
-      mapaMundosImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrCDaqC25OeH2xJUKXURAvbVvDRgKQFoECKQcTciKc9TFBvETPf-A3dsPVF9T6jByZQsROD7to-gyTOEp3YRUZGR0fAD5JnrpUBz5-mi8YfbTWcyUZvDmXdRnGa5jWcS0dq69OVRbOi9OTlzGvLgDC1VDZMGf7SanP0G1gE3OMrHWV4COSeEItZX1BNx7nSWCF72z1S46gyo48r9TJnSi9QIZd7T_KDmmJQhOA7IUWW01V2wA6nxLilj99a-b-s4Ums5';
+      mapaMundosImg.src = '/src/assets/images/overworld_map_atlas.png';
       const MAP_SPRITES = {
         island_1: { x: 25, y: 88, w: 222, h: 230 },
         island_2: { x: 303, y: 100, w: 219, h: 218 },
@@ -361,23 +361,75 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         prop_5: { x: 1152, y: 530, w: 167, h: 155 }
       };
 
+      // New HD Pixel Art RGBA Overworld Atlas (22 clean transparent sprites)
+      const overworldNewImg = new Image();
+      let overworldNewReady = false;
+      overworldNewImg.onload = () => { overworldNewReady = true; };
+      overworldNewImg.src = '/src/assets/images/overworld_map_atlas.png';
+      const OW_FRAMES = {
+        ilha_floresta:       { x: 16,  y: 18,  w: 176, h: 206 },
+        ilha_deserto:        { x: 208, y: 45,  w: 174, h: 179 },
+        ilha_montanhas:      { x: 398, y: 16,  w: 169, h: 208 },
+        ilha_neve:           { x: 583, y: 25,  w: 167, h: 199 },
+        ilha_oceano:         { x: 766, y: 20,  w: 173, h: 204 },
+        no_bloqueado:        { x: 16,  y: 278, w: 136, h: 129 },
+        no_disponivel:       { x: 168, y: 259, w: 137, h: 148 },
+        no_concluido:        { x: 321, y: 278, w: 126, h: 129 },
+        no_chefe:            { x: 463, y: 272, w: 130, h: 135 },
+        doca_arca:           { x: 609, y: 240, w: 186, h: 167 },
+        ponte_madeira:       { x: 16,  y: 437, w: 181, h: 120 },
+        ponte_pedra:         { x: 213, y: 434, w: 175, h: 123 },
+        trilha_reta:         { x: 404, y: 524, w: 197, h: 33  },
+        trilha_curva:        { x: 617, y: 423, w: 186, h: 134 },
+        placa_seta:          { x: 819, y: 431, w: 112, h: 126 },
+        lanterna_checkpoint: { x: 947, y: 424, w: 112, h: 133 },
+        nuvem_1:             { x: 16,  y: 614, w: 174, h: 100 },
+        nuvem_2:             { x: 206, y: 623, w: 163, h: 91  },
+        onda:                { x: 385, y: 614, w: 143, h: 100 },
+        cachoeira:           { x: 544, y: 604, w: 111, h: 110 },
+        arco_iris:           { x: 671, y: 626, w: 173, h: 88  },
+        arca_chuva:          { x: 860, y: 573, w: 178, h: 141 }
+      };
+      const ISLAND_KEY_BY_WORLD = {
+        1: 'ilha_floresta',
+        2: 'ilha_deserto',
+        3: 'ilha_montanhas',
+        4: 'ilha_neve',
+        5: 'ilha_oceano'
+      };
+
+      // New HD Pixel Art Parallax Backgrounds for Worlds 1-5
+      const WORLD_BG_URLS = {
+        1: '/src/assets/images/bg_mundo1_floresta_1798440410985.jpg',
+        2: '/src/assets/images/bg_mundo2_deserto_1798440410848.jpg',
+        3: '/src/assets/images/bg_mundo3_montanhas_1798440411657.jpg',
+        4: '/src/assets/images/bg_mundo4_neve_1798440411515.jpg',
+        5: '/src/assets/images/bg_mundo5_oceano_1798440410402.jpg'
+      };
+      const worldBgImgs = {};
+      Object.entries(WORLD_BG_URLS).forEach(([id, src]) => {
+        const img = new Image();
+        img.src = src;
+        worldBgImgs[id] = img;
+      });
+
       // Load 25 animal sprites for stage nodes
       const ANIMAL_FILES = {
-        '1-1': 'https://lh3.googleusercontent.com/aida/ALJJyrD_FHSb46tODZhA2RnsZPupiTYSVWRppbP_xXFNOSa-W17L4fhubT9OwhdZ4STj5DjCHwwCpooAsjOt2ntI6dsK3sXl-dBrkpEArpBOR871BHRqg2ssOAdNAfdl6gtJ585JleZjWgPnVBoUzaDQ3xFBQz1mcCd6oJLp_WWqrGYsO8GZVMkfjWK0EHw1KJgLPTAjcAp_PaIXQqy9qDOoxDSBDymqqTS9Z8j4-BkFSpZF6J9iyxajTUP5OvA',
-        '1-2': 'https://lh3.googleusercontent.com/aida/ALJJyrC9My4MkLvDgtNkJbwTa7mTvWMML46JpXbVMWfS90q4Q_rE6nG9XB-4HzkCeAp9470RwRHTQ_E2zSRputSLVolY3BV3UtHpTar_7U6kF1c7wNaC86IGd_p2ci2cF61syzbxepAn6U98UFYwqQU7iw8pKkthV0CqPvfYIh4WiAr23yFxRX-zfqjnDBlwXVR6uDZefdXxeb_e-7op8vAb3UPYcWOGqbONM0MetTmvQs1erA_Y-I9EGW-E2Wc',
-        '1-3': 'https://lh3.googleusercontent.com/aida/ALJJyrDkDMJyos_k7IABgMslSXqNWks6lnALgO8JZZT4dGs3RHPyBqeyBaXMri41oRXLZCRl5WGd-MyfxrvlQJ-hyTZRCo3b5fe7uU23kymQfFs-GbZjL2oDlxf7nvrFTteFKvrxwR674aNAsshig7ZmI1viFWMvCtWVS4qJXmZ_wIJ7zPS6YGymGJmU69mOJoSZv1kAxL3E0eVGh3h6o6cMchfoh2_GJ8yuYvbDqks6Lf3nr0mIyBlVh85VpQ',
-        '1-4': 'https://lh3.googleusercontent.com/aida/ALJJyrAQn3hHX8y2kfifuOQJ_NbfHJ4RfOH5GL-lWaPJlxb43h6iFgROmM2znER83c1aNe6SixdDV_cJkS6frmOtmcgNWkEcMIgF9rJcx5C8xOpn0hi28vlBNSjsT96mwTb-w8a4naruJUrjqErb44Eaw9A2P1MpvKGzkckMOUwRC1HnenOk85W4tVO45SL2e_4YxLWEfqIORUS2Iq5HNYHq4AbmetnrLheaHANVcdx_C-Jt1X0wXDOJDVLuV98',
-        '1-5': 'https://lh3.googleusercontent.com/aida/ALJJyrBAlRnEBbBaw8gYtQYNyXiVR8_xzA1z2qpiCPzCRwjC-3fBy_oswmYcbRPHH28LKFl_iLmQDltARSFpXCQ11dDjMswTPINviSoT13VQFo0sSkPiewl7jEpqarr-_jNjVNKmIepnLBBO6NqMOvKdLs9eP4ZEc_hSwOOxbsVbMSAR7pRBrdnlFXX25vaCMzPjYl13kwB1cvuWqC_T4rUZ60xDfsfPXpzuw0NpsWOi5le_2vsHsHqfBEzE6QU',
-        '2-1': 'https://lh3.googleusercontent.com/aida/ALJJyrCiKUu9obidYgWjQgPNJjHwXIUfnjqQIvkrwHKnxlVV5pX6MrS5ppemCwoKml6PsTF2y4f4DO94mYztY5SPOZ4JzEj3gJLJILexALaa1YQFExaAEL5loAvZtYuZdIIAQDTCjj9q1FQtdB0gH1XAG4AJTz6lKHP9d9tuOZxlLa6fLxSF55rYyAadluT3sEaAhxQnzgp28ESWoSz393Y2xVtRAcyK-5sYc1igDi6vg-DVKYBL40eW0ALo9ro',
-        '2-2': 'https://lh3.googleusercontent.com/aida/ALJJyrB9Ph-f7Lj6pazdE5QraVToN6yYa_UzDbCVh0q1HO1h_WVUhgiqXfClQezFAojEb46ee6TvR5zXMFv-NmZw5MTMnxocuBtWmeO5IU6jeUiFx9-cOmYhO39Jho0MnNWhMXm1uF801bfjFtfa4XHXiFZk-a4j9gnXqYzyASJzIZ75qSdrVuthD73W-LczICepUoM5wHii-l7c9i3B9znO4POG5uOv5dRwgAnCbv5-nwUL_JXEs6U3DY6tx7w',
-        '2-3': 'https://lh3.googleusercontent.com/aida/ALJJyrBDxWSSdQvr2LFdUokBX47sgMl00h-ZhkuCvP_Zd4-vQ-HNFNn0O7XyleWfMzwa4342a8eDZlrJzUddMOC3hVHcDM_otD_4d5vuz_8EA0B6MolTgCSNuMOvj1RfWqO9RvZ5C6jk77tj0FVLkjcz5uXUz3r8UXwX7J141B7Gio21mXG62GNx-toy4eUrY8XYQ9GjJQYl8SnjnHdm6CpiMw3xZazcA-zk8DtLNxCK2ml0PNrI7EnnieXlaGs',
-        '2-4': 'https://lh3.googleusercontent.com/aida/ALJJyrDi4GAupj5pbmWskfmkEMj1K6hXTinRyI6kaC7u7PYraJ26i3PuNuHtgYtorcEiz4QBm3EgRZRglNrV0ZZNSA1gEEyj-uAcgdQsUMV-Pu_5HIEvsMS3-E2WYujcDhBQa-4BmzqDVr-yHu9pMqj9fHmOj5pegg0Vk_iiIL_t8SY3aBbyCEAF2n3fj6d5ylnxlFl6dILlLmyDxG9n592vw6CzS6GK8dt5gFoPxnDyzyzczkWSJSLC9x6nAt4',
-        '2-5': 'https://lh3.googleusercontent.com/aida/ALJJyrAoRF-HR0L4NRl7chPppQpW3ElJaDFYHBD1kX_XshUaJi3oK0Azfa_Grz3eTCngrob1ocqh9-k7ClXp4SIPZ6YHNAQpaGtrvBgTh0aq4hLGO1sCT2iHETrzFze5x3UJxBD-9gdZ_4IRMiW13VaxJhAw96d7S2dlf4fjfi2Kdp6ZV3aOkdcWSl_HMSRFGOy06usQE5-oPPDXwhC-bE9u-_2iRha3SlReZWOQfTqSm1T60Wt3rCzaNKjMyg',
-        '3-1': 'https://lh3.googleusercontent.com/aida/ALJJyrDY9VBt2-GNJlI4W0egASPFcyIphg2Ku3nG62erjtajtiYGcrEd56du1Dkyp7ngzVXFg6Hk1KPheV72aaFjynZP7mnRloQEFSSZ1kyda83UnU5DD0oEMbmKGQqQVsEMDH2p8H0hA2pKf8apGKF2Pdo4bEQoi58__wLMZpzmLxovOgRphPANi6BuV0ShU20fcNih8NRvpQMe69rE2rPcCwj9pQ3xrrctyCWylmxtlHk-pSF5dVRwJMQYc1Y',
-        '3-2': 'https://lh3.googleusercontent.com/aida/ALJJyrBEAs5eHzJoRpOFFPKzpFzJNfTcHkv6xqHvLJqq2wvN5KVIEB9T11Gt63pyMClYggI1UuoKYgMb4MO-qsl97wfLVv1f9Q7kZqp6UZcRJ5S1eSZZ_xBHAMTO9MaMBIZ5qptHSr8IYrhxxVj1vEI0T3l8DvKHx5nvrtGkDPfnBUOLfqO5dyCTb2b7nE4S2FMLt2lcPIWL7N-6EgOI7FEvoj8iP19a7HFMv2t6txAagwyz0VVcXlL8s4o1huU',
-        '3-3': 'https://lh3.googleusercontent.com/aida/ALJJyrBOG6dC4KH1dXezeJmMFOz4e0uePnSqjTlQA1T757waz9Vd7yI9rW8HLefOIf8tJYAdYuTeDr_GQLSvnz_BtaERMpaLBwvPnacC2XPqL1tFgRbXuRB0DKx4d4Wvb7mCuSUmySdgwZD_1-9v3KglXsWyaEGA3_XPybocKfsX9HkEkepeg9XWS6SNe9ddKM2UQHPOSUFs6DqCYqkGwrNDEYmEvgeixbh4G6Dizfh-nQoBnBxtRqmJOO4GmH0',
-        '3-4': 'https://lh3.googleusercontent.com/aida/ALJJyrBZN_1bB_oaBbBmxhk-oWcpaWtM3KpEIMfl5vZ3djX626vdlH1yBP4VZsbj6syMpTl1lwGaMgYQtAuf8nJRb5FgE-uf3qFUyfJT43NJAm6Z7hZ5wYYmnR-GJ459ihWwbASU8M4OEAso0yygz0Qc0EkVI9QjbIyrY7sYAAHemaG6frG0ea_UW4Za_gLrUS0J-vYpe6WhFh7jI7b8OMe9ZPSiqpawzPQeRk3OjlHpTyi35VeS4Tjg1Ajj2AU',
-        '3-5': 'https://lh3.googleusercontent.com/aida/ALJJyrA6tZ8_9aHzDqBGuLX08XEmbASkgOJrSXah4FpFw_W2lOgrdvyoEWN_T8RaX93T16DMvKz71scjGiuDzYMvq2Fgh4SWDnaBFOdptoYMVnROlg2uun0Bim-OoyvdX1Tb3wDO9RZQjUJPhCOI2sY1AyVBmpKhI7Da7Skh5Lxgp63mGuBKkw4bm4wd5Kp9wnOhBEUuqUGmI0xdGWqqhD9ZWqqupgMf6R4V9xZJE4869m_1BFyNx5Ele_xmdAk'
+        '1-1': '/stitch_no_a_grande/w1_f1_tucano_299c09.png/screen.png',
+        '1-2': '/stitch_no_a_grande/w1_f2_macaco_8e552d.png/screen.png',
+        '1-3': '/stitch_no_a_grande/w1_f3_onca_1595cc.png/screen.png',
+        '1-4': '/stitch_no_a_grande/w1_f4_preguica_5da6c7.png/screen.png',
+        '1-5': '/stitch_no_a_grande/w1_f5_arara_3c6590.png/screen.png',
+        '2-1': '/stitch_no_a_grande/w2_f1_camelo_c2e79c.png/screen.png',
+        '2-2': '/stitch_no_a_grande/w2_f2_escorpiao_a18848.png/screen.png',
+        '2-3': '/stitch_no_a_grande/w2_f3_lagarto_9e4440.png/screen.png',
+        '2-4': '/stitch_no_a_grande/w2_f4_suricato_e652d3.png/screen.png',
+        '2-5': '/stitch_no_a_grande/w2_f5_raposa_6485dc.png/screen.png',
+        '3-1': '/stitch_no_a_grande/w3_f1_aguia_26fe0b.png/screen.png',
+        '3-2': '/stitch_no_a_grande/w3_f2_cabra_montes_c45ece.png/screen.png',
+        '3-3': '/stitch_no_a_grande/w3_f3_carneiro_c7c882.png/screen.png',
+        '3-4': '/stitch_no_a_grande/w3_f4_puma_02d154.png/screen.png',
+        '3-5': '/stitch_no_a_grande/w3_f5_condor_08edb2.png/screen.png'
       };
       const animalImgs = {};
       Object.entries(ANIMAL_FILES).forEach(([code, src]) => {
@@ -386,9 +438,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         animalImgs[code] = img;
       });
       const mundo4Atlas = new Image();
-      mundo4Atlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDNNh_q2NTrJAoXBthuE96DXepJUkOYPxUEP-6l-QKrvGFa-IackO3oKBiCiMJSeeFMkYqA7FVp15BCeStkKl0i0Psg2nKbjicw4q8yZ1q9tYm613FmfbSd7IzkNc5VnK0e4Tt3KXAh7LOt-Z43OAesC6xIOM5HG0D7GCiWeIQZhTMdf04b4ECP6FKyzdt052jEOfB6Oblp3Auh4U94CxjLv3jBAKG2Y96TwcQLDIwVMmko9By_szj4Cw4S9f2ih5Lo';
+      mundo4Atlas.src = '/stitch_no_a_grande/atlas_transparente_mundo_4_neve/screen.png';
       const mundo5Atlas = new Image();
-      mundo5Atlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrCiUKNjGgyc2fxu0URKKh0NOyj7CthjYPYT7zjW-WFq3glMLLbgVekNE5XpSAAz4Qn8RQ7JUwM5jpAxwEdY8SNZ-wMDqgeAhSpt7V4V73mUagnmsrXEi3ZvbNAbKeVkI3EBaFBomWO_BxyZ6aX69puaPA_q-aWi1LZarG9pyq7eDAhRbDiksjoRgxzwX-6bMM7T2-WOqjrYWdC0hkQimzZTSkNNITVoCnH59G5SptLI3KGH95RPRPFlqaK8ActrWISMepU';
+      mundo5Atlas.src = '/stitch_no_a_grande/atlas_transparente_mundo_5_oceano/screen.png';
       const ANIMAL_ATLAS_RECTS = {
         '4-1': { img: mundo4Atlas, x: 12, y: 12, w: 132, h: 95 },
         '4-2': { img: mundo4Atlas, x: 149, y: 20, w: 142, h: 86 },
@@ -761,102 +813,72 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function drawWorldScenery(w) {
-        // Sky gradient
-        const grad = ctx.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0, w.skyTop);
-        grad.addColorStop(1, w.skyBottom);
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
-
-        // Distant mountain / cloud silhouettes
-        ctx.fillStyle = 'rgba(255,255,255,0.18)';
-        for (let i = 0; i < 6; i++) {
-          const cx = ((i * 190 + tick * 0.25) % (W + 140)) - 70;
-          pxRect(cx, 55 + (i % 2) * 24, 90, 20, 'rgba(255,255,255,0.22)');
-          pxRect(cx + 16, 43 + (i % 2) * 24, 56, 14, 'rgba(255,255,255,0.22)');
+        const bgImg = worldBgImgs[w.id];
+        if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+          ctx.drawImage(bgImg, 0, 0, W, H);
+          // Subtle soft vignette scrim so trail, nodes and Noah pop clearly
+          const scrim = ctx.createLinearGradient(0, 0, 0, H);
+          scrim.addColorStop(0, 'rgba(4, 21, 31, 0.22)');
+          scrim.addColorStop(0.5, 'rgba(4, 21, 31, 0.10)');
+          scrim.addColorStop(1, 'rgba(4, 21, 31, 0.34)');
+          ctx.fillStyle = scrim;
+          ctx.fillRect(0, 0, W, H);
+        } else {
+          const grad = ctx.createLinearGradient(0, 0, 0, H);
+          grad.addColorStop(0, w.skyTop);
+          grad.addColorStop(1, w.skyBottom);
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+          pxRect(0, 145, W, H - 145, w.groundShade);
+          pxRect(24, 155, W - 48, H - 175, w.groundColor);
         }
 
-        // Horizon terrain island / biome ground
-        pxRect(0, 145, W, H - 145, w.groundShade);
-        pxRect(24, 155, W - 48, H - 175, w.groundColor);
+        // Drifting Pixel Art HD clouds on surface worlds
+        if (overworldNewReady && w.id !== 5) {
+          const c1x = ((tick * 0.22 + 90) % (W + 220)) - 110;
+          const c2x = ((tick * 0.14 + 540) % (W + 220)) - 110;
+          ctx.save();
+          ctx.globalAlpha = 0.85;
+          drawSpriteFit(overworldNewImg, OW_FRAMES.nuvem_1, c1x, 82, 118);
+          drawSpriteFit(overworldNewImg, OW_FRAMES.nuvem_2, c2x, 118, 96);
+          ctx.restore();
+        }
 
-        // Biome-specific Pixel Art HD details
-        if (w.id === 1) {
-          // Forest: winding river + pixel-art trees + Ark pier
-          ctx.fillStyle = '#0284C7';
-          ctx.fillRect(420, 145, 58, H - 145);
-          ctx.fillStyle = '#38BDF8';
-          for (let ry = 160; ry < H; ry += 28) {
-            const wave = Math.sin(tick * 0.08 + ry * 0.1) * 4;
-            pxRect(432 + wave, ry, 28, 4, '#BAE6FD');
+        // Subtle biome landmarks from the new overworld atlas
+        if (overworldNewReady) {
+          if (w.id === 1) {
+            // Ark harbor dock & checkpoint lantern + wooden bridge + signpost
+            drawSpriteFit(overworldNewImg, OW_FRAMES.doca_arca, 108, 392, 134);
+            drawSpriteFit(overworldNewImg, OW_FRAMES.ponte_madeira, 456, 315, 76);
+            drawSpriteFit(overworldNewImg, OW_FRAMES.placa_seta, 165, 428, 48);
+            const gPulse = 0.35 + Math.sin(tick * 0.1) * 0.14;
+            ctx.save();
+            const g = ctx.createRadialGradient(892, 248, 4, 892, 248, 38);
+            g.addColorStop(0, `rgba(252, 211, 77, ${gPulse})`);
+            g.addColorStop(1, 'rgba(252, 211, 77, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(892, 248, 38, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+            drawSpriteFit(overworldNewImg, OW_FRAMES.lanterna_checkpoint, 892, 260, 52);
+          } else if (w.id === 2) {
+            drawSpriteFit(overworldNewImg, OW_FRAMES.placa_seta, 130, 398, 46);
+            drawSpriteFit(overworldNewImg, OW_FRAMES.ponte_pedra, 444, 304, 72);
+            drawSpriteFit(overworldNewImg, OW_FRAMES.lanterna_checkpoint, 895, 270, 50);
+          } else if (w.id === 3) {
+            drawSpriteFit(overworldNewImg, OW_FRAMES.ponte_madeira, 442, 314, 72);
+            drawSpriteFit(overworldNewImg, OW_FRAMES.arco_iris, 490, 148, 170);
+            drawSpriteFit(overworldNewImg, OW_FRAMES.lanterna_checkpoint, 894, 185, 48);
+          } else if (w.id === 4) {
+            drawSpriteFit(overworldNewImg, OW_FRAMES.ponte_pedra, 448, 302, 72);
+            drawSpriteFit(overworldNewImg, OW_FRAMES.placa_seta, 128, 398, 46);
+            drawSpriteFit(overworldNewImg, OW_FRAMES.lanterna_checkpoint, 896, 270, 50);
+          } else if (w.id === 5) {
+            drawSpriteFit(overworldNewImg, OW_FRAMES.onda, 118, 92, 82);
+            drawSpriteFit(overworldNewImg, OW_FRAMES.onda, 835, 92, 82);
+            drawSpriteFit(overworldNewImg, OW_FRAMES.lanterna_checkpoint, 896, 260, 48);
           }
-          // Wooden bridge over river
-          pxRect(410, 285, 78, 22, '#7C3E18');
-          pxRect(410, 281, 78, 4, '#D97706');
-          // Tropical Pixel Trees
-          const trees = [
-            [115, 200], [295, 195], [340, 395], [580, 195], [615, 420], [775, 190], [875, 390]
-          ];
-          trees.forEach(([tx, ty]) => {
-            if (mapaMundosReady) {
-              drawSpriteFit(mapaMundosImg, MAP_SPRITES.prop_1, tx, ty - 14, 72);
-            } else {
-              pxRect(tx - 6, ty, 12, 34, '#5F2803');
-              pxRect(tx - 24, ty - 24, 48, 28, '#14532D');
-              pxRect(tx - 18, ty - 34, 36, 18, '#1B6D24');
-            }
-          });
-          // Ark docked at left pier
-          pxRect(55, 390, 95, 18, '#7C3E18');
+        } else if (w.id === 1) {
           drawArkSprite(105, 365, 1);
-        } else if (w.id === 2) {
-          // Desert pyramids & oasis
-          pxRect(660, 340, 110, 55, '#0284C7');
-          if (mapaMundosReady) {
-            [[160, 205], [460, 190], [790, 195], [295, 425]].forEach(([px, py]) => {
-              drawSpriteFit(mapaMundosImg, MAP_SPRITES.prop_2, px, py, 86);
-            });
-            [[640, 345], [780, 355]].forEach(([px, py]) => {
-              drawSpriteFit(mapaMundosImg, MAP_SPRITES.prop_1, px, py - 14, 54);
-            });
-          } else {
-            [[640, 345], [780, 355]].forEach(([px, py]) => {
-              pxRect(px - 4, py - 24, 8, 28, '#7C3E18');
-              pxRect(px - 20, py - 32, 40, 10, '#1B6D24');
-            });
-          }
-        } else if (w.id === 3) {
-          // Mountain peaks
-          [[180, 175], [470, 160], [760, 170], [270, 435], [645, 430]].forEach(([mx, my]) => {
-            if (mapaMundosReady) {
-              drawSpriteFit(mapaMundosImg, MAP_SPRITES.prop_3, mx, my, 92);
-            } else {
-              pxRect(mx - 40, my, 80, 45, '#475569');
-              pxRect(mx - 22, my - 22, 44, 24, '#94A3B8');
-              pxRect(mx - 10, my - 30, 20, 10, '#F8FAFC');
-            }
-          });
-        } else if (w.id === 4) {
-          // Snow pines & icebergs
-          [[150, 210], [430, 200], [740, 210], [285, 415], [640, 415]].forEach(([tx, ty]) => {
-            if (mapaMundosReady) {
-              drawSpriteFit(mapaMundosImg, MAP_SPRITES.prop_4, tx, ty - 10, 74);
-            } else {
-              pxRect(tx - 5, ty, 10, 24, '#5F2803');
-              pxRect(tx - 20, ty - 26, 40, 28, '#0284C7');
-              pxRect(tx - 14, ty - 34, 28, 12, '#FFFFFF');
-            }
-          });
-        } else if (w.id === 5) {
-          // Underwater corals & bubbles
-          [[140, 410], [320, 420], [610, 415], [840, 410], [450, 195]].forEach(([cx, cy]) => {
-            if (mapaMundosReady) {
-              drawSpriteFit(mapaMundosImg, MAP_SPRITES.prop_5, cx, cy - 10, 72);
-            } else {
-              pxRect(cx - 10, cy - 30, 20, 30, '#F97316');
-              pxRect(cx - 18, cy - 22, 10, 22, '#EC4899');
-            }
-          });
         }
       }
 
@@ -864,13 +886,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const w = WORLDS[currentWorldIndex];
         drawWorldScenery(w);
 
-        // Draw connecting dotted/paved DS-style path between Ark and 5 stages
+        // Draw connecting dotted/paved DS-style path between stages
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
-        // Path border
+        ctx.strokeStyle = 'rgba(4, 21, 31, 0.55)';
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        w.stages.forEach((st, i) => {
+          if (i === 0) ctx.moveTo(st.x, st.y);
+          else ctx.lineTo(st.x, st.y);
+        });
+        ctx.stroke();
+
         ctx.strokeStyle = w.pathBorder;
-        ctx.lineWidth = 18;
+        ctx.lineWidth = 14;
         ctx.beginPath();
         w.stages.forEach((st, i) => {
           if (i === 0) ctx.moveTo(st.x, st.y);
@@ -878,92 +908,79 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
         ctx.stroke();
 
-        // Inner path
         ctx.strokeStyle = w.pathColor;
-        ctx.lineWidth = 10;
+        ctx.lineWidth = 6;
+        ctx.setLineDash([10, 10]);
         ctx.beginPath();
         w.stages.forEach((st, i) => {
           if (i === 0) ctx.moveTo(st.x, st.y);
           else ctx.lineTo(st.x, st.y);
         });
         ctx.stroke();
+        ctx.setLineDash([]);
 
-        // Draw 5 Stage Nodes with animal sprites
+        // Draw 5 Stage Nodes using the new HD overworld node sprites + animal portraits
         w.stages.forEach((st, idx) => {
           const unlocked = isStageUnlocked(currentWorldIndex, idx);
           const completed = completedStages.has(st.code);
           const isSelected = idx === selectedStageIndex;
-          const pulse = isSelected ? Math.sin(tick * 0.14) * 3 : 0;
+          const isBoss = idx === 4;
+          const pulse = isSelected ? Math.sin(tick * 0.14) * 3.5 : 0;
 
-          // Selection ring
           if (isSelected) {
             ctx.strokeStyle = '#FCD34D';
-            ctx.lineWidth = 3;
+            ctx.lineWidth = 3.5;
             ctx.beginPath();
-            ctx.arc(st.x, st.y, 28 + pulse, 0, Math.PI * 2);
+            ctx.arc(st.x, st.y, 33 + pulse, 0, Math.PI * 2);
             ctx.stroke();
           }
 
-          // Node circle (Mario DS style)
-          ctx.fillStyle = completed ? '#FCD34D' : unlocked ? '#1B6D24' : '#1B2C36';
-          ctx.beginPath();
-          ctx.arc(st.x, st.y, 21, 0, Math.PI * 2);
-          ctx.fill();
+          if (overworldNewReady) {
+            const nodeKey = completed
+              ? 'no_concluido'
+              : isBoss
+              ? 'no_chefe'
+              : unlocked
+              ? 'no_disponivel'
+              : 'no_bloqueado';
+            ctx.save();
+            if (!unlocked && !isBoss) ctx.globalAlpha = 0.85;
+            drawSpriteFit(overworldNewImg, OW_FRAMES[nodeKey], st.x, st.y + 4, 62);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = completed ? '#FCD34D' : unlocked ? '#1B6D24' : '#1B2C36';
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, 21, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = unlocked ? '#FFFFFF' : '#53433C';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+          }
 
-          ctx.strokeStyle = unlocked ? '#FFFFFF' : '#53433C';
-          ctx.lineWidth = 3;
-          ctx.stroke();
-
-          // Draw animal sprite inside node
+          // Floating animal portrait above the node pedestal
           const directImg = animalImgs[st.code];
           const atlasRect = ANIMAL_ATLAS_RECTS[st.code];
-          let drewAnimal = false;
+          const animalY = st.y - 22 + Math.sin(tick * 0.08 + idx) * 2.5;
           ctx.save();
-          if (!unlocked) ctx.globalAlpha = 0.38;
+          if (!unlocked) ctx.globalAlpha = 0.45;
           if (directImg && directImg.complete && directImg.naturalWidth > 0) {
-            drawSpriteFit(directImg, null, st.x, st.y, 30);
-            drewAnimal = true;
+            drawSpriteFit(directImg, null, st.x, animalY, 34);
           } else if (atlasRect && atlasRect.img.complete && atlasRect.img.naturalWidth > 0) {
-            drawSpriteFit(atlasRect.img, atlasRect, st.x, st.y, 30);
-            drewAnimal = true;
+            drawSpriteFit(atlasRect.img, atlasRect, st.x, animalY, 34);
           }
           ctx.restore();
 
-          if (!drewAnimal) {
-            ctx.fillStyle = completed ? '#5F2803' : unlocked ? '#FFFFFF' : '#A18D83';
-            ctx.font = 'bold 12px "Capriola", sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(completed ? '★' : unlocked ? String(idx + 1) : '🔒', st.x, st.y + 1);
-          }
-
-          // Corner status badge (Star if completed, Lock if locked)
-          if (completed || !unlocked) {
-            ctx.fillStyle = completed ? '#5F2803' : '#10212B';
-            ctx.beginPath();
-            ctx.arc(st.x + 16, st.y - 16, 9, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.strokeStyle = completed ? '#FCD34D' : '#53433C';
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-            ctx.fillStyle = completed ? '#FCD34D' : '#A18D83';
-            ctx.font = 'bold 10px "Capriola", sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(completed ? '★' : '🔒', st.x + 16, st.y - 15.5);
-          }
-
           // Stage code label plaque below node
-          pxRect(st.x - 24, st.y + 24, 48, 20, '#10212B');
+          pxRect(st.x - 24, st.y + 28, 48, 20, '#10212B');
           ctx.strokeStyle = isSelected ? '#FCD34D' : '#7C3E18';
           ctx.lineWidth = 2;
-          ctx.strokeRect(st.x - 24, st.y + 24, 48, 20);
+          ctx.strokeRect(st.x - 24, st.y + 28, 48, 20);
 
           ctx.fillStyle = isSelected ? '#FCD34D' : '#D3E5F3';
           ctx.font = 'bold 12px "Sometype Mono", monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(st.code, st.x, st.y + 34);
+          ctx.fillText(st.code, st.x, st.y + 38);
         });
 
         // Draw Noah walking/standing on the trail
@@ -971,14 +988,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function drawOverviewMap() {
-        // Ocean background
+        // Rich ocean background
         const grad = ctx.createLinearGradient(0, 0, 0, H);
-        grad.addColorStop(0, '#003A67');
+        grad.addColorStop(0, '#0284C7');
+        grad.addColorStop(0.55, '#00518D');
         grad.addColorStop(1, '#04151F');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
 
-        // Animated sea ripples
+        // Covenant rainbow arc over the archipelago when ready
+        if (overworldNewReady) {
+          ctx.save();
+          ctx.globalAlpha = 0.42;
+          drawSpriteFit(overworldNewImg, OW_FRAMES.arco_iris, W / 2, 128, 320);
+          ctx.restore();
+        }
+
+        // Animated sea ripples & wave crests
         ctx.fillStyle = 'rgba(186, 230, 253, 0.16)';
         for (let y = 90; y < H; y += 54) {
           for (let x = 40; x < W; x += 140) {
@@ -986,43 +1012,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             pxRect(x + ox, y, 36, 4, 'rgba(186, 230, 253, 0.16)');
           }
         }
+        if (overworldNewReady) {
+          [[270, 445], [520, 415], [710, 470], [430, 118]].forEach(([wx, wy], i) => {
+            const ox = Math.sin(tick * 0.04 + i * 1.4) * 10;
+            drawSpriteFit(overworldNewImg, OW_FRAMES.onda, wx + ox, wy, 56);
+          });
+          // Soft drifting clouds
+          drawSpriteFit(overworldNewImg, OW_FRAMES.nuvem_1, ((tick * 0.18 + 80) % (W + 180)) - 90, 74, 112);
+          drawSpriteFit(overworldNewImg, OW_FRAMES.nuvem_2, ((tick * 0.12 + 640) % (W + 180)) - 90, 96, 92);
+        }
 
-        // Sea route connecting Worlds 1 -> 2 -> 3 -> 4 -> 5
+        // Sea route connecting Ark -> Worlds 1 -> 2 -> 3 -> 4 -> 5
         ctx.strokeStyle = '#FCD34D';
         ctx.lineWidth = 4;
         ctx.setLineDash([10, 8]);
         ctx.beginPath();
-        WORLDS.forEach((w, i) => {
-          if (i === 0) ctx.moveTo(w.mapPos.x, w.mapPos.y);
-          else ctx.lineTo(w.mapPos.x, w.mapPos.y);
+        ctx.moveTo(120, 420);
+        WORLDS.forEach((w) => {
+          ctx.lineTo(w.mapPos.x, w.mapPos.y);
         });
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Ark Hub in lower-left harbor
-        drawArkSprite(120, 425, 1.15);
-        pxRect(66, 456, 108, 22, '#10212B');
+        // Ark Hub in lower-left harbor (shows sailing Ark in rain once 25/25 rescued!)
+        const allRescued = completedStages.size >= 25;
+        if (overworldNewReady) {
+          const arkKey = allRescued ? 'arca_chuva' : 'doca_arca';
+          const bobArk = Math.sin(tick * 0.05) * 3;
+          drawSpriteFit(overworldNewImg, OW_FRAMES[arkKey], 116, 415 + bobArk, 118);
+        } else {
+          drawArkSprite(120, 425, 1.15);
+        }
+        pxRect(62, 466, 108, 22, '#10212B');
+        ctx.strokeStyle = '#FCD34D';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(62, 466, 108, 22);
         ctx.fillStyle = '#FCD34D';
         ctx.font = 'bold 12px "Capriola", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('Arca de Noé', 120, 471);
+        ctx.textBaseline = 'middle';
+        ctx.fillText(allRescued ? 'Arca Completa!' : 'Arca de Noé', 116, 477);
 
-        // Draw 5 World Islands
+        // Draw 5 Floating Biome Islands using the new transparent RGBA atlas
         WORLDS.forEach((w, idx) => {
           const unlocked = isWorldUnlocked(idx);
           const rescuedInWorld = w.stages.filter(s => completedStages.has(s.code)).length;
           const isCurrent = idx === currentWorldIndex;
-          const bob = Math.sin(tick * 0.04 + idx * 1.2) * 3;
+          const bob = Math.sin(tick * 0.04 + idx * 1.2) * 3.5;
 
           if (isCurrent) {
             ctx.strokeStyle = '#FCD34D';
             ctx.lineWidth = 3;
             ctx.beginPath();
-            ctx.arc(w.mapPos.x, w.mapPos.y + bob, 60, 0, Math.PI * 2);
+            ctx.arc(w.mapPos.x, w.mapPos.y + bob, 66, 0, Math.PI * 2);
             ctx.stroke();
           }
 
-          if (mapaMundosReady) {
+          if (overworldNewReady) {
+            ctx.save();
+            if (!unlocked) ctx.globalAlpha = 0.52;
+            drawSpriteFit(overworldNewImg, OW_FRAMES[ISLAND_KEY_BY_WORLD[w.id]], w.mapPos.x, w.mapPos.y + bob, 128);
+            ctx.restore();
+          } else if (mapaMundosReady) {
             ctx.save();
             if (!unlocked) ctx.globalAlpha = 0.45;
             drawSpriteFit(mapaMundosImg, MAP_SPRITES[`island_${w.id}`], w.mapPos.x, w.mapPos.y + bob, 114);
@@ -1038,26 +1089,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
 
           // World label plaque
-          pxRect(w.mapPos.x - 58, w.mapPos.y + 56, 116, 24, '#10212B');
+          pxRect(w.mapPos.x - 58, w.mapPos.y + 62, 116, 24, '#10212B');
           ctx.strokeStyle = isCurrent ? '#FCD34D' : '#7C3E18';
           ctx.lineWidth = 2;
-          ctx.strokeRect(w.mapPos.x - 58, w.mapPos.y + 56, 116, 24);
+          ctx.strokeRect(w.mapPos.x - 58, w.mapPos.y + 62, 116, 24);
 
           ctx.fillStyle = unlocked ? '#FCD34D' : '#A18D83';
           ctx.font = 'bold 13px "Capriola", sans-serif';
           ctx.textAlign = 'center';
-          ctx.textBaseline = 'alphabetic';
-          ctx.fillText(`${w.id}. ${w.name}`, w.mapPos.x, w.mapPos.y + 72);
+          ctx.textBaseline = 'middle';
+          ctx.fillText(`${w.id}. ${w.name}`, w.mapPos.x, w.mapPos.y + 74);
 
           // Progress pill at top-right of island
-          pxRect(w.mapPos.x + 18, w.mapPos.y - 54 + bob, 44, 20, '#10212B');
+          pxRect(w.mapPos.x + 18, w.mapPos.y - 58 + bob, 46, 20, '#10212B');
           ctx.strokeStyle = unlocked ? '#FCD34D' : '#53433C';
           ctx.lineWidth = 1.5;
-          ctx.strokeRect(w.mapPos.x + 18, w.mapPos.y - 54 + bob, 44, 20);
+          ctx.strokeRect(w.mapPos.x + 18, w.mapPos.y - 58 + bob, 46, 20);
           ctx.fillStyle = unlocked ? '#FFFFFF' : '#A18D83';
           ctx.font = 'bold 11px "Sometype Mono", monospace';
           ctx.textAlign = 'center';
-          ctx.fillText(unlocked ? `${rescuedInWorld}/5` : 'BLOQ.', w.mapPos.x + 40, w.mapPos.y - 40 + bob);
+          ctx.textBaseline = 'middle';
+          ctx.fillText(unlocked ? `${rescuedInWorld}/5` : 'BLOQ.', w.mapPos.x + 41, w.mapPos.y - 48 + bob);
         });
       }
 

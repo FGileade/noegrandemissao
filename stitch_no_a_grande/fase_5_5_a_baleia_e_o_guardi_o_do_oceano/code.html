@@ -302,13 +302,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Noah Sprite Atlas (72x72 cells, 8x3)
       const noahAtlas = new Image();
-      noahAtlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBElq7VzunHdi3LbHE2qOZt8v5rRBmF4OuVYrJt10SmiwsNSZxDyy63VSw_8lU1-QNzoTyl8BlTbeANTnrhioxQAAN02HaQDXB1GwQwWHvPBa6ChzFAvOeOQ7Wp20PPX_EyzaBZ2Y4D2uvOjVRSHqX3aUDlrERswlJkMq9Rv_QY7HxkqPnUhmE7aiArB41z3pXZKklxIoBaSyNQD-iMUyI4YezGJcTHctumvXuO7NiClj5s-A';
+      noahAtlas.src = '/src/assets/images/noah_atlas_576x216.png';
       let noahReady = false;
       noahAtlas.onload = () => { noahReady = true; };
 
       // Mundo 5 HD Pixel Art Atlas (images/sprites/mundo5_oceano_transparent.png)
       const mundo5Atlas = new Image();
-      mundo5Atlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrCiUKNjGgyc2fxu0URKKh0NOyj7CthjYPYT7zjW-WFq3glMLLbgVekNE5XpSAAz4Qn8RQ7JUwM5jpAxwEdY8SNZ-wMDqgeAhSpt7V4V73mUagnmsrXEi3ZvbNAbKeVkI3EBaFBomWO_BxyZ6aX69puaPA_q-aWi1LZarG9pyq7eDAhRbDiksjoRgxzwX-6bMM7T2-WOqjrYWdC0hkQimzZTSkNNITVoCnH59G5SptLI3KGH95RPRPFlqaK8ActrWISMepU';
+      mundo5Atlas.src = '/stitch_no_a_grande/atlas_transparente_mundo_5_oceano/screen.png';
       let atlasReady = false;
       mundo5Atlas.onload = () => { atlasReady = true; };
 
@@ -349,7 +349,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Mundo 5 Animated Opponent Sprite Sheet (oponentes_mundo5_transparent.png)
       const opSheet5 = new Image();
-      opSheet5.src = 'https://lh3.googleusercontent.com/aida/ALJJyrA9N7717Q2Us2C3DaWFAbFV1EAcfUBopXaGVmk1f7ULtVgKGVHNl4iWkmh0g8shXsM4RwHff-9EN6kDgn8p-06_I9Hg7mMQxVtnhQTb8MkqRUiCaJcheo1xcZYd9uXFszz1k2EQEpuJJDvGS8h3olv3LfPx-ZNuESkNpxiD1ldw-YBQCt9Ild5R1jCzoFM_adeymB_Zrp9lE9FtFWQWQ-KtxV4P6aA8EvgAGzIeJFuQcoN5q6mWYdY7U8BDwhv1hc6-e849W_o';
+      opSheet5.src = '/src/assets/images/oponentes_mundo5_transparent.png';
       let opSheet5Ready = false;
       opSheet5.onload = () => { opSheet5Ready = true; };
 
@@ -405,7 +405,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       const noahActionsImg = new Image();
-      noahActionsImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBl_Hh4PBK9fu0lTTHkh38WtyFUK3RMjkrAUo4iIYyPvsZ6AAWambBukPSHZpGgAw1_cLkPM_bzS5_qtKox0tReGEStcEzPoQ4B1WhdyG4uOAC5_UM7dg7fmdHHWtbX6djvLLccheLeGJRiR6twWRl19TcjdeS7OesbGU9Thie-uOVhYeWu52dnjwGETlRnXHpiBKjQCbFGCG-JuOnfY-vE2l5zTfJeuYOK3gRgCXNA1vxJYEM7vZ3ZGDAOvcxvrMfwEg';
+      noahActionsImg.src = '/stitch_no_a_grande/atlas_transparente_no_a_es_extras_mergulho/screen.png';
       let noahActionsReady = false;
       noahActionsImg.onload = () => { noahActionsReady = true; };
       const NOAH_SWIM_FRAMES = {
@@ -421,7 +421,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       };
 
       const collectiblesImg = new Image();
-      collectiblesImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDeaDhBQrKYLONztCue3TZgBXAJH8lEFnSiKTp78nvCiE7_9JMwQYK_ipm-xUuXExwpvTbPsYubSkj176xvfN4sBxF2cWmZwqsAGiOnjuBxPFnS-F-HCs1HENnHffJAD__ux1KGvXeIOMj-ta4FxzoEAXse-qLRUPBa87v12fpv97SL0xQ1CwwaweSYE_7m3Hiee46v8jFtv2BbD1eL7LSwVxHXlvHSDbjKbPOhNX4s6wksQ34ngt0KBxVL5c7zodxkS2pilw9R';
+      collectiblesImg.src = '/stitch_no_a_grande/atlas_transparente_colecion_veis_checkpoints_arca/screen.png';
       let collectiblesReady = false;
       collectiblesImg.onload = () => { collectiblesReady = true; };
       const COLLECTIBLES_ATLAS = {
@@ -895,12 +895,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      const parallaxBgImg = new Image();
+      parallaxBgImg.src = "/src/assets/images/bg_mundo5_oceano_1798440410402.jpg";
+      function drawParallaxBgLayer(scrollX, scrimColor) {
+        if (!parallaxBgImg.complete || !parallaxBgImg.naturalWidth) return false;
+        const scale = H / parallaxBgImg.naturalHeight;
+        const tileW = Math.max(1, Math.ceil(parallaxBgImg.naturalWidth * scale));
+        const period = tileW * 2;
+        const raw = ((Math.round(scrollX) % period) + period) % period;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        for (let i = 0, x = -raw; x < W + tileW; i++, x += tileW) {
+          if (i % 2 === 1) {
+            ctx.save();
+            ctx.translate(x + tileW, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(parallaxBgImg, 0, 0, tileW, H);
+            ctx.restore();
+          } else {
+            ctx.drawImage(parallaxBgImg, x, 0, tileW, H);
+          }
+        }
+        if (scrimColor) {
+          ctx.fillStyle = scrimColor;
+          ctx.fillRect(0, 0, W, H);
+        }
+        ctx.restore();
+        return true;
+      }
+
       function draw() {
         const grad = ctx.createLinearGradient(0, 0, 0, H);
         grad.addColorStop(0, st.skyTop);
         grad.addColorStop(1, st.skyBot);
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
+        const hasHdBg = drawParallaxBgLayer(camX * 0.2, st.darkCave ? "rgba(2, 12, 27, 0.62)" : "rgba(2, 42, 74, 0.16)");
 
         // Light rays from surface
         ctx.save();
@@ -913,6 +943,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         ctx.restore();
 
+        if (!hasHdBg) {
         // Parallax sea ridges
         ctx.fillStyle = st.hill;
         for (let i = -1; i < 8; i++) {
@@ -920,6 +951,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ctx.beginPath();
           ctx.moveTo(hx, FLOOR_Y); ctx.lineTo(hx + 140, 220); ctx.lineTo(hx + 280, FLOOR_Y);
           ctx.closePath(); ctx.fill();
+        }
+
         }
 
         ctx.save();

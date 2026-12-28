@@ -1,0 +1,26 @@
+{
+  "atlas": {
+    "overworld_map": {
+      "file": "/src/assets/images/overworld_map_atlas.png",
+      "atlasJson": "/src/assets/images/overworld_map_atlas.json",
+      "sourceFile": "/src/assets/images/overworld_map_atlas_1798440412690.jpg",
+      "format": "RGBA8888",
+      "size": { "w": 1075, "h": 730 },
+      "spriteCount": 22,
+      "description": "Atlas PNG RGBA transparente com 22 sprites únicos recortados (5 ilhas de bioma, 4 nós de fase, doca da Arca, pontes, trilhas, placa, lanterna de checkpoint limpa, nuvens, onda, cachoeira, arco-íris e Arca sob a chuva).",
+      "rows": [
+        ["ilha_floresta", "ilha_deserto", "ilha_montanhas", "ilha_neve", "ilha_oceano"],
+        ["no_bloqueado", "no_disponivel", "no_concluido", "no_chefe", "doca_arca"],
+        ["ponte_madeira", "ponte_pedra", "trilha_reta", "trilha_curva", "placa_seta", "lanterna_checkpoint"],
+        ["nuvem_1", "nuvem_2", "onda", "cachoeira", "arco_iris", "arca_chuva"]
+      ]
+    }
+  },
+  "backgrounds": {
+    "mundo_1_floresta": "/src/assets/images/bg_mundo1_floresta_1798440410985.jpg",
+    "mundo_2_deserto": "/src/assets/images/bg_mundo2_deserto_1798440410848.jpg",
+    "mundo_3_montanhas": "/src/assets/images/bg_mundo3_montanhas_1798440411657.jpg",
+    "mundo_4_neve": "/src/assets/images/bg_mundo4_neve_1798440411515.jpg",
+    "mundo_5_oceano": "/src/assets/images/bg_mundo5_oceano_1798440410402.jpg"
+  }
+}

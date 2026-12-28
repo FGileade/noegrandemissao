@@ -300,13 +300,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Noah Sprite Atlas (72x72 cells, 8x3)
       const noahAtlas = new Image();
-      noahAtlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBElq7VzunHdi3LbHE2qOZt8v5rRBmF4OuVYrJt10SmiwsNSZxDyy63VSw_8lU1-QNzoTyl8BlTbeANTnrhioxQAAN02HaQDXB1GwQwWHvPBa6ChzFAvOeOQ7Wp20PPX_EyzaBZ2Y4D2uvOjVRSHqX3aUDlrERswlJkMq9Rv_QY7HxkqPnUhmE7aiArB41z3pXZKklxIoBaSyNQD-iMUyI4YezGJcTHctumvXuO7NiClj5s-A';
+      noahAtlas.src = '/src/assets/images/noah_atlas_576x216.png';
       let noahReady = false;
       noahAtlas.onload = () => { noahReady = true; };
 
       // Mundo 4 HD Pixel Art Atlas (images/sprites/mundo4_neve_transparent.png)
       const mundo4Atlas = new Image();
-      mundo4Atlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDNNh_q2NTrJAoXBthuE96DXepJUkOYPxUEP-6l-QKrvGFa-IackO3oKBiCiMJSeeFMkYqA7FVp15BCeStkKl0i0Psg2nKbjicw4q8yZ1q9tYm613FmfbSd7IzkNc5VnK0e4Tt3KXAh7LOt-Z43OAesC6xIOM5HG0D7GCiWeIQZhTMdf04b4ECP6FKyzdt052jEOfB6Oblp3Auh4U94CxjLv3jBAKG2Y96TwcQLDIwVMmko9By_szj4Cw4S9f2ih5Lo';
+      mundo4Atlas.src = '/stitch_no_a_grande/atlas_transparente_mundo_4_neve/screen.png';
       let atlasReady = false;
       mundo4Atlas.onload = () => { atlasReady = true; };
 
@@ -356,7 +356,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       // Mundo 4 Animated Opponent Sprite Sheet (oponentes_mundo4_transparent.png)
       const opSheet4 = new Image();
-      opSheet4.src = 'https://lh3.googleusercontent.com/aida/ALJJyrCWeh9qdh0sWnTgSULa9kIWjGcligB-pCBfmAOtzF1Q8J_iMYg5qNkmWnq3CHilei35BmrMPdCCWYf1mQDzDT3-nSVGwtGq9qucC9JBHzI3xCVgzSlj1G2Amqy4ekqYisDsLJIXIzI-KnRcjZy-PknLdZtvmBt6bys7wJyMAtuG2kyUaHbVuzUX21PDnyQHWr5ChIxZdbFhGn2pmAbbDBo3ExKhedWKFHAEIisHSpNUE24BYx3I3fCtQiCbjtd8WHNg9t2cyec';
+      opSheet4.src = '/src/assets/images/oponentes_mundo4_transparent.png';
       let opSheet4Ready = false;
       opSheet4.onload = () => { opSheet4Ready = true; };
 
@@ -414,7 +414,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const noahActionsImg = new Image();
       let noahActionsReady = false;
       noahActionsImg.onload = () => { noahActionsReady = true; };
-      noahActionsImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBl_Hh4PBK9fu0lTTHkh38WtyFUK3RMjkrAUo4iIYyPvsZ6AAWambBukPSHZpGgAw1_cLkPM_bzS5_qtKox0tReGEStcEzPoQ4B1WhdyG4uOAC5_UM7dg7fmdHHWtbX6djvLLccheLeGJRiR6twWRl19TcjdeS7OesbGU9Thie-uOVhYeWu52dnjwGETlRnXHpiBKjQCbFGCG-JuOnfY-vE2l5zTfJeuYOK3gRgCXNA1vxJYEM7vZ3ZGDAOvcxvrMfwEg';
+      noahActionsImg.src = '/stitch_no_a_grande/atlas_transparente_no_a_es_extras_mergulho/screen.png';
       const NOAH_ACTION_FRAMES = {
         staff: { x: 20,  y: 56, w: 272, h: 201 },
         dash:  { x: 565, y: 64, w: 227, h: 193 }
@@ -423,7 +423,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const collectiblesImg = new Image();
       let collectiblesReady = false;
       collectiblesImg.onload = () => { collectiblesReady = true; };
-      collectiblesImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDeaDhBQrKYLONztCue3TZgBXAJH8lEFnSiKTp78nvCiE7_9JMwQYK_ipm-xUuXExwpvTbPsYubSkj176xvfN4sBxF2cWmZwqsAGiOnjuBxPFnS-F-HCs1HENnHffJAD__ux1KGvXeIOMj-ta4FxzoEAXse-qLRUPBa87v12fpv97SL0xQ1CwwaweSYE_7m3Hiee46v8jFtv2BbD1eL7LSwVxHXlvHSDbjKbPOhNX4s6wksQ34ngt0KBxVL5c7zodxkS2pilw9R';
+      collectiblesImg.src = '/stitch_no_a_grande/atlas_transparente_colecion_veis_checkpoints_arca/screen.png';
       const COLLECTIBLES_ATLAS = {
         grain:  { x: 15,  y: 25, w: 221, h: 232 },
         scroll: { x: 266, y: 25, w: 231, h: 232 },
@@ -922,6 +922,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         camX = Math.max(0, Math.min(st.worldW - W, player.x - W * 0.36));
       }
 
+      const parallaxBgImg = new Image();
+      parallaxBgImg.src = "/src/assets/images/bg_mundo4_neve_1798440411515.jpg";
+      function drawParallaxBgLayer(scrollX, scrimColor) {
+        if (!parallaxBgImg.complete || !parallaxBgImg.naturalWidth) return false;
+        const scale = H / parallaxBgImg.naturalHeight;
+        const tileW = Math.max(1, Math.ceil(parallaxBgImg.naturalWidth * scale));
+        const period = tileW * 2;
+        const raw = ((Math.round(scrollX) % period) + period) % period;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        for (let i = 0, x = -raw; x < W + tileW; i++, x += tileW) {
+          if (i % 2 === 1) {
+            ctx.save();
+            ctx.translate(x + tileW, 0);
+            ctx.scale(-1, 1);
+            ctx.drawImage(parallaxBgImg, 0, 0, tileW, H);
+            ctx.restore();
+          } else {
+            ctx.drawImage(parallaxBgImg, x, 0, tileW, H);
+          }
+        }
+        if (scrimColor) {
+          ctx.fillStyle = scrimColor;
+          ctx.fillRect(0, 0, W, H);
+        }
+        ctx.restore();
+        return true;
+      }
+
       function draw() {
         // Sky gradient
         const grad = ctx.createLinearGradient(0, 0, 0, H);
@@ -929,7 +958,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         grad.addColorStop(1, st.skyBot);
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
+        const hasHdBg = drawParallaxBgLayer(camX * 0.22, "rgba(15, 23, 42, 0.18)");
 
+        if (!hasHdBg) {
         // Parallax icy peaks
         ctx.fillStyle = st.hill;
         for (let i = -1; i < 8; i++) {
@@ -940,6 +971,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ctx.lineTo(px + 220, GROUND_Y);
           ctx.closePath();
           ctx.fill();
+        }
+
         }
 
         ctx.save();
