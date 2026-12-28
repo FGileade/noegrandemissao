@@ -1,0 +1,814 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noé: A Grande Missão — Mapas do Mundo 5 (5-1 a 5-5)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'gold': '#FCD34D',
+        'light-primary': '#5F2803',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3E18',
+        'light-on-primary-container': '#FFAE83',
+        'light-secondary': '#1B6D24',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A0F399',
+        'light-on-secondary-container': '#217128',
+        'light-tertiary': '#003A67',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00518D',
+        'light-on-tertiary-container': '#96C4FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FAFF',
+        'light-on-background': '#0C1D27',
+        'light-surface': '#F5FAFF',
+        'light-surface-dim': '#CBDCEA',
+        'light-surface-bright': '#F5FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF5FF',
+        'light-surface-container': '#DEF0FE',
+        'light-surface-container-high': '#D9EBF9',
+        'light-surface-container-highest': '#D3E5F3',
+        'light-on-surface': '#0C1D27',
+        'light-surface-variant': '#F6DED3',
+        'light-on-surface-variant': '#53433C',
+        'light-outline': '#86736A',
+        'light-outline-variant': '#D9C2B7',
+        'light-inverse-surface': '#22323D',
+        'light-inverse-on-surface': '#E4F3FF',
+        'light-inverse-primary': '#FFB68F',
+        'dark-primary': '#FFB68F',
+        'dark-on-primary': '#542100',
+        'dark-primary-container': '#7C3E18',
+        'dark-on-primary-container': '#FFAE83',
+        'dark-secondary': '#88D982',
+        'dark-on-secondary': '#003909',
+        'dark-secondary-container': '#005B14',
+        'dark-on-secondary-container': '#81D27C',
+        'dark-tertiary': '#A0C9FF',
+        'dark-on-tertiary': '#00325A',
+        'dark-tertiary-container': '#00518D',
+        'dark-on-tertiary-container': '#96C4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#04151F',
+        'dark-on-background': '#D3E5F3',
+        'dark-surface': '#04151F',
+        'dark-surface-dim': '#04151F',
+        'dark-surface-bright': '#2B3B46',
+        'dark-surface-container-lowest': '#011019',
+        'dark-surface-container-low': '#0C1D27',
+        'dark-surface-container': '#10212B',
+        'dark-surface-container-high': '#1B2C36',
+        'dark-surface-container-highest': '#263741',
+        'dark-on-surface': '#D3E5F3',
+        'dark-surface-variant': '#53433C',
+        'dark-on-surface-variant': '#D9C2B7',
+        'dark-outline': '#A18D83',
+        'dark-outline-variant': '#53433C',
+        'dark-inverse-surface': '#D3E5F3',
+        'dark-inverse-on-surface': '#22323D',
+        'dark-inverse-primary': '#8F4D26',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    canvas#blueprintCanvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .wood-plaque {
+      background: linear-gradient(180deg, #8F4D26 0%, #6A3210 100%);
+      box-shadow: inset 0 2px 0 rgba(255, 219, 170, 0.3), 0 4px 0 #251105;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Header -->
+  <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-sm">
+    <div class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
+      <span class="material-symbols-outlined text-gold" aria-hidden="true">waves</span>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-gold tracking-wide">
+        MUNDO 5 — AS PROFUNDEZAS DO OCEANO (5-1 A 5-5)
+      </h1>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-gutter-xs">
+      <!-- Stage Quick Info Badge -->
+      <div data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
+        <span class="material-symbols-outlined text-gold" aria-hidden="true">pets</span>
+        <span id="stageAnimalBadge" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary">5-1: Tartaruga-marinha</span>
+        <span id="stageDiffBadge" data-design-text-token="label-sm" class="font-body text-label-sm px-gutter-sm py-gutter-xs bg-dark-surface-container text-gold rounded-full">★★★☆☆</span>
+      </div>
+
+      <!-- Navigation Icons -->
+      <a href="../mapa-mundos/MapaDeMundos.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar ao Mapa de Mundos" title="Mapa de Mundos" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined">map</span>
+      </a>
+      <a href="../mundo-4-mapas/MapasMundo4.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Ver Mapas do Mundo 4" title="Mapas do Mundo 4" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined">ac_unit</span>
+      </a>
+      <a href="../arca-hub/TelaDaArca.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Abrir Tela da Arca" title="Tela da Arca" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined">sailing</span>
+      </a>
+      <a id="btnPlayStage" href="../fase-5-oceano/Fase5OOceano.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md h-10 bg-light-secondary text-light-on-secondary border-2 border-dark-surface-container-lowest rounded-md shadow-sm hover:brightness-110 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">play_arrow</span>
+        <span id="btnPlayStageLabel" data-design-text-token="label-lg" class="font-body text-label-lg">Jogar 5-1</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main 16:9 Interactive Level Blueprint Viewport -->
+  <main class="w-full max-w-6xl flex flex-col items-center gap-gutter-sm flex-1 justify-center">
+    <!-- Stage Tabs + Legend -->
+    <nav aria-label="Fases do Mundo 5" class="w-full flex flex-wrap items-center justify-between gap-gutter-xs">
+      <div id="stageTabs" class="flex flex-wrap items-center gap-gutter-xs">
+        <!-- Populated by JS -->
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm text-label-sm font-body text-dark-on-surface-variant bg-dark-surface-container px-gutter-md py-gutter-xs rounded-md border border-dark-outline-variant tabular-nums">
+        <span id="stageCollectBadge" class="text-gold">🌾 95 • 📜 3 • 🌿 1 • 🚩 2</span>
+      </div>
+    </nav>
+
+    <div class="relative w-full aspect-video bg-dark-surface-container-lowest rounded-lg border-4 border-light-primary-container shadow-2xl overflow-hidden">
+      <canvas id="blueprintCanvas" width="960" height="540" class="w-full h-full block cursor-pointer"></canvas>
+    </div>
+
+    <!-- Bottom Adaptive Inspector Bar -->
+    <section class="w-full bg-dark-surface-container border-2 border-light-primary-container rounded-md px-gutter-md py-gutter-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col gap-gutter-xs max-w-2xl">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span id="inspectorTag" data-design-text-token="label-sm" class="font-body text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-gold border border-gold">FASE 5-1</span>
+          <h2 id="inspectorTitle" data-design-text-token="title-md" class="font-body text-title-md text-gold">A Tartaruga do Recife — Recifes de corais e águas rasas</h2>
+        </div>
+        <p id="inspectorDesc" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          Clique em qualquer marcador no mapa para inspecionar natação em 8 direções, correntes marítimas, labirintos de corais, cavernas escuras, oponentes e o resgate.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <button id="btnPrevStage" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs bg-dark-surface-container-high text-dark-on-surface border border-dark-outline rounded-md hover:bg-dark-surface-bright">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Anterior</span>
+        </button>
+        <button id="btnNextStage" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs bg-dark-surface-container-high text-gold border border-gold rounded-md hover:bg-dark-surface-bright">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Próxima</span>
+          <span class="material-symbols-outlined text-base" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script data-stitch-original-script="c970551a955146e6===../../images/sprites/mundo5_oceano_transparent.png|||f50dfa3fea5c1809===../../uploads/w1_f5_elemento_06-a6b8b5.png">
+    (function () {
+      const canvas = document.getElementById('blueprintCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      // Mundo 5 HD Pixel Art Atlas (images/sprites/mundo5_oceano_transparent.png + mundo5_oceano_atlas.json)
+      const mundo5Atlas = new Image();
+      mundo5Atlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrCiUKNjGgyc2fxu0URKKh0NOyj7CthjYPYT7zjW-WFq3glMLLbgVekNE5XpSAAz4Qn8RQ7JUwM5jpAxwEdY8SNZ-wMDqgeAhSpt7V4V73mUagnmsrXEi3ZvbNAbKeVkI3EBaFBomWO_BxyZ6aX69puaPA_q-aWi1LZarG9pyq7eDAhRbDiksjoRgxzwX-6bMM7T2-WOqjrYWdC0hkQimzZTSkNNITVoCnH59G5SptLI3KGH95RPRPFlqaK8ActrWISMepU';
+      let atlasReady = false;
+      mundo5Atlas.onload = () => { atlasReady = true; };
+
+      const noahImg = new Image();
+      noahImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBWUKtbb02d4Wg1YwEGG8lBy4sK1y21En9pdVp3CY96vHvA6Y-SnRiM4GZL4su0c7kOENiMr2zUbX6jG-Pu2Maa0IG_vY-E9-8AmwvlIZ4oanrhQhfBoJG8IYobM_p2SDrcg65HVRVqBMM_BkkOvYnV1CkjtnzQYscrNDZ_5OoBVIg3TRg3qvj1i_55_EodjUkudokY2CM36N2hBsgJ95vIcmF1y5spbFGBTFqE77RAJoe7PRGRpTu_-1E';
+      let noahReady = false;
+      noahImg.onload = () => { noahReady = true; };
+
+      const ATLAS_FRAMES = {
+        turtle:       { x: 13,   y: 37,  w: 209, h: 141 },
+        dolphin:      { x: 237,  y: 20,  w: 218, h: 161 },
+        seahorse:     { x: 686,  y: 14,  w: 104, h: 175 },
+        octopus:      { x: 840,  y: 17,  w: 218, h: 172 },
+        whale:        { x: 13,   y: 225, w: 397, h: 190 },
+        jellyfish:    { x: 452,  y: 209, w: 155, h: 187 },
+        urchin:       { x: 646,  y: 211, w: 184, h: 180 },
+        moray1:       { x: 857,  y: 215, w: 185, h: 170 },
+        moray2:       { x: 1068, y: 213, w: 179, h: 176 },
+        crab:         { x: 9,    y: 470, w: 201, h: 166 },
+        shark:        { x: 221,  y: 423, w: 399, h: 205 },
+        coral_pink:   { x: 646,  y: 400, w: 184, h: 124 },
+        coral_orange: { x: 644,  y: 520, w: 185, h: 121 },
+        current_h:    { x: 845,  y: 430, w: 212, h: 195 },
+        current_v:    { x: 1072, y: 422, w: 176, h: 214 },
+        lever:        { x: 23,   y: 654, w: 172, h: 182 },
+        lantern:      { x: 245,  y: 646, w: 150, h: 200 },
+        coral_cube:   { x: 433,  y: 653, w: 186, h: 183 },
+        coral_blue:   { x: 641,  y: 656, w: 193, h: 173 },
+        coral_rock:   { x: 851,  y: 657, w: 172, h: 176 },
+        arch:         { x: 1031, y: 643, w: 231, h: 203 }
+      };
+
+      function drawAtlasSprite(key, dx, dy, dw, dh) {
+        if (!atlasReady) return false;
+        const fr = ATLAS_FRAMES[key];
+        if (!fr) return false;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(mundo5Atlas, fr.x, fr.y, fr.w, fr.h, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
+        ctx.restore();
+        return true;
+      }
+
+      function markerSpriteKey(stageId, m) {
+        if (m.kind === 'entry') return 'noah';
+        if (m.kind === 'exit') return 'arch';
+        if (m.kind === 'checkpoint') return 'lantern';
+        if (m.kind === 'animal') {
+          if (stageId === '5-1') return 'turtle';
+          if (stageId === '5-2') return 'dolphin';
+          if (stageId === '5-3') return 'seahorse';
+          if (stageId === '5-4') return 'octopus';
+          if (stageId === '5-5') return 'whale';
+        }
+        if (m.kind === 'boss') return 'shark';
+        if (m.kind === 'enemy') {
+          if (m.label.includes('Água')) return 'jellyfish';
+          if (m.label.includes('Ouriço')) return 'urchin';
+          if (m.label.includes('Moreia')) return stageId === '5-4' ? 'moray2' : 'moray1';
+          if (m.label.includes('Caranguejo')) return 'crab';
+          if (m.label.includes('Fauna')) return 'moray1';
+        }
+        if (m.kind === 'puzzle') {
+          if (m.label.includes('Corrente') || m.label.includes('Corr.')) return stageId === '5-2' ? 'current_h' : 'current_v';
+          if (m.label.includes('Iluminação')) return 'lantern';
+          if (m.label.includes('Mover Rochas')) return 'coral_cube';
+          if (m.label.includes('Rota')) return 'coral_orange';
+          return 'lever';
+        }
+        return null;
+      }
+
+      const STAGES = [
+        {
+          id: '5-1',
+          code: 'FASE 5-1',
+          title: 'A Tartaruga do Recife',
+          env: 'Recifes de corais e águas rasas',
+          animal: 'Tartaruga-marinha',
+          diff: '★★★☆☆',
+          collectibles: '🌾 95 • 📜 3 • 🌿 1 • 🚩 2',
+          mechanic: 'Natação em 8 direções, correntes marítimas e corais',
+          theme: { skyTop: '#0284C7', skyBot: '#0E7490', bgHill: '#0369A1', ground: '#0F766E', top: '#2DD4BF', hazard: '#083344' },
+          summary: 'Com equipamento de mergulho fictício, nade em 8 direções pelos recifes de corais, desvie de águas-vivas e ouriços-do-mar e liberte a Tartaruga-marinha.',
+          zones: [
+            { x: 30, w: 220, label: '1. Águas Rasas (Mergulho)', y: 400 },
+            { x: 250, w: 240, label: '2. Recife de Corais', y: 400 },
+            { x: 490, w: 230, label: '3. Passagens Estreitas', y: 416, hazard: true },
+            { x: 720, w: 210, label: '4. Abrigo da Tartaruga', y: 400 }
+          ],
+          platforms: [
+            { x: 150, y: 290, w: 76, h: 14, kind: 'coral' },
+            { x: 290, y: 240, w: 90, h: 14, kind: 'coral' },
+            { x: 410, y: 315, w: 74, h: 14, kind: 'current' },
+            { x: 545, y: 280, w: 86, h: 14, kind: 'coral' },
+            { x: 645, y: 342, w: 48, h: 58, kind: 'coralBlock' }
+          ],
+          markers: [
+            { x: 62, y: 340, kind: 'entry', label: 'Entrada', detail: 'Início submarino com natação em 8 direções (3 corações).' },
+            { x: 190, y: 230, kind: 'enemy', label: 'Água-viva', detail: 'Flutua em trajetórias verticais; causa dano por contato.' },
+            { x: 335, y: 382, kind: 'enemy', label: 'Ouriço-do-mar', detail: 'Preso às rochas como obstáculo estacionário.' },
+            { x: 446, y: 294, kind: 'puzzle', label: 'Corrente Mar.', detail: 'Corrente marítima que impulsiona Noé pelo recife.' },
+            { x: 502, y: 372, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Altar submerso com lamparina antes das passagens estreitas.' },
+            { x: 668, y: 326, kind: 'puzzle', label: 'Passagem Coral', detail: 'Interaja com o objeto submerso para abrir caminho entre os corais.' },
+            { x: 740, y: 372, kind: 'checkpoint', label: 'Checkpoint 2', detail: 'Segundo checkpoint junto ao abrigo.' },
+            { x: 818, y: 340, kind: 'animal', label: 'Tartaruga', detail: 'Tartaruga-marinha libertada dos corais e conduzida para águas abertas.' },
+            { x: 895, y: 340, kind: 'exit', label: 'Saída (5-2)', detail: 'Desbloqueia a Fase 5-2: O Golfinho das Correntes.' }
+          ]
+        },
+        {
+          id: '5-2',
+          code: 'FASE 5-2',
+          title: 'O Golfinho das Correntes',
+          env: 'Oceano aberto e correntes marítimas',
+          animal: 'Golfinho',
+          diff: '★★★★☆',
+          collectibles: '🌾 105 • 📜 3 • 🌿 1 • 🚩 3',
+          mechanic: 'Correntes horizontais/ascendentes, turbulência e fluxo',
+          theme: { skyTop: '#0369A1', skyBot: '#0C4A6E', bgHill: '#1E3A8A', ground: '#1E293B', top: '#38BDF8', hazard: '#075985' },
+          summary: 'Atravesse correntes horizontais e ascendentes em oceano aberto, evite moreias e barreiras de águas-vivas, ative o mecanismo de fluxo e liberte o Golfinho.',
+          zones: [
+            { x: 30, w: 220, label: '1. Corrente Horizontal', y: 400 },
+            { x: 250, w: 230, label: '2. Turbulência & Moreias', y: 416, hazard: true },
+            { x: 480, w: 240, label: '3. Mecanismo de Fluxo', y: 400 },
+            { x: 720, w: 210, label: '4. Águas do Golfinho', y: 400 }
+          ],
+          platforms: [
+            { x: 145, y: 310, w: 86, h: 14, kind: 'current' },
+            { x: 280, y: 250, w: 86, h: 14, kind: 'current' },
+            { x: 395, y: 325, w: 72, h: 14, kind: 'moving' },
+            { x: 545, y: 275, w: 84, h: 14, kind: 'coral' },
+            { x: 645, y: 342, w: 48, h: 58, kind: 'puzzle' }
+          ],
+          markers: [
+            { x: 62, y: 340, kind: 'entry', label: 'Entrada', detail: 'Início no oceano aberto com correntes horizontais.' },
+            { x: 188, y: 288, kind: 'puzzle', label: 'Corr. Horiz.', detail: 'Corrente horizontal que acelera ou empurra Noé.' },
+            { x: 262, y: 372, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Primeiro checkpoint antes da área de turbulência.' },
+            { x: 325, y: 382, kind: 'enemy', label: 'Moreias', detail: 'Escondem-se em buracos nas rochas e avançam de perto.' },
+            { x: 430, y: 225, kind: 'enemy', label: 'Águas-vivas', detail: 'Formam barreiras móveis na água.' },
+            { x: 500, y: 372, kind: 'checkpoint', label: 'Checkpoint 2', detail: 'Checkpoint após a zona de turbulência.' },
+            { x: 668, y: 326, kind: 'puzzle', label: 'Mecanismo Fluxo', detail: 'Modifica o fluxo da água para abrir passagem com tempo limitado.' },
+            { x: 740, y: 372, kind: 'checkpoint', label: 'Checkpoint 3', detail: 'Terceiro checkpoint antes das águas tranquilas.' },
+            { x: 818, y: 330, kind: 'animal', label: 'Golfinho', detail: 'Golfinho isolado alcança águas tranquilas após abrir as rochas.' },
+            { x: 895, y: 340, kind: 'exit', label: 'Saída (5-3)', detail: 'Desbloqueia a Fase 5-3: O Cavalo-marinho do Jardim de Corais.' }
+          ]
+        },
+        {
+          id: '5-3',
+          code: 'FASE 5-3',
+          title: 'O Cavalo-marinho do Jardim de Corais',
+          env: 'Jardim submarino e labirinto de corais',
+          animal: 'Cavalo-marinho',
+          diff: '★★★★☆',
+          collectibles: '🌾 115 • 📜 3 • 🌿 1 • 🚩 3',
+          mechanic: 'Labirinto submerso, 3 mecanismos e blocos móveis',
+          theme: { skyTop: '#0E7490', skyBot: '#155E75', bgHill: '#0F766E', ground: '#164E63', top: '#5EEAD4', hazard: '#083344' },
+          summary: 'Explore o labirinto do jardim de corais: evite caranguejos territoriais e ouriços, acione 3 mecanismos com blocos móveis e encontre o Cavalo-marinho.',
+          zones: [
+            { x: 30, w: 210, label: '1. Entrada do Jardim', y: 400 },
+            { x: 240, w: 240, label: '2. Labirinto & Caranguejos', y: 400 },
+            { x: 480, w: 250, label: '3. 3 Mecanismos & Blocos', y: 416, hazard: true },
+            { x: 730, w: 200, label: '4. Cavalo-marinho', y: 400 }
+          ],
+          platforms: [
+            { x: 150, y: 300, w: 74, h: 14, kind: 'coral' },
+            { x: 275, y: 245, w: 88, h: 14, kind: 'coral' },
+            { x: 390, y: 310, w: 76, h: 14, kind: 'current' },
+            { x: 525, y: 275, w: 84, h: 14, kind: 'moving' },
+            { x: 645, y: 342, w: 48, h: 58, kind: 'coralBlock' }
+          ],
+          markers: [
+            { x: 62, y: 340, kind: 'entry', label: 'Entrada', detail: 'Entrada do jardim submarino de corais.' },
+            { x: 185, y: 382, kind: 'enemy', label: 'Caranguejos', detail: 'Patrulham o fundo do mar e usam pinças para afastar Noé.' },
+            { x: 252, y: 372, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Primeiro checkpoint no início do labirinto.' },
+            { x: 320, y: 224, kind: 'puzzle', label: 'Rota Altern.', detail: 'Caminho secreto e passagens estreitas entre os corais.' },
+            { x: 425, y: 382, kind: 'enemy', label: 'Ouriços', detail: 'Bloqueiam passagens estreitas do labirinto.' },
+            { x: 492, y: 372, kind: 'checkpoint', label: 'Checkpoint 2', detail: 'Checkpoint central do jardim.' },
+            { x: 668, y: 326, kind: 'puzzle', label: '3 Mecanismos', detail: 'Acione os 3 mecanismos para liberar a passagem rochosa.' },
+            { x: 745, y: 372, kind: 'checkpoint', label: 'Checkpoint 3', detail: 'Terceiro checkpoint antes da câmara final.' },
+            { x: 820, y: 335, kind: 'animal', label: 'Cavalo-mar.', detail: 'Cavalo-marinho encontrado e conduzido pelo jardim de corais.' },
+            { x: 895, y: 340, kind: 'exit', label: 'Saída (5-4)', detail: 'Desbloqueia a Fase 5-4: O Polvo das Cavernas Profundas.' }
+          ]
+        },
+        {
+          id: '5-4',
+          code: 'FASE 5-4',
+          title: 'O Polvo das Cavernas Profundas',
+          env: 'Cavernas submarinas e regiões escuras',
+          animal: 'Polvo',
+          diff: '★★★★★',
+          collectibles: '🌾 125 • 📜 3 • 🌿 1 • 🚩 3',
+          mechanic: 'Pouca luz, iluminação, rochas móveis e interruptores',
+          theme: { skyTop: '#020617', skyBot: '#0F172A', bgHill: '#1E293B', ground: '#0F172A', top: '#334155', hazard: '#020617' },
+          summary: 'Explore cavernas submarinas escuras: ative mecanismos de iluminação, desvie de moreias e águas-vivas luminosas, mova rochas e resgate o Polvo.',
+          zones: [
+            { x: 30, w: 200, label: '1. Caverna Submersa', y: 400 },
+            { x: 230, w: 250, label: '2. Iluminação & Águas-vivas', y: 400 },
+            { x: 480, w: 250, label: '3. Rochas Móveis & Moreias', y: 416, hazard: true },
+            { x: 730, w: 200, label: '4. Câmara do Polvo', y: 400 }
+          ],
+          platforms: [
+            { x: 160, y: 305, w: 74, h: 14, kind: 'coral' },
+            { x: 290, y: 265, w: 84, h: 14, kind: 'coral' },
+            { x: 510, y: 295, w: 82, h: 14, kind: 'moving' },
+            { x: 615, y: 342, w: 48, h: 58, kind: 'coralBlock' },
+            { x: 685, y: 250, w: 82, h: 14, kind: 'coral' }
+          ],
+          markers: [
+            { x: 62, y: 340, kind: 'entry', label: 'Entrada', detail: 'Entrada da rede de cavernas nas profundezas.' },
+            { x: 185, y: 235, kind: 'enemy', label: 'Águas-vivas', detail: 'Iluminam áreas escuras, mas causam dano por contato.' },
+            { x: 245, y: 372, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Primeiro checkpoint na entrada da caverna.' },
+            { x: 332, y: 244, kind: 'puzzle', label: 'Iluminação', detail: 'Ative os mecanismos de iluminação para revelar passagens.' },
+            { x: 410, y: 382, kind: 'enemy', label: 'Moreias', detail: 'Escondem-se nas paredes das cavernas escuras.' },
+            { x: 492, y: 372, kind: 'checkpoint', label: 'Checkpoint 2', detail: 'Checkpoint antes do setor de rochas móveis.' },
+            { x: 638, y: 326, kind: 'puzzle', label: 'Mover Rochas', detail: 'Mova rochas e acione interruptores para liberar a câmara.' },
+            { x: 750, y: 372, kind: 'checkpoint', label: 'Checkpoint 3', detail: 'Terceiro checkpoint na câmara submersa.' },
+            { x: 825, y: 340, kind: 'animal', label: 'Polvo', detail: 'Polvo isolado após o desmoronamento de rochas — resgatado!' },
+            { x: 895, y: 340, kind: 'exit', label: 'Saída (5-5)', detail: 'Desbloqueia a Fase 5-5: A Baleia e o Guardião do Oceano.' }
+          ]
+        },
+        {
+          id: '5-5',
+          code: 'FASE 5-5',
+          title: 'A Baleia e o Guardião do Oceano',
+          env: 'Oceano profundo + Arena do Tubarão Gigante',
+          animal: 'Baleia',
+          diff: '★★★★★',
+          collectibles: '🌾 150 • 📜 3 • 🌿 1 • 🚩 3',
+          mechanic: 'Natação 8 dir., correntes + Chefe Tubarão Gigante (3 etapas)',
+          theme: { skyTop: '#020617', skyBot: '#082F49', bgHill: '#0C4A6E', ground: '#0F172A', top: '#38BDF8', hazard: '#020617' },
+          summary: 'Grande final da aventura! Desça às profundezas e enfrente o Tubarão Gigante em 3 etapas: desvie verticalmente das investidas, use as correntes e ative 3 mecanismos para alcançar a Baleia sem ferir o tubarão!',
+          zones: [
+            { x: 30, w: 200, label: '1. Descida ao Abismo', y: 400 },
+            { x: 230, w: 195, label: '2. Correntes & Cavernas', y: 416, hazard: true },
+            { x: 425, w: 375, label: '3. Arena: Tubarão Gigante', y: 400, boss: true },
+            { x: 800, w: 130, label: '4. Baleia & Arca', y: 400 }
+          ],
+          platforms: [
+            { x: 140, y: 300, w: 76, h: 14, kind: 'coral' },
+            { x: 265, y: 270, w: 86, h: 14, kind: 'current' },
+            { x: 495, y: 250, w: 86, h: 14, kind: 'current' },
+            { x: 635, y: 295, w: 86, h: 14, kind: 'coral' },
+            { x: 745, y: 342, w: 48, h: 58, kind: 'puzzle' },
+            { x: 815, y: 255, w: 96, h: 14, kind: 'coral' }
+          ],
+          markers: [
+            { x: 62, y: 340, kind: 'entry', label: 'Entrada', detail: 'Descida à região mais profunda do oceano.' },
+            { x: 175, y: 382, kind: 'enemy', label: 'Fauna Abissal', detail: 'Águas-vivas, moreias, ouriços e caranguejos no trajeto.' },
+            { x: 245, y: 372, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Primeiro checkpoint antes das correntes profundas.' },
+            { x: 412, y: 372, kind: 'checkpoint', label: 'Checkpoint 2', detail: 'Checkpoint pré-chefe antes da arena final.' },
+            { x: 590, y: 290, kind: 'boss', label: 'Tubarão Gig.', detail: 'Chefe Final (3 etapas): 1. Investidas (desvio vertical) • 2. Correntes marítimas • 3. Ativar 3 mecanismos para abrir passagem sem ferir o tubarão.' },
+            { x: 768, y: 326, kind: 'puzzle', label: '3 Mecanismos', detail: 'Ative os 3 mecanismos da arena para liberar a passagem alternativa.' },
+            { x: 792, y: 372, kind: 'checkpoint', label: 'Checkpoint 3', detail: 'Checkpoint final após superar o Tubarão Gigante.' },
+            { x: 860, y: 232, kind: 'animal', label: 'Baleia', detail: 'Baleia resgatada! Todos os 25 animais salvos — Missão Cumprida!' },
+            { x: 898, y: 340, kind: 'exit', label: 'Retorno à Arca', detail: 'Desbloqueia o encerramento: O Retorno à Arca sobre as águas.' }
+          ]
+        }
+      ];
+
+      let currentStageIdx = 0;
+      let selectedMarkerIdx = -1;
+      let timeTick = 0;
+
+      const stageTabs = document.getElementById('stageTabs');
+      const stageAnimalBadge = document.getElementById('stageAnimalBadge');
+      const stageDiffBadge = document.getElementById('stageDiffBadge');
+      const stageCollectBadge = document.getElementById('stageCollectBadge');
+      const inspectorTag = document.getElementById('inspectorTag');
+      const inspectorTitle = document.getElementById('inspectorTitle');
+      const inspectorDesc = document.getElementById('inspectorDesc');
+      const btnPlayStage = document.getElementById('btnPlayStage');
+      const btnPlayStageLabel = document.getElementById('btnPlayStageLabel');
+      const STAGE_PLAY_HREFS = {
+        '5-1': '../fase-5-oceano/Fase5OOceano.html',
+        '5-2': '../fase-5-2-golfinho/Fase5_2Golfinho.html',
+        '5-3': '../fase-5-3-cavalo-marinho/Fase5_3CavaloMarinho.html',
+        '5-4': '../fase-5-4-polvo/Fase5_4Polvo.html',
+        '5-5': '../fase-5-5-baleia/Fase5_5Baleia.html'
+      };
+
+      function renderTabs() {
+        stageTabs.innerHTML = '';
+        STAGES.forEach((st, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = idx === currentStageIdx;
+          btn.className = active
+            ? 'px-gutter-md py-gutter-xs rounded-md font-body text-label-lg bg-light-primary text-gold border-2 border-gold shadow-md'
+            : 'px-gutter-md py-gutter-xs rounded-md font-body text-label-lg bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high';
+          btn.textContent = `${st.id} • ${st.animal}`;
+          btn.addEventListener('click', () => selectStage(idx));
+          stageTabs.appendChild(btn);
+        });
+      }
+
+      function selectStage(idx) {
+        currentStageIdx = (idx + STAGES.length) % STAGES.length;
+        selectedMarkerIdx = -1;
+        const st = STAGES[currentStageIdx];
+        stageAnimalBadge.textContent = `${st.id}: ${st.animal}`;
+        stageDiffBadge.textContent = st.diff;
+        stageCollectBadge.textContent = st.collectibles;
+        inspectorTag.textContent = st.code;
+        inspectorTitle.textContent = `${st.title} — ${st.env}`;
+        inspectorDesc.textContent = st.summary;
+        if (btnPlayStage && STAGE_PLAY_HREFS[st.id]) {
+          btnPlayStage.href = STAGE_PLAY_HREFS[st.id];
+          btnPlayStageLabel.textContent = `Jogar ${st.id}`;
+        }
+        renderTabs();
+      }
+
+      document.getElementById('btnPrevStage').addEventListener('click', () => selectStage(currentStageIdx - 1));
+      document.getElementById('btnNextStage').addEventListener('click', () => selectStage(currentStageIdx + 1));
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') selectStage(currentStageIdx - 1);
+        else if (e.key === 'ArrowRight') selectStage(currentStageIdx + 1);
+        else if (['1', '2', '3', '4', '5'].includes(e.key)) selectStage(Number(e.key) - 1);
+      });
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width) * W;
+        const my = ((e.clientY - rect.top) / rect.height) * H;
+        const st = STAGES[currentStageIdx];
+        let hitIdx = -1;
+        st.markers.forEach((m, i) => {
+          if (Math.hypot(mx - m.x, my - m.y) < 26) hitIdx = i;
+        });
+        if (hitIdx >= 0) {
+          selectedMarkerIdx = hitIdx;
+          const m = st.markers[hitIdx];
+          inspectorTag.textContent = `${st.id} • ${m.label.toUpperCase()}`;
+          inspectorTitle.textContent = `${m.label} (${st.title})`;
+          inspectorDesc.textContent = m.detail;
+        }
+      });
+
+      function markerColor(kind) {
+        if (kind === 'entry' || kind === 'exit') return '#88D982';
+        if (kind === 'animal' || kind === 'puzzle') return '#FCD34D';
+        if (kind === 'enemy' || kind === 'boss') return '#EF4444';
+        if (kind === 'checkpoint') return '#FFB68F';
+        return '#D3E5F3';
+      }
+
+      function drawBlueprint() {
+        timeTick += 0.05;
+        const st = STAGES[currentStageIdx];
+
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, st.theme.skyTop);
+        grad.addColorStop(1, st.theme.skyBot);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Blueprint grid
+        ctx.strokeStyle = 'rgba(4, 21, 31, 0.12)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 40) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
+        for (let gy = 0; gy < H; gy += 40) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+
+        // Distant coral reef / underwater ridge silhouettes
+        ctx.fillStyle = st.theme.bgHill;
+        ctx.globalAlpha = 0.36;
+        for (let rx = -30; rx < W + 80; rx += 160) {
+          ctx.beginPath();
+          ctx.moveTo(rx, 400);
+          ctx.quadraticCurveTo(rx + 40, 250, rx + 80, 310);
+          ctx.quadraticCurveTo(rx + 120, 220, rx + 160, 400);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Subtle rising underwater bubbles
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.45)';
+        ctx.lineWidth = 1.5;
+        for (let b = 0; b < 18; b++) {
+          const bx = ((b * 113 + Math.sin(timeTick + b) * 10) % W);
+          const by = 400 - ((b * 47 + timeTick * 24) % 340);
+          ctx.beginPath();
+          ctx.arc(bx, by, 3 + (b % 3), 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Zones
+        for (const z of st.zones) {
+          if (z.hazard) {
+            ctx.fillStyle = st.theme.hazard;
+            ctx.fillRect(z.x, z.y, z.w, H - z.y);
+            ctx.fillStyle = '#2DD4BF';
+            ctx.fillRect(z.x, z.y, z.w, 4);
+          } else {
+            ctx.fillStyle = st.theme.ground;
+            ctx.fillRect(z.x, z.y, z.w, H - z.y);
+            ctx.fillStyle = st.theme.top;
+            ctx.fillRect(z.x, z.y, z.w, 12);
+            if (atlasReady) {
+              const gKey = st.id === '5-4' || st.id === '5-5' ? 'coral_rock' : 'coral_blue';
+              const fr = ATLAS_FRAMES[gKey];
+              const tileW = 84;
+              for (let tx = z.x; tx < z.x + z.w; tx += tileW) {
+                const dw = Math.min(tileW, z.x + z.w - tx);
+                const sw = Math.round((dw / tileW) * fr.w);
+                ctx.save();
+                ctx.imageSmoothingEnabled = false;
+                ctx.drawImage(mundo5Atlas, fr.x, fr.y, sw, fr.h, Math.round(tx), Math.round(z.y - 6), Math.round(dw), 44);
+                ctx.restore();
+              }
+            }
+          }
+          if (z.boss) {
+            ctx.strokeStyle = 'rgba(239, 68, 68, 0.7)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 4]);
+            ctx.strokeRect(z.x + 4, 210, z.w - 8, z.y - 210);
+            ctx.setLineDash([]);
+          }
+          ctx.fillStyle = 'rgba(4, 21, 31, 0.84)';
+          ctx.fillRect(z.x + 6, 468, z.w - 12, 26);
+          ctx.fillStyle = '#FCD34D';
+          ctx.font = 'bold 12px Capriola, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(z.label, z.x + z.w / 2, 485);
+        }
+
+        // Platforms
+        for (const p of st.platforms) {
+          if (p.kind === 'current') {
+            if (!drawAtlasSprite('current_h', p.x - 4, p.y - 22, p.w + 8, 56)) {
+              ctx.fillStyle = '#0EA5E9';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.strokeStyle = 'rgba(224, 242, 254, 0.7)';
+              ctx.setLineDash([6, 4]);
+              ctx.beginPath();
+              ctx.moveTo(p.x - 10, p.y - 8);
+              ctx.lineTo(p.x + p.w + 10, p.y - 8);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+          } else if (p.kind === 'moving') {
+            const dx = Math.sin(timeTick) * 10;
+            if (!drawAtlasSprite('coral_orange', p.x + dx - 4, p.y - 10, p.w + 8, 42)) {
+              ctx.fillStyle = '#0284C7';
+              ctx.fillRect(p.x + dx, p.y, p.w, p.h);
+              ctx.fillStyle = '#5EEAD4';
+              ctx.fillRect(p.x + dx + 3, p.y + 2, p.w - 6, 4);
+            }
+          } else if (p.kind === 'coralBlock') {
+            if (!drawAtlasSprite('coral_cube', p.x - 6, p.y + 2, p.w + 12, p.h)) {
+              ctx.fillStyle = '#0F766E';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.fillStyle = '#2DD4BF';
+              ctx.fillRect(p.x + 4, p.y + 4, p.w - 8, p.h - 8);
+            }
+          } else if (p.kind === 'puzzle') {
+            if (!drawAtlasSprite('lever', p.x - 6, p.y + 4, p.w + 12, p.h - 2)) {
+              ctx.fillStyle = 'rgba(45, 212, 191, 0.25)';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.strokeStyle = '#FCD34D';
+              ctx.lineWidth = 2;
+              ctx.strokeRect(p.x, p.y, p.w, p.h);
+            }
+          } else {
+            const cKey = st.id === '5-2' || st.id === '5-4' ? 'coral_blue' : 'coral_pink';
+            if (!drawAtlasSprite(cKey, p.x - 4, p.y - 10, p.w + 8, 40)) {
+              ctx.fillStyle = '#155E75';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.fillStyle = '#2DD4BF';
+              ctx.fillRect(p.x, p.y, p.w, 4);
+            }
+          }
+        }
+
+        // Top Stage Banner
+        ctx.fillStyle = 'rgba(16, 33, 43, 0.9)';
+        ctx.fillRect(20, 16, W - 40, 44);
+        ctx.strokeStyle = '#7C3E18';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(20, 16, W - 40, 44);
+        ctx.fillStyle = '#FCD34D';
+        ctx.font = '22px Boogaloo, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${st.code}: ${st.title.toUpperCase()}`, 36, 45);
+        ctx.fillStyle = '#D3E5F3';
+        ctx.font = '13px Capriola, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(`Mecânica: ${st.mechanic}`, W - 36, 43);
+
+        // Markers with HD Atlas Sprites
+        st.markers.forEach((m, idx) => {
+          const col = markerColor(m.kind);
+          const isSel = idx === selectedMarkerIdx;
+          const bob = Math.sin(timeTick * 1.5 + idx) * 2.5;
+          const sprKey = markerSpriteKey(st.id, m);
+
+          ctx.save();
+          if (sprKey === 'noah' && noahReady) {
+            const maxDim = 44;
+            const scale = Math.min(maxDim / noahImg.width, maxDim / noahImg.height);
+            const dw = Math.round(noahImg.width * scale);
+            const dh = Math.round(noahImg.height * scale);
+
+            ctx.fillStyle = 'rgba(4, 21, 31, 0.55)';
+            ctx.beginPath();
+            ctx.arc(m.x, m.y + bob, isSel ? 24 : 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = isSel ? '#FFFFFF' : col;
+            ctx.lineWidth = isSel ? 2.5 : 1.8;
+            ctx.stroke();
+
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(noahImg, Math.round(m.x - dw / 2), Math.round(m.y + bob - dh / 2), dw, dh);
+          } else if (sprKey && sprKey !== 'noah' && atlasReady && ATLAS_FRAMES[sprKey]) {
+            const fr = ATLAS_FRAMES[sprKey];
+            const maxDim = m.kind === 'boss' ? 58 : (m.kind === 'animal' || m.kind === 'exit' ? 48 : 38);
+            const scale = Math.min(maxDim / fr.w, maxDim / fr.h);
+            const dw = Math.round(fr.w * scale);
+            const dh = Math.round(fr.h * scale);
+
+            ctx.fillStyle = 'rgba(4, 21, 31, 0.55)';
+            ctx.beginPath();
+            ctx.arc(m.x, m.y + bob, isSel ? 24 : 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = isSel ? '#FFFFFF' : col;
+            ctx.lineWidth = isSel ? 2.5 : 1.8;
+            ctx.stroke();
+
+            drawAtlasSprite(sprKey, m.x - dw / 2, m.y + bob - dh / 2, dw, dh);
+          } else {
+            const r = isSel ? 15 : 12;
+            ctx.fillStyle = '#04151F';
+            ctx.beginPath();
+            ctx.arc(m.x, m.y + bob, r + 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = col;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y + bob, r, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (isSel) {
+              ctx.strokeStyle = '#FFFFFF';
+              ctx.lineWidth = 2.5;
+              ctx.stroke();
+            }
+          }
+
+          ctx.font = 'bold 11px "Sometype Mono", monospace';
+          const tw = ctx.measureText(m.label).width + 12;
+          const labelY = (sprKey && (atlasReady || noahReady)) ? m.y + bob - 38 : m.y + bob - 32;
+          ctx.fillStyle = 'rgba(4, 21, 31, 0.90)';
+          ctx.fillRect(m.x - tw / 2, labelY, tw, 16);
+          ctx.fillStyle = col;
+          ctx.textAlign = 'center';
+          ctx.fillText(m.label, m.x, labelY + 12);
+          ctx.restore();
+        });
+
+        requestAnimationFrame(drawBlueprint);
+      }
+
+      selectStage(0);
+      requestAnimationFrame(drawBlueprint);
+    })();
+  </script>
+
+
+</body></html>

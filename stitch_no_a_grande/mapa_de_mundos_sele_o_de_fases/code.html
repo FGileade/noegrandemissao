@@ -1,0 +1,1236 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noé: A Grande Missão — Mapa de Mundos e Fases</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'gold': '#FCD34D',
+        'light-primary': '#5F2803',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3E18',
+        'light-on-primary-container': '#FFAE83',
+        'light-secondary': '#1B6D24',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A0F399',
+        'light-on-secondary-container': '#217128',
+        'light-tertiary': '#003A67',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00518D',
+        'light-on-tertiary-container': '#96C4FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FAFF',
+        'light-on-background': '#0C1D27',
+        'light-surface': '#F5FAFF',
+        'light-surface-dim': '#CBDCEA',
+        'light-surface-bright': '#F5FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF5FF',
+        'light-surface-container': '#DEF0FE',
+        'light-surface-container-high': '#D9EBF9',
+        'light-surface-container-highest': '#D3E5F3',
+        'light-on-surface': '#0C1D27',
+        'light-surface-variant': '#F6DED3',
+        'light-on-surface-variant': '#53433C',
+        'light-outline': '#86736A',
+        'light-outline-variant': '#D9C2B7',
+        'light-inverse-surface': '#22323D',
+        'light-inverse-on-surface': '#E4F3FF',
+        'light-inverse-primary': '#FFB68F',
+        'dark-primary': '#FFB68F',
+        'dark-on-primary': '#542100',
+        'dark-primary-container': '#7C3E18',
+        'dark-on-primary-container': '#FFAE83',
+        'dark-secondary': '#88D982',
+        'dark-on-secondary': '#003909',
+        'dark-secondary-container': '#005B14',
+        'dark-on-secondary-container': '#81D27C',
+        'dark-tertiary': '#A0C9FF',
+        'dark-on-tertiary': '#00325A',
+        'dark-tertiary-container': '#00518D',
+        'dark-on-tertiary-container': '#96C4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#04151F',
+        'dark-on-background': '#D3E5F3',
+        'dark-surface': '#04151F',
+        'dark-surface-dim': '#04151F',
+        'dark-surface-bright': '#2B3B46',
+        'dark-surface-container-lowest': '#011019',
+        'dark-surface-container-low': '#0C1D27',
+        'dark-surface-container': '#10212B',
+        'dark-surface-container-high': '#1B2C36',
+        'dark-surface-container-highest': '#263741',
+        'dark-on-surface': '#D3E5F3',
+        'dark-surface-variant': '#53433C',
+        'dark-on-surface-variant': '#D9C2B7',
+        'dark-outline': '#A18D83',
+        'dark-outline-variant': '#53433C',
+        'dark-inverse-surface': '#D3E5F3',
+        'dark-inverse-on-surface': '#22323D',
+        'dark-inverse-primary': '#8F4D26',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    canvas#mapCanvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .wood-plaque {
+      background: linear-gradient(180deg, #8F4D26 0%, #6A3210 100%);
+      box-shadow: inset 0 2px 0 rgba(255, 219, 170, 0.3), 0 4px 0 #251105;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Game Shell & World Status Header -->
+  <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-sm">
+    <!-- Left Wood Plaque: World / Map Title -->
+    <div class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
+      <span id="headerWorldIcon" class="material-symbols-outlined text-light-secondary-container" aria-hidden="true">map</span>
+      <h1 id="headerWorldTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-gold tracking-wide">
+        MUNDO 1 — A FLORESTA
+      </h1>
+    </div>
+
+    <!-- Right: Total Ark Rescue Counter + View Switch + HUD Actions -->
+    <div class="flex flex-wrap items-center gap-gutter-sm">
+      <!-- Ark Rescue Counter Plaque -->
+      <button id="btnOpenArk" type="button" class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest hover:brightness-110 active:translate-y-0.5 transition-transform duration-state-change ease-state-change" title="Abrir painel da Arca">
+        <span class="material-symbols-outlined text-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">sailing</span>
+        <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary">ARCA</span>
+        <!-- COMPONENT: badge-numeric -->
+        <span id="arkRescueBadge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-full tabular-nums">
+          <span id="arkRescueCount" data-design-text-token="label-sm" class="font-body text-label-sm">0/25</span>
+        </span>
+      </button>
+
+      <!-- HUD Action Buttons -->
+      <div class="flex items-center gap-gutter-xs">
+        <button id="btnToggleOverview" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar entre Mapa Geral dos 5 Mundos e Trilha do Mundo" title="Mapa Geral (5 Mundos)" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+          <span id="overviewIcon" class="material-symbols-outlined">public</span>
+        </button>
+        <button id="btnSound" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar som" title="Som" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+          <span id="soundIcon" class="material-symbols-outlined">volume_up</span>
+        </button>
+        <button id="btnHelp" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Como funciona o Mapa" title="Ajuda" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined">help</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 16:9 Nintendo DS-Inspired Interactive Overworld Map -->
+  <main class="w-full max-w-6xl flex flex-col items-center gap-gutter-sm flex-1 justify-center">
+    <div class="relative w-full aspect-video bg-dark-surface-container-lowest rounded-lg border-4 border-light-primary-container shadow-2xl overflow-hidden">
+      <canvas id="mapCanvas" width="960" height="540" class="w-full h-full block cursor-pointer"></canvas>
+
+      <!-- Floating Top World Strip (Quick World Switcher like NSMB DS) -->
+      <nav aria-label="Mundos" class="pointer-events-auto hidden sm:flex absolute top-3 left-3 right-3 flex-wrap items-center justify-between gap-gutter-xs">
+        <div id="worldTabs" class="flex flex-wrap items-center gap-gutter-xs bg-dark-surface-container/90 p-gutter-xs rounded-md border border-dark-outline-variant">
+          <!-- Populated by JS -->
+        </div>
+        <div id="mapToast" class="pointer-events-none hidden md:block px-gutter-md py-gutter-xs bg-dark-surface-container/90 border-2 border-gold rounded-full shadow-lg transition-opacity duration-surface-enter">
+          <span id="mapToastText" data-design-text-token="label-sm" class="font-body text-label-sm text-gold">
+            Clique em uma fase ou use as setas para mover Noé
+          </span>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Bottom Adaptive Bar (DS Lower Screen: Selected Stage Inspector + Actions) -->
+    <section aria-label="Detalhes da Fase Selecionada" class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm items-center bg-dark-surface-container p-gutter-sm rounded-lg border-2 border-light-primary-container">
+      <!-- Selected Node Details -->
+      <div class="lg:col-span-6 flex flex-wrap items-center gap-gutter-sm px-gutter-sm">
+        <div id="selectedIconBox" class="w-11 h-11 rounded-md bg-dark-surface-container-high border-2 border-gold flex items-center justify-center shrink-0">
+          <span id="selectedNodeIcon" class="material-symbols-outlined text-gold">pets</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <h2 id="selectedTitle" data-design-text-token="title-md" class="font-body text-title-md text-gold">
+              Fase 1-1 — O Tucano Perdido
+            </h2>
+            <span id="selectedStatusBadge" data-design-text-token="label-sm" class="font-body text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary">
+              Disponível
+            </span>
+          </div>
+          <p id="selectedDesc" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+            Animal para resgatar: Tucano • Suba pelos galhos da floresta até o ninho.
+          </p>
+        </div>
+      </div>
+
+      <!-- DS-style Map Navigation & Stage Actions -->
+      <div class="lg:col-span-6 flex flex-wrap items-center justify-between lg:justify-end gap-gutter-sm px-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button id="btnPrevNode" type="button" aria-label="Fase anterior na trilha" class="w-10 h-10 rounded-md bg-dark-surface-container-high border-2 border-dark-outline text-dark-on-surface flex items-center justify-center hover:bg-light-primary-container active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button id="btnNextNode" type="button" aria-label="Próxima fase na trilha" class="w-10 h-10 rounded-md bg-dark-surface-container-high border-2 border-dark-outline text-dark-on-surface flex items-center justify-center hover:bg-light-primary-container active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+          <button id="btnSimulateRescue" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-dark-surface-container-high text-gold border-2 border-gold rounded-md hover:bg-dark-surface-bright active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">star</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Simular Resgate</span>
+          </button>
+          <a id="btnEnterStage" href="../fase-1-floresta/Fase1AFloresta.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary border-2 border-gold rounded-md shadow-sm hover:brightness-110 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">play_arrow</span>
+            <span id="btnEnterLabel" data-design-text-token="label-lg" class="font-body text-label-lg">Jogar Fase</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ark Progress Modal (Shows all 5 Worlds & 25 Animals) -->
+  <dialog id="arkModal" class="bg-transparent p-0 backdrop:bg-dark-surface-container-lowest/80 max-w-2xl w-full">
+    <div data-component-id="modal-dialog" data-component-type="modal" class="wood-plaque rounded-lg border-4 border-dark-surface-container-lowest p-gutter-lg text-light-on-primary shadow-2xl">
+      <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-gold text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;">sailing</span>
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-gold">
+              ARCA DE NOÉ — ANIMAIS RESGATADOS
+            </h2>
+            <p id="arkModalSubtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary">
+              0 de 25 animais reunidos na Arca.
+            </p>
+          </div>
+        </div>
+        <button id="btnCloseArk" type="button" aria-label="Fechar Arca" class="w-10 h-10 rounded-md bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div id="arkWorldsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm max-h-80 overflow-y-auto pr-gutter-xs">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <div class="mt-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <button id="btnResetProgress" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-dark-surface-container text-dark-on-surface border-2 border-dark-outline rounded-md">
+          <span class="material-symbols-outlined text-title-md">restart_alt</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Reiniciar Jornada</span>
+        </button>
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <a href="../arca-hub/TelaDaArca.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-dark-surface-container text-gold border-2 border-gold rounded-md hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-title-md">sailing</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Abrir Sala da Arca</span>
+          </a>
+          <button id="btnOkArk" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary border-2 border-gold rounded-md">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Voltar ao Mapa</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Help Modal -->
+  <dialog id="helpModal" class="bg-transparent p-0 backdrop:bg-dark-surface-container-lowest/80 max-w-md w-full">
+    <div data-component-id="modal-dialog" data-component-type="modal" class="wood-plaque rounded-lg border-4 border-dark-surface-container-lowest p-gutter-lg text-light-on-primary shadow-2xl">
+      <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-gold">
+          NAVEGAÇÃO NO MAPA
+        </h2>
+        <button id="btnCloseHelp" type="button" aria-label="Fechar" class="w-10 h-10 rounded-md bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <ul class="space-y-gutter-sm font-body text-body-md">
+        <li><strong class="text-gold">Trilha do Mundo:</strong> Clique em qualquer ponto da trilha ou use as setas para Noé caminhar entre as fases 1-1 a 1-5.</li>
+        <li><strong class="text-gold">Progressão:</strong> Cada animal resgatado desbloqueia a próxima fase na trilha. Use <em>Simular Resgate</em> para testar o desbloqueio.</li>
+        <li><strong class="text-gold">Mapa Geral (5 Mundos):</strong> Clique no globo no topo para alternar entre o mapa completo dos 5 mundos e o cenário ilustrado do mundo atual.</li>
+        <li><strong class="text-gold">Arca:</strong> Acompanhe todos os 25 animais distribuídos entre Floresta, Deserto, Montanhas, Neve e Fundo do Mar.</li>
+      </ul>
+      <div class="mt-gutter-md flex justify-end">
+        <button id="btnOkHelp" type="button" class="px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary border-2 border-gold rounded-md font-body text-label-lg">
+          Entendi
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="922487b0edf210a7===../../images/sprites/noah_atlas.png|||d156555dfad27cbb===../../images/sprites/collectibles_arca_transparent.png|||9642fbee6767551a===../../images/sprites/fase1_sprites.png|||24ba9412af804347===../../images/sprites/mapa_mundos_transparent.png|||919ac6e5504a7d34===../../uploads/w1_f1_tucano-299c09.png|||27c535b565f3a6b1===../../uploads/w1_f2_macaco-8e552d.png|||9c06a72fbcd0f28d===../../uploads/w1_f3_onca-1595cc.png|||7c9ae93f87b0ad77===../../uploads/w1_f4_preguica-5da6c7.png|||3bc9d9728110d874===../../uploads/w1_f5_arara-3c6590.png|||b3711b3864f26a2a===../../uploads/w2_f1_camelo-c2e79c.png|||a35a4ceb62cfee19===../../uploads/w2_f2_escorpiao-a18848.png|||3f77b5d36efe8a1d===../../uploads/w2_f3_lagarto-9e4440.png|||97e5f69763730293===../../uploads/w2_f4_suricato-e652d3.png|||43cbeae7ae9d4ac2===../../uploads/w2_f5_raposa-6485dc.png|||b44b48fa8e3f53c1===../../uploads/w3_f1_aguia-26fe0b.png|||8152b992c499cf77===../../uploads/w3_f2_cabra_montes-c45ece.png|||1e710f24daff22f4===../../uploads/w3_f3_carneiro-c7c882.png|||4a8cf92bcaefbedb===../../uploads/w3_f4_puma-02d154.png|||f8333356e02fc891===../../uploads/w3_f5_condor-08edb2.png|||654246e7ef7cc7a4===../../images/sprites/mundo4_neve_transparent.png|||c970551a955146e6===../../images/sprites/mundo5_oceano_transparent.png">
+    (() => {
+      const canvas = document.getElementById('mapCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      const W = canvas.width;
+      const H = canvas.height;
+
+      // Load Noah sprite atlas for walking along the map trail
+      const noahAtlasImg = new Image();
+      let noahAtlasReady = false;
+      noahAtlasImg.onload = () => { noahAtlasReady = true; };
+      noahAtlasImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBElq7VzunHdi3LbHE2qOZt8v5rRBmF4OuVYrJt10SmiwsNSZxDyy63VSw_8lU1-QNzoTyl8BlTbeANTnrhioxQAAN02HaQDXB1GwQwWHvPBa6ChzFAvOeOQ7Wp20PPX_EyzaBZ2Y4D2uvOjVRSHqX3aUDlrERswlJkMq9Rv_QY7HxkqPnUhmE7aiArB41z3pXZKklxIoBaSyNQD-iMUyI4YezGJcTHctumvXuO7NiClj5s-A';
+
+      const collectiblesMapImg = new Image();
+      let collectiblesMapReady = false;
+      collectiblesMapImg.onload = () => { collectiblesMapReady = true; };
+      collectiblesMapImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDeaDhBQrKYLONztCue3TZgBXAJH8lEFnSiKTp78nvCiE7_9JMwQYK_ipm-xUuXExwpvTbPsYubSkj176xvfN4sBxF2cWmZwqsAGiOnjuBxPFnS-F-HCs1HENnHffJAD__ux1KGvXeIOMj-ta4FxzoEAXse-qLRUPBa87v12fpv97SL0xQ1CwwaweSYE_7m3Hiee46v8jFtv2BbD1eL7LSwVxHXlvHSDbjKbPOhNX4s6wksQ34ngt0KBxVL5c7zodxkS2pilw9R';
+
+      // Load Fase 1 sprites for Tucano & Ark gate accents
+      const spriteImg = new Image();
+      let spriteReady = false;
+      spriteImg.onload = () => { spriteReady = true; };
+      spriteImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrCGn3ebZ2ux9Wp3BhCyW5kUlmW7X-ka4kFzYH3-0CW3e_6KaFdQ7pPJi3TE339u8ZP7xygWrTT16VGc0R-d0PsqIo0DjjyF4YGHdeNNaJtYpXj5MW9408aweNZRbcs-PyhfOWDenhDx98RYND11K0yXymamwJ4T9MRBmnGbf2FWUu6F6hg-qwx_MJAHNfLAnlmnkD5N9vELJCI9qDVyG1BM-EN7PgORC7Cec7fni9grOoDcdCg0';
+
+      // Load Overworld Map biome islands & scenery props
+      const mapaMundosImg = new Image();
+      let mapaMundosReady = false;
+      mapaMundosImg.onload = () => { mapaMundosReady = true; };
+      mapaMundosImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrCDaqC25OeH2xJUKXURAvbVvDRgKQFoECKQcTciKc9TFBvETPf-A3dsPVF9T6jByZQsROD7to-gyTOEp3YRUZGR0fAD5JnrpUBz5-mi8YfbTWcyUZvDmXdRnGa5jWcS0dq69OVRbOi9OTlzGvLgDC1VDZMGf7SanP0G1gE3OMrHWV4COSeEItZX1BNx7nSWCF72z1S46gyo48r9TJnSi9QIZd7T_KDmmJQhOA7IUWW01V2wA6nxLilj99a-b-s4Ums5';
+      const MAP_SPRITES = {
+        island_1: { x: 25, y: 88, w: 222, h: 230 },
+        island_2: { x: 303, y: 100, w: 219, h: 218 },
+        island_3: { x: 579, y: 77, w: 218, h: 241 },
+        island_4: { x: 854, y: 65, w: 224, h: 256 },
+        island_5: { x: 1129, y: 99, w: 219, h: 219 },
+        prop_1: { x: 55, y: 478, w: 169, h: 207 },
+        prop_2: { x: 315, y: 536, w: 196, h: 149 },
+        prop_3: { x: 579, y: 506, w: 219, h: 179 },
+        prop_4: { x: 891, y: 484, w: 147, h: 201 },
+        prop_5: { x: 1152, y: 530, w: 167, h: 155 }
+      };
+
+      // Load 25 animal sprites for stage nodes
+      const ANIMAL_FILES = {
+        '1-1': 'https://lh3.googleusercontent.com/aida/ALJJyrD_FHSb46tODZhA2RnsZPupiTYSVWRppbP_xXFNOSa-W17L4fhubT9OwhdZ4STj5DjCHwwCpooAsjOt2ntI6dsK3sXl-dBrkpEArpBOR871BHRqg2ssOAdNAfdl6gtJ585JleZjWgPnVBoUzaDQ3xFBQz1mcCd6oJLp_WWqrGYsO8GZVMkfjWK0EHw1KJgLPTAjcAp_PaIXQqy9qDOoxDSBDymqqTS9Z8j4-BkFSpZF6J9iyxajTUP5OvA',
+        '1-2': 'https://lh3.googleusercontent.com/aida/ALJJyrC9My4MkLvDgtNkJbwTa7mTvWMML46JpXbVMWfS90q4Q_rE6nG9XB-4HzkCeAp9470RwRHTQ_E2zSRputSLVolY3BV3UtHpTar_7U6kF1c7wNaC86IGd_p2ci2cF61syzbxepAn6U98UFYwqQU7iw8pKkthV0CqPvfYIh4WiAr23yFxRX-zfqjnDBlwXVR6uDZefdXxeb_e-7op8vAb3UPYcWOGqbONM0MetTmvQs1erA_Y-I9EGW-E2Wc',
+        '1-3': 'https://lh3.googleusercontent.com/aida/ALJJyrDkDMJyos_k7IABgMslSXqNWks6lnALgO8JZZT4dGs3RHPyBqeyBaXMri41oRXLZCRl5WGd-MyfxrvlQJ-hyTZRCo3b5fe7uU23kymQfFs-GbZjL2oDlxf7nvrFTteFKvrxwR674aNAsshig7ZmI1viFWMvCtWVS4qJXmZ_wIJ7zPS6YGymGJmU69mOJoSZv1kAxL3E0eVGh3h6o6cMchfoh2_GJ8yuYvbDqks6Lf3nr0mIyBlVh85VpQ',
+        '1-4': 'https://lh3.googleusercontent.com/aida/ALJJyrAQn3hHX8y2kfifuOQJ_NbfHJ4RfOH5GL-lWaPJlxb43h6iFgROmM2znER83c1aNe6SixdDV_cJkS6frmOtmcgNWkEcMIgF9rJcx5C8xOpn0hi28vlBNSjsT96mwTb-w8a4naruJUrjqErb44Eaw9A2P1MpvKGzkckMOUwRC1HnenOk85W4tVO45SL2e_4YxLWEfqIORUS2Iq5HNYHq4AbmetnrLheaHANVcdx_C-Jt1X0wXDOJDVLuV98',
+        '1-5': 'https://lh3.googleusercontent.com/aida/ALJJyrBAlRnEBbBaw8gYtQYNyXiVR8_xzA1z2qpiCPzCRwjC-3fBy_oswmYcbRPHH28LKFl_iLmQDltARSFpXCQ11dDjMswTPINviSoT13VQFo0sSkPiewl7jEpqarr-_jNjVNKmIepnLBBO6NqMOvKdLs9eP4ZEc_hSwOOxbsVbMSAR7pRBrdnlFXX25vaCMzPjYl13kwB1cvuWqC_T4rUZ60xDfsfPXpzuw0NpsWOi5le_2vsHsHqfBEzE6QU',
+        '2-1': 'https://lh3.googleusercontent.com/aida/ALJJyrCiKUu9obidYgWjQgPNJjHwXIUfnjqQIvkrwHKnxlVV5pX6MrS5ppemCwoKml6PsTF2y4f4DO94mYztY5SPOZ4JzEj3gJLJILexALaa1YQFExaAEL5loAvZtYuZdIIAQDTCjj9q1FQtdB0gH1XAG4AJTz6lKHP9d9tuOZxlLa6fLxSF55rYyAadluT3sEaAhxQnzgp28ESWoSz393Y2xVtRAcyK-5sYc1igDi6vg-DVKYBL40eW0ALo9ro',
+        '2-2': 'https://lh3.googleusercontent.com/aida/ALJJyrB9Ph-f7Lj6pazdE5QraVToN6yYa_UzDbCVh0q1HO1h_WVUhgiqXfClQezFAojEb46ee6TvR5zXMFv-NmZw5MTMnxocuBtWmeO5IU6jeUiFx9-cOmYhO39Jho0MnNWhMXm1uF801bfjFtfa4XHXiFZk-a4j9gnXqYzyASJzIZ75qSdrVuthD73W-LczICepUoM5wHii-l7c9i3B9znO4POG5uOv5dRwgAnCbv5-nwUL_JXEs6U3DY6tx7w',
+        '2-3': 'https://lh3.googleusercontent.com/aida/ALJJyrBDxWSSdQvr2LFdUokBX47sgMl00h-ZhkuCvP_Zd4-vQ-HNFNn0O7XyleWfMzwa4342a8eDZlrJzUddMOC3hVHcDM_otD_4d5vuz_8EA0B6MolTgCSNuMOvj1RfWqO9RvZ5C6jk77tj0FVLkjcz5uXUz3r8UXwX7J141B7Gio21mXG62GNx-toy4eUrY8XYQ9GjJQYl8SnjnHdm6CpiMw3xZazcA-zk8DtLNxCK2ml0PNrI7EnnieXlaGs',
+        '2-4': 'https://lh3.googleusercontent.com/aida/ALJJyrDi4GAupj5pbmWskfmkEMj1K6hXTinRyI6kaC7u7PYraJ26i3PuNuHtgYtorcEiz4QBm3EgRZRglNrV0ZZNSA1gEEyj-uAcgdQsUMV-Pu_5HIEvsMS3-E2WYujcDhBQa-4BmzqDVr-yHu9pMqj9fHmOj5pegg0Vk_iiIL_t8SY3aBbyCEAF2n3fj6d5ylnxlFl6dILlLmyDxG9n592vw6CzS6GK8dt5gFoPxnDyzyzczkWSJSLC9x6nAt4',
+        '2-5': 'https://lh3.googleusercontent.com/aida/ALJJyrAoRF-HR0L4NRl7chPppQpW3ElJaDFYHBD1kX_XshUaJi3oK0Azfa_Grz3eTCngrob1ocqh9-k7ClXp4SIPZ6YHNAQpaGtrvBgTh0aq4hLGO1sCT2iHETrzFze5x3UJxBD-9gdZ_4IRMiW13VaxJhAw96d7S2dlf4fjfi2Kdp6ZV3aOkdcWSl_HMSRFGOy06usQE5-oPPDXwhC-bE9u-_2iRha3SlReZWOQfTqSm1T60Wt3rCzaNKjMyg',
+        '3-1': 'https://lh3.googleusercontent.com/aida/ALJJyrDY9VBt2-GNJlI4W0egASPFcyIphg2Ku3nG62erjtajtiYGcrEd56du1Dkyp7ngzVXFg6Hk1KPheV72aaFjynZP7mnRloQEFSSZ1kyda83UnU5DD0oEMbmKGQqQVsEMDH2p8H0hA2pKf8apGKF2Pdo4bEQoi58__wLMZpzmLxovOgRphPANi6BuV0ShU20fcNih8NRvpQMe69rE2rPcCwj9pQ3xrrctyCWylmxtlHk-pSF5dVRwJMQYc1Y',
+        '3-2': 'https://lh3.googleusercontent.com/aida/ALJJyrBEAs5eHzJoRpOFFPKzpFzJNfTcHkv6xqHvLJqq2wvN5KVIEB9T11Gt63pyMClYggI1UuoKYgMb4MO-qsl97wfLVv1f9Q7kZqp6UZcRJ5S1eSZZ_xBHAMTO9MaMBIZ5qptHSr8IYrhxxVj1vEI0T3l8DvKHx5nvrtGkDPfnBUOLfqO5dyCTb2b7nE4S2FMLt2lcPIWL7N-6EgOI7FEvoj8iP19a7HFMv2t6txAagwyz0VVcXlL8s4o1huU',
+        '3-3': 'https://lh3.googleusercontent.com/aida/ALJJyrBOG6dC4KH1dXezeJmMFOz4e0uePnSqjTlQA1T757waz9Vd7yI9rW8HLefOIf8tJYAdYuTeDr_GQLSvnz_BtaERMpaLBwvPnacC2XPqL1tFgRbXuRB0DKx4d4Wvb7mCuSUmySdgwZD_1-9v3KglXsWyaEGA3_XPybocKfsX9HkEkepeg9XWS6SNe9ddKM2UQHPOSUFs6DqCYqkGwrNDEYmEvgeixbh4G6Dizfh-nQoBnBxtRqmJOO4GmH0',
+        '3-4': 'https://lh3.googleusercontent.com/aida/ALJJyrBZN_1bB_oaBbBmxhk-oWcpaWtM3KpEIMfl5vZ3djX626vdlH1yBP4VZsbj6syMpTl1lwGaMgYQtAuf8nJRb5FgE-uf3qFUyfJT43NJAm6Z7hZ5wYYmnR-GJ459ihWwbASU8M4OEAso0yygz0Qc0EkVI9QjbIyrY7sYAAHemaG6frG0ea_UW4Za_gLrUS0J-vYpe6WhFh7jI7b8OMe9ZPSiqpawzPQeRk3OjlHpTyi35VeS4Tjg1Ajj2AU',
+        '3-5': 'https://lh3.googleusercontent.com/aida/ALJJyrA6tZ8_9aHzDqBGuLX08XEmbASkgOJrSXah4FpFw_W2lOgrdvyoEWN_T8RaX93T16DMvKz71scjGiuDzYMvq2Fgh4SWDnaBFOdptoYMVnROlg2uun0Bim-OoyvdX1Tb3wDO9RZQjUJPhCOI2sY1AyVBmpKhI7Da7Skh5Lxgp63mGuBKkw4bm4wd5Kp9wnOhBEUuqUGmI0xdGWqqhD9ZWqqupgMf6R4V9xZJE4869m_1BFyNx5Ele_xmdAk'
+      };
+      const animalImgs = {};
+      Object.entries(ANIMAL_FILES).forEach(([code, src]) => {
+        const img = new Image();
+        img.src = src;
+        animalImgs[code] = img;
+      });
+      const mundo4Atlas = new Image();
+      mundo4Atlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDNNh_q2NTrJAoXBthuE96DXepJUkOYPxUEP-6l-QKrvGFa-IackO3oKBiCiMJSeeFMkYqA7FVp15BCeStkKl0i0Psg2nKbjicw4q8yZ1q9tYm613FmfbSd7IzkNc5VnK0e4Tt3KXAh7LOt-Z43OAesC6xIOM5HG0D7GCiWeIQZhTMdf04b4ECP6FKyzdt052jEOfB6Oblp3Auh4U94CxjLv3jBAKG2Y96TwcQLDIwVMmko9By_szj4Cw4S9f2ih5Lo';
+      const mundo5Atlas = new Image();
+      mundo5Atlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrCiUKNjGgyc2fxu0URKKh0NOyj7CthjYPYT7zjW-WFq3glMLLbgVekNE5XpSAAz4Qn8RQ7JUwM5jpAxwEdY8SNZ-wMDqgeAhSpt7V4V73mUagnmsrXEi3ZvbNAbKeVkI3EBaFBomWO_BxyZ6aX69puaPA_q-aWi1LZarG9pyq7eDAhRbDiksjoRgxzwX-6bMM7T2-WOqjrYWdC0hkQimzZTSkNNITVoCnH59G5SptLI3KGH95RPRPFlqaK8ActrWISMepU';
+      const ANIMAL_ATLAS_RECTS = {
+        '4-1': { img: mundo4Atlas, x: 12, y: 12, w: 132, h: 95 },
+        '4-2': { img: mundo4Atlas, x: 149, y: 20, w: 142, h: 86 },
+        '4-3': { img: mundo4Atlas, x: 300, y: 10, w: 109, h: 89 },
+        '4-4': { img: mundo4Atlas, x: 726, y: 16, w: 91, h: 91 },
+        '4-5': { img: mundo4Atlas, x: 8, y: 126, w: 129, h: 88 },
+        '5-1': { img: mundo5Atlas, x: 13, y: 37, w: 209, h: 141 },
+        '5-2': { img: mundo5Atlas, x: 237, y: 20, w: 218, h: 161 },
+        '5-3': { img: mundo5Atlas, x: 686, y: 14, w: 104, h: 175 },
+        '5-4': { img: mundo5Atlas, x: 840, y: 17, w: 218, h: 172 },
+        '5-5': { img: mundo5Atlas, x: 13, y: 225, w: 397, h: 190 }
+      };
+
+      function drawSpriteFit(img, rect, cx, cy, maxSize) {
+        const sw = rect ? rect.w : img.naturalWidth;
+        const sh = rect ? rect.h : img.naturalHeight;
+        if (!sw || !sh) return;
+        const scale = Math.min(maxSize / sw, maxSize / sh);
+        const dw = Math.round(sw * scale);
+        const dh = Math.round(sh * scale);
+        if (rect) {
+          ctx.drawImage(img, rect.x, rect.y, sw, sh, Math.round(cx - dw / 2), Math.round(cy - dh / 2), dw, dh);
+        } else {
+          ctx.drawImage(img, Math.round(cx - dw / 2), Math.round(cy - dh / 2), dw, dh);
+        }
+      }
+
+      const WORLDS = [
+        {
+          id: 1,
+          name: 'Floresta',
+          title: 'MUNDO 1 — A FLORESTA',
+          icon: 'park',
+          skyTop: '#2E86C1',
+          skyBottom: '#A3E4D7',
+          groundColor: '#2E7D32',
+          groundShade: '#1B5E20',
+          pathColor: '#D4A373',
+          pathBorder: '#7C3E18',
+          mapPos: { x: 170, y: 310 },
+          stages: [
+            { code: '1-1', animal: 'Tucano', opponents: 'Aranhas e lagartas espinhosas', title: 'O Tucano Perdido', desc: 'Suba pelos galhos da floresta para alcançar o ninho do Tucano.', x: 230, y: 355, playableHref: '../fase-1-floresta/Fase1AFloresta.html' },
+            { code: '1-2', animal: 'Macaco', opponents: 'Cobras e morcegos', title: 'O Macaco do Rio', desc: 'Atravesse o rio sobre as pedras e escale os cipós.', x: 380, y: 255, playableHref: '../fase-1-2-macaco/Fase1_2Macaco.html' },
+            { code: '1-3', animal: 'Onça-pintada', opponents: 'Javalis e plantas espinhosas', title: 'A Clareira da Onça', desc: 'Empurre o tronco antigo para criar passagem até o platô.', x: 530, y: 345, playableHref: '../fase-1-3-onca/Fase1_3Onca.html' },
+            { code: '1-4', animal: 'Preguiça', opponents: 'Abelhas e aranhas', title: 'Copa das Árvores', desc: 'Salte entre plataformas suspensas na neblina da manhã.', x: 675, y: 215, playableHref: '../fase-1-4-preguica/Fase1_4Preguica.html' },
+            { code: '1-5', animal: 'Arara', opponents: 'Cobras, morcegos e Javali Alfa', boss: 'Javali Alfa', title: 'O Pássaro Real', desc: 'Atordoe o Javali Alfa usando obstáculos e liberte a Arara.', x: 820, y: 290, playableHref: '../fase-1-5-arara/Fase1_5Arara.html' }
+          ]
+        },
+        {
+          id: 2,
+          name: 'Deserto',
+          title: 'MUNDO 2 — O DESERTO',
+          icon: 'wb_sunny',
+          skyTop: '#D97706',
+          skyBottom: '#FDE68A',
+          groundColor: '#EAB308',
+          groundShade: '#B45309',
+          pathColor: '#FDE047',
+          pathBorder: '#92400E',
+          mapPos: { x: 350, y: 235 },
+          stages: [
+            { code: '2-1', animal: 'Camelo', opponents: 'Besouros e escorpiões', title: 'Dunas Douradas', desc: 'Atravesse as dunas sob o sol forte até o oásis.', x: 210, y: 345, playableHref: '../fase-2-deserto/Fase2ODeserto.html' },
+            { code: '2-2', animal: 'Escorpião', opponents: 'Cobras e besouros', title: 'Pedras do Cânion', desc: 'Explore cavernas e desvie das fendas quentes.', x: 365, y: 250, playableHref: '../fase-2-2-escorpiao/Fase2_2Escorpiao.html' },
+            { code: '2-3', animal: 'Lagarto', opponents: 'Escorpiões e redemoinhos', title: 'Ruínas de Areia', desc: 'Escape da areia movediça e ative pontes de pedra.', x: 520, y: 340, playableHref: '../fase-2-3-lagarto/Fase2_3Lagarto.html' },
+            { code: '2-4', animal: 'Suricato', opponents: 'Cobras e aves territoriais', title: 'Vale das Tocas', desc: 'Encontre os túneis secretos antes da tempestade.', x: 675, y: 235, playableHref: '../fase-2-4-suricato/Fase2_4Suricato.html' },
+            { code: '2-5', animal: 'Raposa-do-deserto', opponents: 'Escorpião Gigante', boss: 'Escorpião Gigante', title: 'Oásis da Lua', desc: 'Desvie das pinças e use pedras para abrir passagem.', x: 825, y: 300, playableHref: '../fase-2-5-raposa/Fase2_5Raposa.html' }
+          ]
+        },
+        {
+          id: 3,
+          name: 'Montanhas',
+          title: 'MUNDO 3 — AS MONTANHAS',
+          icon: 'landscape',
+          skyTop: '#1E3A8A',
+          skyBottom: '#93C5FD',
+          groundColor: '#64748B',
+          groundShade: '#334155',
+          pathColor: '#CBD5E1',
+          pathBorder: '#475569',
+          mapPos: { x: 525, y: 175 },
+          stages: [
+            { code: '3-1', animal: 'Águia', opponents: 'Morcegos e aves territoriais', title: 'Ninho nas Nuvens', desc: 'Escale os penhascos com ajuda do cajado.', x: 210, y: 365, playableHref: '../fase-3-montanhas/Fase3AsMontanhas.html' },
+            { code: '3-2', animal: 'Cabra-montês', opponents: 'Cobras e pedras rolantes', title: 'Trilha Estreita', desc: 'Salte sobre abismos acima do vale.', x: 365, y: 280, playableHref: '../fase-3-2-cabra/Fase3_2Cabra.html' },
+            { code: '3-3', animal: 'Carneiro', opponents: 'Abelhas e aves', title: 'Ponte do Desfiladeiro', desc: 'Resista aos ventos fortes na ponte suspensa.', x: 520, y: 330, playableHref: '../fase-3-3-carneiro/Fase3_3Carneiro.html' },
+            { code: '3-4', animal: 'Puma', opponents: 'Morcegos e criaturas das cavernas', title: 'Caverna Ecoante', desc: 'Explore galerias iluminadas por cristais.', x: 675, y: 225, playableHref: '../fase-3-4-puma/Fase3_4Puma.html' },
+            { code: '3-5', animal: 'Condor', opponents: 'Aves territoriais e Águia Gigante', boss: 'Águia Gigante', title: 'Pico da Aliança', desc: 'Desvie dos mergulhos da Águia Gigante até o ninho.', x: 825, y: 195, playableHref: '../fase-3-5-condor/Fase3_5Condor.html' }
+          ]
+        },
+        {
+          id: 4,
+          name: 'Neve',
+          title: 'MUNDO 4 — A NEVE',
+          icon: 'ac_unit',
+          skyTop: '#0F172A',
+          skyBottom: '#BAE6FD',
+          groundColor: '#E0F2FE',
+          groundShade: '#7DD3FC',
+          pathColor: '#FFFFFF',
+          pathBorder: '#38BDF8',
+          mapPos: { x: 705, y: 225 },
+          stages: [
+            { code: '4-1', animal: 'Urso-polar', opponents: 'Lobos e blocos de gelo', title: 'Planície Gelada', desc: 'Atravesse lagos congelados com cuidado.', x: 210, y: 345, playableHref: '../fase-4-neve/Fase4ANeve.html' },
+            { code: '4-2', animal: 'Raposa-do-ártico', opponents: 'Aves e lobos', title: 'Bosque Nevado', desc: 'Escape de avalanches seguindo as pegadas.', x: 370, y: 255, playableHref: '../fase-4-2-raposa-artico/Fase4_2RaposaArtico.html' },
+            { code: '4-3', animal: 'Lobo', opponents: 'Criaturas territoriais', title: 'Passagem da Aurora', desc: 'Explore cavernas de gelo sob a aurora.', x: 525, y: 335, playableHref: '../fase-4-3-lobo/Fase4_3Lobo.html' },
+            { code: '4-4', animal: 'Foca', opponents: 'Aves e obstáculos de gelo', title: 'Baía Congelada', desc: 'Atravesse as águas geladas até a foca.', x: 675, y: 245, playableHref: '../fase-4-4-foca/Fase4_4Foca.html' },
+            { code: '4-5', animal: 'Pinguim', opponents: 'Aves e Urso Territorial', boss: 'Urso Territorial', title: 'Geleira Sul', desc: 'Evite as investidas do Urso Territorial e abra um caminho.', x: 825, y: 300, playableHref: '../fase-4-5-pinguim/Fase4_5Pinguim.html' }
+          ]
+        },
+        {
+          id: 5,
+          name: 'Fundo do Mar',
+          title: 'MUNDO 5 — FUNDO DO MAR',
+          icon: 'water',
+          skyTop: '#0369A1',
+          skyBottom: '#082F49',
+          groundColor: '#0E7490',
+          groundShade: '#164E63',
+          pathColor: '#67E8F9',
+          pathBorder: '#0284C7',
+          mapPos: { x: 810, y: 355 },
+          stages: [
+            { code: '5-1', animal: 'Tartaruga-marinha', opponents: 'Águas-vivas e ouriços', title: 'Recife de Corais', desc: 'Aprenda a mergulhar com o equipamento especial.', x: 210, y: 330, playableHref: '../fase-5-oceano/Fase5OOceano.html' },
+            { code: '5-2', animal: 'Golfinho', opponents: 'Moreias e águas-vivas', title: 'Correntes Azuis', desc: 'Atravesse as correntes marítimas até o golfinho.', x: 365, y: 245, playableHref: '../fase-5-2-golfinho/Fase5_2Golfinho.html' },
+            { code: '5-3', animal: 'Cavalo-marinho', opponents: 'Caranguejos e ouriços', title: 'Jardim de Algas', desc: 'Explore os corais e encontre o cavalo-marinho.', x: 525, y: 340, playableHref: '../fase-5-3-cavalo-marinho/Fase5_3CavaloMarinho.html' },
+            { code: '5-4', animal: 'Polvo', opponents: 'Moreias e águas-vivas', title: 'Gruta Submersa', desc: 'Resolva puzzles submersos com o brilho do cajado.', x: 675, y: 230, playableHref: '../fase-5-4-polvo/Fase5_4Polvo.html' },
+            { code: '5-5', animal: 'Baleia', opponents: 'Tubarão Gigante e correntes', boss: 'Tubarão Gigante', title: 'Grande Encontro', desc: 'Use as correntes para escapar do Tubarão Gigante.', x: 825, y: 290, playableHref: '../fase-5-5-baleia/Fase5_5Baleia.html' }
+          ]
+        }
+      ];
+
+      // Progression state: stage 1-1 starts unlocked; completed stages stored in Set
+      const completedStages = new Set();
+      let stageStats = {};
+      function loadProgress() {
+        try {
+          const p = JSON.parse(localStorage.getItem('noe_progress') || '{}');
+          completedStages.clear();
+          if (Array.isArray(p.completed)) p.completed.forEach(c => completedStages.add(c));
+          stageStats = (p.stageStats && typeof p.stageStats === 'object') ? { ...p.stageStats } : {};
+          if (p.stars11 && !stageStats['1-1']) {
+            stageStats['1-1'] = { stars: p.stars11, scrolls: p.stars11 >= 2 ? 3 : 0, leaf: p.stars11 >= 3 ? 1 : 0 };
+          }
+        } catch (e) {}
+      }
+      function saveProgress() {
+        try {
+          const prev = JSON.parse(localStorage.getItem('noe_progress') || '{}');
+          const unlocked = new Set(Array.isArray(prev.unlocked) ? prev.unlocked : ['1-1']);
+          completedStages.forEach(c => unlocked.add(c));
+          WORLDS.forEach((w, wIdx) => {
+            w.stages.forEach((s, sIdx) => {
+              if (isStageUnlocked(wIdx, sIdx)) unlocked.add(s.code);
+            });
+          });
+          localStorage.setItem('noe_progress', JSON.stringify({
+            ...prev,
+            completed: Array.from(completedStages),
+            unlocked: Array.from(unlocked),
+            stageStats
+          }));
+        } catch (e) {}
+      }
+      loadProgress();
+
+      let currentWorldIndex = 0; // 0..4
+      let selectedStageIndex = 0; // 0..4 within world (or -1 for Ark hub)
+      let viewMode = 'world'; // 'world' | 'overview'
+      let soundEnabled = true;
+      let tick = 0;
+
+      // Noah map walker state
+      const noahWalker = {
+        x: WORLDS[0].stages[0].x,
+        y: WORLDS[0].stages[0].y,
+        targetX: WORLDS[0].stages[0].x,
+        targetY: WORLDS[0].stages[0].y,
+        dir: 1,
+        walking: false,
+        walkFrame: 0
+      };
+
+      // Audio feedback (subtle retro chiptune)
+      let audioCtx = null;
+      function beep(freq, dur = 0.08) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function isWorldUnlocked(wIdx) {
+        if (wIdx === 0) return true;
+        // World unlocks when previous world's 5th stage is completed
+        const prevWorld = WORLDS[wIdx - 1];
+        return completedStages.has(prevWorld.stages[4].code);
+      }
+
+      function isStageUnlocked(wIdx, sIdx) {
+        if (!isWorldUnlocked(wIdx)) return false;
+        if (sIdx === 0) return true;
+        return completedStages.has(WORLDS[wIdx].stages[sIdx - 1].code);
+      }
+
+      function showToast(msg) {
+        document.getElementById('mapToastText').textContent = msg;
+      }
+
+      function moveNoahToStage(sIdx) {
+        const w = WORLDS[currentWorldIndex];
+        const st = w.stages[sIdx];
+        if (!st) return;
+        selectedStageIndex = sIdx;
+        noahWalker.targetX = st.x;
+        noahWalker.targetY = st.y;
+        if (Math.abs(noahWalker.targetX - noahWalker.x) > 2) {
+          noahWalker.dir = noahWalker.targetX >= noahWalker.x ? 1 : -1;
+        }
+        noahWalker.walking = true;
+        beep(520, 0.06);
+        syncUI();
+      }
+
+      function selectWorld(wIdx) {
+        currentWorldIndex = wIdx;
+        viewMode = 'world';
+        // Snap Noah to the highest unlocked stage in that world (or first stage)
+        let targetIdx = 0;
+        for (let i = 0; i < 5; i++) {
+          if (isStageUnlocked(wIdx, i)) targetIdx = i;
+        }
+        selectedStageIndex = targetIdx;
+        const st = WORLDS[wIdx].stages[targetIdx];
+        noahWalker.x = st.x;
+        noahWalker.y = st.y;
+        noahWalker.targetX = st.x;
+        noahWalker.targetY = st.y;
+        noahWalker.walking = false;
+        beep(660, 0.08);
+        syncUI();
+      }
+
+      function syncUI() {
+        const w = WORLDS[currentWorldIndex];
+        const st = w.stages[selectedStageIndex];
+        const unlocked = isStageUnlocked(currentWorldIndex, selectedStageIndex);
+        const completed = completedStages.has(st.code);
+
+        // Header
+        document.getElementById('headerWorldIcon').textContent = viewMode === 'overview' ? 'public' : w.icon;
+        document.getElementById('headerWorldTitle').textContent = viewMode === 'overview' ? 'MAPA GERAL — 5 MUNDOS' : w.title;
+        document.getElementById('arkRescueCount').textContent = `${completedStages.size}/25`;
+        document.getElementById('overviewIcon').textContent = viewMode === 'overview' ? 'map' : 'public';
+
+        // World Tabs
+        const tabsEl = document.getElementById('worldTabs');
+        tabsEl.innerHTML = '';
+        WORLDS.forEach((world, idx) => {
+          const wUnlocked = isWorldUnlocked(idx);
+          const isActive = viewMode === 'world' && idx === currentWorldIndex;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm font-body text-label-sm transition-colors duration-state-change ${
+            isActive
+              ? 'bg-light-secondary text-light-on-secondary border border-gold'
+              : wUnlocked
+              ? 'bg-dark-surface-container-high text-dark-on-surface hover:bg-light-primary-container'
+              : 'bg-dark-surface-container-lowest text-dark-on-surface-variant opacity-75'
+          }`;
+          btn.innerHTML = `<span class="material-symbols-outlined text-body-md">${wUnlocked ? world.icon : 'lock'}</span><span>${world.id}. ${world.name}</span>`;
+          btn.addEventListener('click', () => selectWorld(idx));
+          tabsEl.appendChild(btn);
+        });
+
+        // Bottom Inspector
+        const stStats = stageStats[st.code];
+        const starText = stStats ? ` • ★ ${stStats.stars}/3` : '';
+        document.getElementById('selectedTitle').textContent = `Fase ${st.code} — ${st.title}${st.boss ? ' 👑' : ''}`;
+        document.getElementById('selectedDesc').textContent = `Animal: ${st.animal} • Oponentes: ${st.opponents}${starText} • ${st.desc}`;
+
+        const badge = document.getElementById('selectedStatusBadge');
+        const enterBtn = document.getElementById('btnEnterStage');
+        const enterLabel = document.getElementById('btnEnterLabel');
+        const simBtn = document.getElementById('btnSimulateRescue');
+
+        if (completed) {
+          badge.textContent = 'Resgatado';
+          badge.className = 'font-body text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-gold text-light-primary';
+          enterBtn.href = st.playableHref || '#';
+          enterBtn.removeAttribute('aria-disabled');
+          enterBtn.classList.remove('opacity-50', 'pointer-events-none', 'cursor-not-allowed');
+          enterLabel.textContent = st.playableHref ? 'Jogar Novamente' : 'Fase Concluída';
+          simBtn.disabled = true;
+          simBtn.classList.add('opacity-50');
+        } else if (unlocked) {
+          badge.textContent = 'Disponível';
+          badge.className = 'font-body text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary';
+          enterBtn.href = st.playableHref || '#';
+          enterBtn.removeAttribute('aria-disabled');
+          enterBtn.classList.remove('opacity-50', 'pointer-events-none', 'cursor-not-allowed');
+          enterLabel.textContent = st.playableHref ? 'Jogar Fase' : 'Entrar na Fase';
+          simBtn.disabled = false;
+          simBtn.classList.remove('opacity-50');
+        } else {
+          badge.textContent = 'Bloqueada';
+          badge.className = 'font-body text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-on-surface-variant border border-dark-outline-variant';
+          enterBtn.removeAttribute('href');
+          enterBtn.setAttribute('aria-disabled', 'true');
+          enterBtn.classList.add('opacity-50', 'pointer-events-none', 'cursor-not-allowed');
+          enterLabel.textContent = 'Bloqueada';
+          simBtn.disabled = true;
+          simBtn.classList.add('opacity-50');
+        }
+      }
+
+      // --- Pixel Art HD Canvas Drawing ---
+      function pxRect(x, y, w, h, c) {
+        ctx.fillStyle = c;
+        ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      }
+
+      function drawArkSprite(x, y, scale = 1) {
+        ctx.save();
+        ctx.translate(Math.round(x), Math.round(y));
+        ctx.scale(scale, scale);
+        if (collectiblesMapReady) {
+          ctx.drawImage(collectiblesMapImg, 563, 378, 411, 268, -62, -46, 124, 80);
+        } else {
+          pxRect(-42, -8, 84, 22, '#5F2803');
+          pxRect(-26, -32, 52, 20, '#7C3E18');
+        }
+        ctx.restore();
+      }
+
+      function drawNoahOnMap(x, y) {
+        if (noahAtlasReady) {
+          let frame = 8; // idle frame 0
+          if (noahWalker.walking) {
+            frame = Math.floor(noahWalker.walkFrame) % 8;
+          } else {
+            frame = 8 + (Math.floor(tick * 0.08) % 2);
+          }
+          const col = frame % 8;
+          const row = Math.floor(frame / 8);
+          const sw = 72, sh = 72;
+          const dw = 54, dh = 54;
+          ctx.save();
+          ctx.translate(Math.round(x), Math.round(y - 14));
+          // Ground shadow
+          ctx.fillStyle = 'rgba(4, 21, 31, 0.45)';
+          ctx.beginPath();
+          ctx.ellipse(0, 6, 14, 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          if (noahWalker.dir === -1) ctx.scale(-1, 1);
+          ctx.drawImage(noahAtlasImg, col * sw, row * sh, sw, sh, -dw / 2, -dh + 8, dw, dh);
+          ctx.restore();
+        } else {
+          pxRect(x - 10, y - 34, 20, 28, '#0284C7');
+          pxRect(x - 8, y - 42, 16, 12, '#FDE68A');
+        }
+      }
+
+      function drawWorldScenery(w) {
+        // Sky gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, w.skyTop);
+        grad.addColorStop(1, w.skyBottom);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Distant mountain / cloud silhouettes
+        ctx.fillStyle = 'rgba(255,255,255,0.18)';
+        for (let i = 0; i < 6; i++) {
+          const cx = ((i * 190 + tick * 0.25) % (W + 140)) - 70;
+          pxRect(cx, 55 + (i % 2) * 24, 90, 20, 'rgba(255,255,255,0.22)');
+          pxRect(cx + 16, 43 + (i % 2) * 24, 56, 14, 'rgba(255,255,255,0.22)');
+        }
+
+        // Horizon terrain island / biome ground
+        pxRect(0, 145, W, H - 145, w.groundShade);
+        pxRect(24, 155, W - 48, H - 175, w.groundColor);
+
+        // Biome-specific Pixel Art HD details
+        if (w.id === 1) {
+          // Forest: winding river + pixel-art trees + Ark pier
+          ctx.fillStyle = '#0284C7';
+          ctx.fillRect(420, 145, 58, H - 145);
+          ctx.fillStyle = '#38BDF8';
+          for (let ry = 160; ry < H; ry += 28) {
+            const wave = Math.sin(tick * 0.08 + ry * 0.1) * 4;
+            pxRect(432 + wave, ry, 28, 4, '#BAE6FD');
+          }
+          // Wooden bridge over river
+          pxRect(410, 285, 78, 22, '#7C3E18');
+          pxRect(410, 281, 78, 4, '#D97706');
+          // Tropical Pixel Trees
+          const trees = [
+            [115, 200], [295, 195], [340, 395], [580, 195], [615, 420], [775, 190], [875, 390]
+          ];
+          trees.forEach(([tx, ty]) => {
+            if (mapaMundosReady) {
+              drawSpriteFit(mapaMundosImg, MAP_SPRITES.prop_1, tx, ty - 14, 72);
+            } else {
+              pxRect(tx - 6, ty, 12, 34, '#5F2803');
+              pxRect(tx - 24, ty - 24, 48, 28, '#14532D');
+              pxRect(tx - 18, ty - 34, 36, 18, '#1B6D24');
+            }
+          });
+          // Ark docked at left pier
+          pxRect(55, 390, 95, 18, '#7C3E18');
+          drawArkSprite(105, 365, 1);
+        } else if (w.id === 2) {
+          // Desert pyramids & oasis
+          pxRect(660, 340, 110, 55, '#0284C7');
+          if (mapaMundosReady) {
+            [[160, 205], [460, 190], [790, 195], [295, 425]].forEach(([px, py]) => {
+              drawSpriteFit(mapaMundosImg, MAP_SPRITES.prop_2, px, py, 86);
+            });
+            [[640, 345], [780, 355]].forEach(([px, py]) => {
+              drawSpriteFit(mapaMundosImg, MAP_SPRITES.prop_1, px, py - 14, 54);
+            });
+          } else {
+            [[640, 345], [780, 355]].forEach(([px, py]) => {
+              pxRect(px - 4, py - 24, 8, 28, '#7C3E18');
+              pxRect(px - 20, py - 32, 40, 10, '#1B6D24');
+            });
+          }
+        } else if (w.id === 3) {
+          // Mountain peaks
+          [[180, 175], [470, 160], [760, 170], [270, 435], [645, 430]].forEach(([mx, my]) => {
+            if (mapaMundosReady) {
+              drawSpriteFit(mapaMundosImg, MAP_SPRITES.prop_3, mx, my, 92);
+            } else {
+              pxRect(mx - 40, my, 80, 45, '#475569');
+              pxRect(mx - 22, my - 22, 44, 24, '#94A3B8');
+              pxRect(mx - 10, my - 30, 20, 10, '#F8FAFC');
+            }
+          });
+        } else if (w.id === 4) {
+          // Snow pines & icebergs
+          [[150, 210], [430, 200], [740, 210], [285, 415], [640, 415]].forEach(([tx, ty]) => {
+            if (mapaMundosReady) {
+              drawSpriteFit(mapaMundosImg, MAP_SPRITES.prop_4, tx, ty - 10, 74);
+            } else {
+              pxRect(tx - 5, ty, 10, 24, '#5F2803');
+              pxRect(tx - 20, ty - 26, 40, 28, '#0284C7');
+              pxRect(tx - 14, ty - 34, 28, 12, '#FFFFFF');
+            }
+          });
+        } else if (w.id === 5) {
+          // Underwater corals & bubbles
+          [[140, 410], [320, 420], [610, 415], [840, 410], [450, 195]].forEach(([cx, cy]) => {
+            if (mapaMundosReady) {
+              drawSpriteFit(mapaMundosImg, MAP_SPRITES.prop_5, cx, cy - 10, 72);
+            } else {
+              pxRect(cx - 10, cy - 30, 20, 30, '#F97316');
+              pxRect(cx - 18, cy - 22, 10, 22, '#EC4899');
+            }
+          });
+        }
+      }
+
+      function drawWorldTrail() {
+        const w = WORLDS[currentWorldIndex];
+        drawWorldScenery(w);
+
+        // Draw connecting dotted/paved DS-style path between Ark and 5 stages
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Path border
+        ctx.strokeStyle = w.pathBorder;
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        w.stages.forEach((st, i) => {
+          if (i === 0) ctx.moveTo(st.x, st.y);
+          else ctx.lineTo(st.x, st.y);
+        });
+        ctx.stroke();
+
+        // Inner path
+        ctx.strokeStyle = w.pathColor;
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        w.stages.forEach((st, i) => {
+          if (i === 0) ctx.moveTo(st.x, st.y);
+          else ctx.lineTo(st.x, st.y);
+        });
+        ctx.stroke();
+
+        // Draw 5 Stage Nodes with animal sprites
+        w.stages.forEach((st, idx) => {
+          const unlocked = isStageUnlocked(currentWorldIndex, idx);
+          const completed = completedStages.has(st.code);
+          const isSelected = idx === selectedStageIndex;
+          const pulse = isSelected ? Math.sin(tick * 0.14) * 3 : 0;
+
+          // Selection ring
+          if (isSelected) {
+            ctx.strokeStyle = '#FCD34D';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, 28 + pulse, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // Node circle (Mario DS style)
+          ctx.fillStyle = completed ? '#FCD34D' : unlocked ? '#1B6D24' : '#1B2C36';
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, 21, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = unlocked ? '#FFFFFF' : '#53433C';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+
+          // Draw animal sprite inside node
+          const directImg = animalImgs[st.code];
+          const atlasRect = ANIMAL_ATLAS_RECTS[st.code];
+          let drewAnimal = false;
+          ctx.save();
+          if (!unlocked) ctx.globalAlpha = 0.38;
+          if (directImg && directImg.complete && directImg.naturalWidth > 0) {
+            drawSpriteFit(directImg, null, st.x, st.y, 30);
+            drewAnimal = true;
+          } else if (atlasRect && atlasRect.img.complete && atlasRect.img.naturalWidth > 0) {
+            drawSpriteFit(atlasRect.img, atlasRect, st.x, st.y, 30);
+            drewAnimal = true;
+          }
+          ctx.restore();
+
+          if (!drewAnimal) {
+            ctx.fillStyle = completed ? '#5F2803' : unlocked ? '#FFFFFF' : '#A18D83';
+            ctx.font = 'bold 12px "Capriola", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(completed ? '★' : unlocked ? String(idx + 1) : '🔒', st.x, st.y + 1);
+          }
+
+          // Corner status badge (Star if completed, Lock if locked)
+          if (completed || !unlocked) {
+            ctx.fillStyle = completed ? '#5F2803' : '#10212B';
+            ctx.beginPath();
+            ctx.arc(st.x + 16, st.y - 16, 9, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = completed ? '#FCD34D' : '#53433C';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            ctx.fillStyle = completed ? '#FCD34D' : '#A18D83';
+            ctx.font = 'bold 10px "Capriola", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(completed ? '★' : '🔒', st.x + 16, st.y - 15.5);
+          }
+
+          // Stage code label plaque below node
+          pxRect(st.x - 24, st.y + 24, 48, 20, '#10212B');
+          ctx.strokeStyle = isSelected ? '#FCD34D' : '#7C3E18';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(st.x - 24, st.y + 24, 48, 20);
+
+          ctx.fillStyle = isSelected ? '#FCD34D' : '#D3E5F3';
+          ctx.font = 'bold 12px "Sometype Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(st.code, st.x, st.y + 34);
+        });
+
+        // Draw Noah walking/standing on the trail
+        drawNoahOnMap(noahWalker.x, noahWalker.y);
+      }
+
+      function drawOverviewMap() {
+        // Ocean background
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, '#003A67');
+        grad.addColorStop(1, '#04151F');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Animated sea ripples
+        ctx.fillStyle = 'rgba(186, 230, 253, 0.16)';
+        for (let y = 90; y < H; y += 54) {
+          for (let x = 40; x < W; x += 140) {
+            const ox = Math.sin(tick * 0.05 + y) * 8;
+            pxRect(x + ox, y, 36, 4, 'rgba(186, 230, 253, 0.16)');
+          }
+        }
+
+        // Sea route connecting Worlds 1 -> 2 -> 3 -> 4 -> 5
+        ctx.strokeStyle = '#FCD34D';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([10, 8]);
+        ctx.beginPath();
+        WORLDS.forEach((w, i) => {
+          if (i === 0) ctx.moveTo(w.mapPos.x, w.mapPos.y);
+          else ctx.lineTo(w.mapPos.x, w.mapPos.y);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Ark Hub in lower-left harbor
+        drawArkSprite(120, 425, 1.15);
+        pxRect(66, 456, 108, 22, '#10212B');
+        ctx.fillStyle = '#FCD34D';
+        ctx.font = 'bold 12px "Capriola", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Arca de Noé', 120, 471);
+
+        // Draw 5 World Islands
+        WORLDS.forEach((w, idx) => {
+          const unlocked = isWorldUnlocked(idx);
+          const rescuedInWorld = w.stages.filter(s => completedStages.has(s.code)).length;
+          const isCurrent = idx === currentWorldIndex;
+          const bob = Math.sin(tick * 0.04 + idx * 1.2) * 3;
+
+          if (isCurrent) {
+            ctx.strokeStyle = '#FCD34D';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(w.mapPos.x, w.mapPos.y + bob, 60, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          if (mapaMundosReady) {
+            ctx.save();
+            if (!unlocked) ctx.globalAlpha = 0.45;
+            drawSpriteFit(mapaMundosImg, MAP_SPRITES[`island_${w.id}`], w.mapPos.x, w.mapPos.y + bob, 114);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = unlocked ? w.groundColor : '#1B2C36';
+            ctx.beginPath();
+            ctx.arc(w.mapPos.x, w.mapPos.y, 52, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = isCurrent ? '#FCD34D' : unlocked ? '#FFFFFF' : '#53433C';
+            ctx.lineWidth = isCurrent ? 4 : 2;
+            ctx.stroke();
+          }
+
+          // World label plaque
+          pxRect(w.mapPos.x - 58, w.mapPos.y + 56, 116, 24, '#10212B');
+          ctx.strokeStyle = isCurrent ? '#FCD34D' : '#7C3E18';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(w.mapPos.x - 58, w.mapPos.y + 56, 116, 24);
+
+          ctx.fillStyle = unlocked ? '#FCD34D' : '#A18D83';
+          ctx.font = 'bold 13px "Capriola", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'alphabetic';
+          ctx.fillText(`${w.id}. ${w.name}`, w.mapPos.x, w.mapPos.y + 72);
+
+          // Progress pill at top-right of island
+          pxRect(w.mapPos.x + 18, w.mapPos.y - 54 + bob, 44, 20, '#10212B');
+          ctx.strokeStyle = unlocked ? '#FCD34D' : '#53433C';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(w.mapPos.x + 18, w.mapPos.y - 54 + bob, 44, 20);
+          ctx.fillStyle = unlocked ? '#FFFFFF' : '#A18D83';
+          ctx.font = 'bold 11px "Sometype Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(unlocked ? `${rescuedInWorld}/5` : 'BLOQ.', w.mapPos.x + 40, w.mapPos.y - 40 + bob);
+        });
+      }
+
+      function update() {
+        tick++;
+        if (noahWalker.walking) {
+          const dx = noahWalker.targetX - noahWalker.x;
+          const dy = noahWalker.targetY - noahWalker.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 4) {
+            noahWalker.x = noahWalker.targetX;
+            noahWalker.y = noahWalker.targetY;
+            noahWalker.walking = false;
+          } else {
+            const speed = 4.2;
+            noahWalker.x += (dx / dist) * speed;
+            noahWalker.y += (dy / dist) * speed;
+            noahWalker.walkFrame += 0.28;
+          }
+        }
+      }
+
+      function loop() {
+        update();
+        if (viewMode === 'overview') drawOverviewMap();
+        else drawWorldTrail();
+        requestAnimationFrame(loop);
+      }
+
+      // Canvas click handling
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * W;
+        const cy = ((e.clientY - rect.top) / rect.height) * H;
+
+        if (viewMode === 'overview') {
+          for (let i = 0; i < WORLDS.length; i++) {
+            const wp = WORLDS[i].mapPos;
+            if (Math.hypot(cx - wp.x, cy - wp.y) <= 58) {
+              selectWorld(i);
+              return;
+            }
+          }
+          if (Math.hypot(cx - 120, cy - 425) <= 60) {
+            openArkModal();
+          }
+        } else {
+          const w = WORLDS[currentWorldIndex];
+          for (let i = 0; i < w.stages.length; i++) {
+            const st = w.stages[i];
+            if (Math.hypot(cx - st.x, cy - st.y) <= 32) {
+              moveNoahToStage(i);
+              return;
+            }
+          }
+          if (currentWorldIndex === 0 && Math.hypot(cx - 105, cy - 365) <= 52) {
+            openArkModal();
+          }
+        }
+      });
+
+      // Keyboard navigation (NSMB DS style)
+      window.addEventListener('keydown', (e) => {
+        if (viewMode === 'world') {
+          if (e.code === 'ArrowRight' || e.code === 'KeyD') {
+            moveNoahToStage(Math.min(4, selectedStageIndex + 1));
+          } else if (e.code === 'ArrowLeft' || e.code === 'KeyA') {
+            moveNoahToStage(Math.max(0, selectedStageIndex - 1));
+          } else if (e.code === 'Enter' || e.code === 'Space') {
+            if (!document.getElementById('arkModal').open && !document.getElementById('helpModal').open) {
+              document.getElementById('btnEnterStage').click();
+            }
+          }
+        }
+      });
+
+      // Buttons
+      document.getElementById('btnPrevNode').addEventListener('click', () => {
+        if (viewMode === 'overview') viewMode = 'world';
+        moveNoahToStage(Math.max(0, selectedStageIndex - 1));
+      });
+      document.getElementById('btnNextNode').addEventListener('click', () => {
+        if (viewMode === 'overview') viewMode = 'world';
+        moveNoahToStage(Math.min(4, selectedStageIndex + 1));
+      });
+
+      document.getElementById('btnToggleOverview').addEventListener('click', () => {
+        viewMode = viewMode === 'world' ? 'overview' : 'world';
+        beep(440, 0.06);
+        showToast(viewMode === 'overview' ? 'Clique em um dos 5 mundos para explorar sua trilha' : 'Clique em uma fase ou use as setas para mover Noé');
+        syncUI();
+      });
+
+      document.getElementById('btnSimulateRescue').addEventListener('click', () => {
+        const w = WORLDS[currentWorldIndex];
+        const st = w.stages[selectedStageIndex];
+        if (!isStageUnlocked(currentWorldIndex, selectedStageIndex)) return;
+        completedStages.add(st.code);
+        if (!stageStats[st.code]) stageStats[st.code] = { stars: 3, scrolls: 3, leaf: 1 };
+        saveProgress();
+        beep(880, 0.12);
+        showToast(`${st.animal} resgatado na Fase ${st.code}! Próxima etapa desbloqueada.`);
+        if (selectedStageIndex < 4) {
+          moveNoahToStage(selectedStageIndex + 1);
+        } else if (currentWorldIndex < 4) {
+          showToast(`Mundo ${w.id} concluído! Mundo ${currentWorldIndex + 2} desbloqueado!`);
+          syncUI();
+        } else {
+          syncUI();
+        }
+      });
+
+      document.getElementById('btnEnterStage').addEventListener('click', (e) => {
+        const w = WORLDS[currentWorldIndex];
+        const st = w.stages[selectedStageIndex];
+        if (!isStageUnlocked(currentWorldIndex, selectedStageIndex)) {
+          e.preventDefault();
+          showToast('Conclua a fase anterior para desbloquear esta etapa!');
+          return;
+        }
+        if (!st.playableHref) {
+          e.preventDefault();
+          showToast(`Fase ${st.code} (${st.animal}) pronta para produção! Use "Simular Resgate" para avançar.`);
+        }
+      });
+
+      // Ark Modal
+      const arkModal = document.getElementById('arkModal');
+      function openArkModal() {
+        document.getElementById('arkModalSubtitle').textContent = `${completedStages.size} de 25 animais reunidos na Arca.`;
+        const grid = document.getElementById('arkWorldsGrid');
+        grid.innerHTML = '';
+        WORLDS.forEach((w) => {
+          const card = document.createElement('div');
+          card.className = 'bg-dark-surface-container p-gutter-sm rounded-md border border-dark-outline-variant';
+          const itemsHtml = w.stages.map((s) => {
+            const done = completedStages.has(s.code);
+            return `<li class="flex items-center justify-between text-label-sm font-body ${done ? 'text-gold' : 'text-dark-on-surface-variant'}">
+              <span>${s.code} ${s.animal}</span>
+              <span>${done ? '★ Na Arca' : 'Pendente'}</span>
+            </li>`;
+          }).join('');
+          card.innerHTML = `<h3 class="font-headline text-title-md text-gold mb-gutter-xs">${w.id}. ${w.name}</h3><ul class="space-y-gutter-xs">${itemsHtml}</ul>`;
+          grid.appendChild(card);
+        });
+        arkModal.showModal();
+      }
+      document.getElementById('btnOpenArk').addEventListener('click', openArkModal);
+      document.getElementById('btnCloseArk').addEventListener('click', () => arkModal.close());
+      document.getElementById('btnOkArk').addEventListener('click', () => arkModal.close());
+      document.getElementById('btnResetProgress').addEventListener('click', () => {
+        completedStages.clear();
+        stageStats = {};
+        try { localStorage.removeItem('noe_progress'); } catch (e) {}
+        selectWorld(0);
+        arkModal.close();
+        showToast('Jornada reiniciada! Comece pela Fase 1-1 — O Tucano Perdido.');
+      });
+
+      // Sound & Help
+      document.getElementById('btnSound').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('soundIcon').textContent = soundEnabled ? 'volume_up' : 'volume_off';
+      });
+      const helpModal = document.getElementById('helpModal');
+      document.getElementById('btnHelp').addEventListener('click', () => helpModal.showModal());
+      document.getElementById('btnCloseHelp').addEventListener('click', () => helpModal.close());
+      document.getElementById('btnOkHelp').addEventListener('click', () => helpModal.close());
+
+      syncUI();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+
+
+</body></html>

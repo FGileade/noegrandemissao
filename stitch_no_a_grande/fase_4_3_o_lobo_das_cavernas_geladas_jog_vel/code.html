@@ -1,0 +1,1121 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noé: A Grande Missão — Mundo 4: A Neve (4-1 a 4-5)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'gold': '#FCD34D',
+        'light-primary': '#5F2803',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3E18',
+        'light-on-primary-container': '#FFAE83',
+        'light-secondary': '#1B6D24',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A0F399',
+        'light-on-secondary-container': '#217128',
+        'light-tertiary': '#003A67',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00518D',
+        'light-on-tertiary-container': '#96C4FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FAFF',
+        'light-on-background': '#0C1D27',
+        'light-surface': '#F5FAFF',
+        'light-surface-dim': '#CBDCEA',
+        'light-surface-bright': '#F5FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF5FF',
+        'light-surface-container': '#DEF0FE',
+        'light-surface-container-high': '#D9EBF9',
+        'light-surface-container-highest': '#D3E5F3',
+        'light-on-surface': '#0C1D27',
+        'light-surface-variant': '#F6DED3',
+        'light-on-surface-variant': '#53433C',
+        'light-outline': '#86736A',
+        'light-outline-variant': '#D9C2B7',
+        'light-inverse-surface': '#22323D',
+        'light-inverse-on-surface': '#E4F3FF',
+        'light-inverse-primary': '#FFB68F',
+        'dark-primary': '#FFB68F',
+        'dark-on-primary': '#542100',
+        'dark-primary-container': '#7C3E18',
+        'dark-on-primary-container': '#FFAE83',
+        'dark-secondary': '#88D982',
+        'dark-on-secondary': '#003909',
+        'dark-secondary-container': '#005B14',
+        'dark-on-secondary-container': '#81D27C',
+        'dark-tertiary': '#A0C9FF',
+        'dark-on-tertiary': '#00325A',
+        'dark-tertiary-container': '#00518D',
+        'dark-on-tertiary-container': '#96C4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#04151F',
+        'dark-on-background': '#D3E5F3',
+        'dark-surface': '#04151F',
+        'dark-surface-dim': '#04151F',
+        'dark-surface-bright': '#2B3B46',
+        'dark-surface-container-lowest': '#011019',
+        'dark-surface-container-low': '#0C1D27',
+        'dark-surface-container': '#10212B',
+        'dark-surface-container-high': '#1B2C36',
+        'dark-surface-container-highest': '#263741',
+        'dark-on-surface': '#D3E5F3',
+        'dark-surface-variant': '#53433C',
+        'dark-on-surface-variant': '#D9C2B7',
+        'dark-outline': '#A18D83',
+        'dark-outline-variant': '#53433C',
+        'dark-inverse-surface': '#D3E5F3',
+        'dark-inverse-on-surface': '#22323D',
+        'dark-inverse-primary': '#8F4D26',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    canvas#gameCanvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .wood-plaque {
+      background: linear-gradient(180deg, #8F4D26 0%, #6A3210 100%);
+      box-shadow: inset 0 2px 0 rgba(255, 219, 170, 0.3), 0 4px 0 #251105;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Game HUD Header -->
+  <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-xs">
+    <div class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
+      <span class="material-symbols-outlined text-gold" aria-hidden="true">ac_unit</span>
+      <h1 id="stageHeaderTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-gold tracking-wide">
+        FASE 4-1 — O URSO-POLAR NO LAGO CONGELADO
+      </h1>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-gutter-xs">
+      <!-- Hearts Pill -->
+      <div id="heartsContainer" role="status" aria-label="Vida de Noé" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest rounded-md border-2 border-light-primary-container shadow-md">
+        <span class="material-symbols-outlined text-light-error" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+        <span class="material-symbols-outlined text-light-error" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+        <span class="material-symbols-outlined text-light-error" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+      </div>
+
+      <!-- World Progress Badge -->
+      <div class="wood-plaque flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest tabular-nums">
+        <span class="material-symbols-outlined text-gold text-base" aria-hidden="true">pets</span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary">MUNDO 4</span>
+        <span id="worldProgressBadge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" data-design-text-token="label-sm" class="font-body text-label-sm px-gutter-sm py-gutter-xs bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-full">0/5</span>
+      </div>
+
+      <!-- Collectible Counters -->
+      <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs bg-dark-surface-container rounded-md border-2 border-light-primary-container tabular-nums">
+        <span id="animalTargetLabel" data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface">Urso-polar</span>
+        <span id="grainsCount" data-design-text-token="label-sm" class="font-mono text-label-sm text-gold">Grãos 0/20</span>
+        <span id="scrollsCount" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-primary">Perg. 0/3</span>
+        <span id="leafCount" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary">Folha 0/1</span>
+      </div>
+
+      <!-- HUD Buttons -->
+      <a href="../mapa-mundos/MapaDeMundos.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Mapa de Mundos" title="Mapa de Mundos" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-lg">map</span>
+      </a>
+      <a href="../mundo-4-mapas/MapasMundo4.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Mapas do Mundo 4" title="Mapas do Mundo 4" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-lg">menu_book</span>
+      </a>
+      <a href="../arca-hub/TelaDaArca.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Tela da Arca" title="Tela da Arca" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-lg">sailing</span>
+      </a>
+      <button id="btnSound" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Alternar som" title="Som" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high">
+        <span id="soundIcon" class="material-symbols-outlined text-lg">volume_up</span>
+      </button>
+      <button id="btnHelp" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Controles e ajuda" title="Ajuda" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-lg">sports_esports</span>
+      </button>
+      <button id="btnRestart" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Reiniciar fase" title="Reiniciar" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-lg">refresh</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Stage Switcher Bar (4-1 a 4-5) -->
+  <nav aria-label="Fases do Mundo 4" class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-xs mb-gutter-xs">
+    <div id="stageSwitcher" class="flex flex-wrap items-center gap-gutter-xs"></div>
+    <span id="stageMechanicTag" data-design-text-token="label-sm" class="font-body text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container text-gold border border-dark-outline-variant">
+      Gelo escorregadio, superfícies que racham e blocos móveis
+    </span>
+  </nav>
+
+  <!-- Main 16:9 Playable Canvas Viewport -->
+  <main class="w-full max-w-6xl flex-1 flex flex-col items-center justify-center gap-gutter-xs">
+    <div class="relative w-full aspect-video bg-dark-surface-container-lowest rounded-lg border-4 border-light-primary-container shadow-2xl overflow-hidden">
+      <canvas id="gameCanvas" width="960" height="540" class="w-full h-full block"></canvas>
+
+      <!-- Top Toast Banner -->
+      <div class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2">
+        <div id="toastBanner" class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container/90 border border-gold text-gold font-body text-label-sm shadow-lg whitespace-nowrap">
+          FASE 4-1: Urso-polar — Use E para acionar mecanismos e resgatar!
+        </div>
+      </div>
+
+      <!-- Victory Modal -->
+      <dialog id="victoryModal" class="bg-dark-surface-container text-dark-on-surface border-4 border-gold rounded-lg p-gutter-md max-w-md w-11/12 shadow-2xl backdrop:bg-dark-surface-container-lowest/80">
+        <div class="flex flex-col items-center text-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-gold text-4xl" style="font-variation-settings: &#39;FILL&#39; 1;">emoji_events</span>
+          <h2 id="victoryTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-gold">ANIMAL RESGATADO!</h2>
+          <p id="victoryDesc" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+            O Urso-polar foi conduzido em segurança para a Arca!
+          </p>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <button id="btnVictoryNext" type="button" class="px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary rounded-md border-2 border-light-secondary-container font-body text-label-lg hover:brightness-110">
+              Próxima Fase (4-2)
+            </button>
+            <button id="btnVictoryReplay" type="button" class="px-gutter-md py-gutter-xs bg-dark-surface-container-high text-gold rounded-md border-2 border-gold font-body text-label-lg hover:bg-dark-surface-bright">
+              Jogar Novamente
+            </button>
+          </div>
+        </div>
+      </dialog>
+
+      <!-- Help Modal -->
+      <dialog id="helpModal" class="bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-lg p-gutter-md max-w-md w-11/12 shadow-2xl backdrop:bg-dark-surface-container-lowest/80">
+        <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-xs mb-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-body text-title-md text-gold">Controles — Mundo 4 (A Neve)</h2>
+          <button id="btnCloseHelp" type="button" class="text-dark-on-surface-variant hover:text-gold" aria-label="Fechar">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <ul class="space-y-2 font-body text-body-md text-dark-on-surface-variant mb-gutter-md">
+          <li><strong class="text-gold">A / D ou Setas:</strong> Mover Noé (atenção ao gelo escorregadio!)</li>
+          <li><strong class="text-gold">Espaço / W / Seta Cima:</strong> Saltar</li>
+          <li><strong class="text-gold">E:</strong> Usar Cajado (acalmar oponentes, empurrar blocos, ativar alavancas e resgatar)</li>
+          <li><strong class="text-gold">Q:</strong> Lançar Pedrinha não-letal (atordoa oponentes e ativa mecanismos à distância)</li>
+          <li><strong class="text-gold">Shift:</strong> Esquiva rápida contra rajadas de nevasca e investidas</li>
+        </ul>
+        <button id="btnOkHelp" type="button" class="w-full py-gutter-xs bg-light-primary-container text-light-on-primary rounded-md border border-gold font-body text-label-lg">Entendi</button>
+      </dialog>
+    </div>
+
+    <!-- Bottom Objective & Touch Controls Bar -->
+    <section class="w-full bg-dark-surface-container border-2 border-light-primary-container rounded-md px-gutter-md py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs max-w-xl">
+        <span class="material-symbols-outlined text-gold text-lg" aria-hidden="true">explore</span>
+        <p id="objectiveText" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">
+          <strong class="text-gold">Fase 4-1:</strong> Empurre o bloco de gelo (E), atravesse o lago congelado e resgate o <strong class="text-gold">Urso-polar</strong>.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-end gap-1">
+        <div class="flex items-center gap-1">
+          <button id="btnLeft" type="button" class="px-2.5 py-1.5 bg-dark-surface-container-high border border-dark-outline rounded text-dark-on-surface font-body text-label-sm" aria-label="Esquerda">&lt;</button>
+          <button id="btnCrouch" type="button" class="px-2.5 py-1.5 bg-dark-surface-container-high border border-dark-outline rounded text-dark-on-surface font-body text-label-sm" aria-label="Abaixar">v</button>
+          <button id="btnRight" type="button" class="px-2.5 py-1.5 bg-dark-surface-container-high border border-dark-outline rounded text-dark-on-surface font-body text-label-sm" aria-label="Direita">&gt;</button>
+          <button id="btnStaff" type="button" class="px-2.5 py-1.5 bg-light-primary-container border border-gold rounded text-light-on-primary font-body text-label-sm">Cajado</button>
+          <button id="btnStone" type="button" class="px-2.5 py-1.5 bg-dark-surface-container-high border border-gold rounded text-gold font-body text-label-sm">Pedra</button>
+          <button id="btnDash" type="button" class="px-2.5 py-1.5 bg-dark-surface-container-high border border-dark-outline rounded text-dark-on-surface font-body text-label-sm">Esquiva</button>
+          <button id="btnJump" type="button" class="px-3 py-1.5 bg-light-secondary border border-light-secondary-container rounded text-light-on-secondary font-body text-label-sm">Saltar</button>
+        </div>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">
+          A/D Mover | Espaço Saltar | E Cajado | Q Pedra | Shift Esquiva | 1–5 Fases
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <script data-stitch-original-script="922487b0edf210a7===../../images/sprites/noah_atlas.png|||654246e7ef7cc7a4===../../images/sprites/mundo4_neve_transparent.png|||f6f002f155adb30b===../../images/sprites/oponentes_mundo4_transparent.png|||7f84e0c145aceda8===../../images/sprites/noah_actions_transparent.png|||d156555dfad27cbb===../../images/sprites/collectibles_arca_transparent.png">
+    (function () {
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const GROUND_Y = 448;
+
+      // Noah Sprite Atlas (72x72 cells, 8x3)
+      const noahAtlas = new Image();
+      noahAtlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBElq7VzunHdi3LbHE2qOZt8v5rRBmF4OuVYrJt10SmiwsNSZxDyy63VSw_8lU1-QNzoTyl8BlTbeANTnrhioxQAAN02HaQDXB1GwQwWHvPBa6ChzFAvOeOQ7Wp20PPX_EyzaBZ2Y4D2uvOjVRSHqX3aUDlrERswlJkMq9Rv_QY7HxkqPnUhmE7aiArB41z3pXZKklxIoBaSyNQD-iMUyI4YezGJcTHctumvXuO7NiClj5s-A';
+      let noahReady = false;
+      noahAtlas.onload = () => { noahReady = true; };
+
+      // Mundo 4 HD Pixel Art Atlas (images/sprites/mundo4_neve_transparent.png)
+      const mundo4Atlas = new Image();
+      mundo4Atlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDNNh_q2NTrJAoXBthuE96DXepJUkOYPxUEP-6l-QKrvGFa-IackO3oKBiCiMJSeeFMkYqA7FVp15BCeStkKl0i0Psg2nKbjicw4q8yZ1q9tYm613FmfbSd7IzkNc5VnK0e4Tt3KXAh7LOt-Z43OAesC6xIOM5HG0D7GCiWeIQZhTMdf04b4ECP6FKyzdt052jEOfB6Oblp3Auh4U94CxjLv3jBAKG2Y96TwcQLDIwVMmko9By_szj4Cw4S9f2ih5Lo';
+      let atlasReady = false;
+      mundo4Atlas.onload = () => { atlasReady = true; };
+
+      const ATLAS_FRAMES = {
+        polar_bear:       { x: 12,  y: 12,  w: 132, h: 95  },
+        wolf_patrol:      { x: 149, y: 20,  w: 142, h: 86  },
+        snow_bird:        { x: 300, y: 10,  w: 109, h: 89  },
+        ice_plat:         { x: 426, y: 42,  w: 128, h: 56  },
+        crumble_ice:      { x: 572, y: 50,  w: 128, h: 38  },
+        ice_block:        { x: 726, y: 16,  w: 91,  h: 91  },
+        arctic_fox:       { x: 8,   y: 126, w: 129, h: 88  },
+        bird_dive:        { x: 162, y: 125, w: 101, h: 87  },
+        wind_blizzard:    { x: 288, y: 122, w: 126, h: 92  },
+        snow_ground:      { x: 426, y: 139, w: 128, h: 70  },
+        ice_shelter:      { x: 561, y: 120, w: 141, h: 92  },
+        footprints:       { x: 716, y: 128, w: 112, h: 78  },
+        wolf_rescue:      { x: 16,  y: 226, w: 111, h: 101 },
+        bat:              { x: 147, y: 246, w: 135, h: 66  },
+        icicle:           { x: 310, y: 227, w: 76,  h: 97  },
+        snow_cart:        { x: 417, y: 258, w: 138, h: 61  },
+        ice_lever:        { x: 576, y: 232, w: 94,  h: 92  },
+        crystal_cave:     { x: 696, y: 221, w: 144, h: 104 },
+        seal:             { x: 4,   y: 345, w: 137, h: 78  },
+        bird_territorial: { x: 157, y: 334, w: 114, h: 88  },
+        arctic_fish:      { x: 289, y: 350, w: 104, h: 57  },
+        floating_ice:     { x: 407, y: 348, w: 144, h: 66  },
+        cold_current:     { x: 564, y: 340, w: 122, h: 76  },
+        brittle_ice:      { x: 698, y: 355, w: 138, h: 58  },
+        penguin:          { x: 22,  y: 448, w: 82,  h: 98  },
+        boss_bear:        { x: 120, y: 437, w: 161, h: 109 },
+        crystal_ground:   { x: 286, y: 457, w: 140, h: 79  },
+        ice_barrier:      { x: 443, y: 429, w: 80,  h: 117 },
+        ice_pulley:       { x: 549, y: 433, w: 116, h: 111 },
+        snow_arch:        { x: 682, y: 428, w: 156, h: 116 }
+      };
+
+      function drawM4Atlas(key, dx, dy, dw, dh) {
+        if (!atlasReady) return false;
+        const fr = ATLAS_FRAMES[key];
+        if (!fr) return false;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(mundo4Atlas, fr.x, fr.y, fr.w, fr.h, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
+        ctx.restore();
+        return true;
+      }
+
+      // Mundo 4 Animated Opponent Sprite Sheet (oponentes_mundo4_transparent.png)
+      const opSheet4 = new Image();
+      opSheet4.src = 'https://lh3.googleusercontent.com/aida/ALJJyrCWeh9qdh0sWnTgSULa9kIWjGcligB-pCBfmAOtzF1Q8J_iMYg5qNkmWnq3CHilei35BmrMPdCCWYf1mQDzDT3-nSVGwtGq9qucC9JBHzI3xCVgzSlj1G2Amqy4ekqYisDsLJIXIzI-KnRcjZy-PknLdZtvmBt6bys7wJyMAtuG2kyUaHbVuzUX21PDnyQHWr5ChIxZdbFhGn2pmAbbDBo3ExKhedWKFHAEIisHSpNUE24BYx3I3fCtQiCbjtd8WHNg9t2cyec';
+      let opSheet4Ready = false;
+      opSheet4.onload = () => { opSheet4Ready = true; };
+
+      const OP4_ATLAS = {
+        lobo: {
+          idle:    { x: 12,  y: 23, w: 232, h: 171 },
+          move:    { x: 261, y: 61, w: 244, h: 134 },
+          attack:  { x: 516, y: 40, w: 247, h: 147 },
+          stunned: { x: 777, y: 73, w: 240, h: 119 }
+        },
+        ave_fria: {
+          idle:    { x: 56,  y: 229, w: 142, h: 166 },
+          move:    { x: 286, y: 222, w: 201, h: 150 },
+          attack:  { x: 537, y: 209, w: 203, h: 173 },
+          stunned: { x: 798, y: 234, w: 194, h: 148 }
+        },
+        morcego_gelo: {
+          idle:    { x: 28,  y: 432, w: 200, h: 166 },
+          move:    { x: 266, y: 424, w: 236, h: 163 },
+          attack:  { x: 524, y: 416, w: 204, h: 183 },
+          stunned: { x: 782, y: 432, w: 219, h: 162 }
+        },
+        criatura_aquatica: {
+          idle:    { x: 20,  y: 645, w: 215, h: 174 },
+          move:    { x: 274, y: 651, w: 219, h: 130 },
+          attack:  { x: 530, y: 646, w: 220, h: 173 },
+          stunned: { x: 786, y: 649, w: 215, h: 130 }
+        },
+        chefe_urso_territorial: {
+          idle:    { x: 14,  y: 819, w: 228, h: 205 },
+          move:    { x: 274, y: 821, w: 228, h: 203 },
+          attack:  { x: 526, y: 819, w: 491, h: 205 },
+          stunned: { x: 274, y: 821, w: 228, h: 203 }
+        }
+      };
+
+      function drawOp4(key, state, dx, dy, dw, dh, flip) {
+        if (!opSheet4Ready) return false;
+        const entry = OP4_ATLAS[key];
+        if (!entry) return false;
+        const fr = entry[state] || entry.idle;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        if (flip) {
+          ctx.translate(Math.round(dx + dw), Math.round(dy));
+          ctx.scale(-1, 1);
+          ctx.drawImage(opSheet4, fr.x, fr.y, fr.w, fr.h, 0, 0, Math.round(dw), Math.round(dh));
+        } else {
+          ctx.drawImage(opSheet4, fr.x, fr.y, fr.w, fr.h, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
+        }
+        ctx.restore();
+        return true;
+      }
+
+      const noahActionsImg = new Image();
+      let noahActionsReady = false;
+      noahActionsImg.onload = () => { noahActionsReady = true; };
+      noahActionsImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBl_Hh4PBK9fu0lTTHkh38WtyFUK3RMjkrAUo4iIYyPvsZ6AAWambBukPSHZpGgAw1_cLkPM_bzS5_qtKox0tReGEStcEzPoQ4B1WhdyG4uOAC5_UM7dg7fmdHHWtbX6djvLLccheLeGJRiR6twWRl19TcjdeS7OesbGU9Thie-uOVhYeWu52dnjwGETlRnXHpiBKjQCbFGCG-JuOnfY-vE2l5zTfJeuYOK3gRgCXNA1vxJYEM7vZ3ZGDAOvcxvrMfwEg';
+      const NOAH_ACTION_FRAMES = {
+        staff: { x: 20,  y: 56, w: 272, h: 201 },
+        dash:  { x: 565, y: 64, w: 227, h: 193 }
+      };
+
+      const collectiblesImg = new Image();
+      let collectiblesReady = false;
+      collectiblesImg.onload = () => { collectiblesReady = true; };
+      collectiblesImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDeaDhBQrKYLONztCue3TZgBXAJH8lEFnSiKTp78nvCiE7_9JMwQYK_ipm-xUuXExwpvTbPsYubSkj176xvfN4sBxF2cWmZwqsAGiOnjuBxPFnS-F-HCs1HENnHffJAD__ux1KGvXeIOMj-ta4FxzoEAXse-qLRUPBa87v12fpv97SL0xQ1CwwaweSYE_7m3Hiee46v8jFtv2BbD1eL7LSwVxHXlvHSDbjKbPOhNX4s6wksQ34ngt0KBxVL5c7zodxkS2pilw9R';
+      const COLLECTIBLES_ATLAS = {
+        grain:  { x: 15,  y: 25, w: 221, h: 232 },
+        scroll: { x: 266, y: 25, w: 231, h: 232 },
+        leaf:   { x: 557, y: 51, w: 165, h: 201 }
+      };
+      function drawCollectible4(key, dx, dy, dw, dh) {
+        if (!collectiblesReady) return false;
+        const fr = COLLECTIBLES_ATLAS[key];
+        if (!fr) return false;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(collectiblesImg, fr.x, fr.y, fr.w, fr.h, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
+        ctx.restore();
+        return true;
+      }
+
+      const STAGES = [
+        {
+          code: '4-1', short: '4-1 · Urso-polar',
+          title: 'FASE 4-1 — O URSO-POLAR NO LAGO CONGELADO',
+          animalName: 'Urso-polar', animalSprite: 'polar_bear',
+          mechanic: 'Gelo escorregadio, superfícies que racham e blocos móveis',
+          objective: 'Empurre o bloco de gelo (E), atravesse o lago congelado e resgate o <strong class="text-gold">Urso-polar</strong>.',
+          skyTop: '#0284C7', skyBot: '#E0F2FE', hill: '#94A3B8', ground: '#334155', top: '#E2E8F0',
+          slippery: true, wind: 0, blizzard: false,
+          worldW: 2300,
+          gaps: [{ x: 640, w: 180 }, { x: 1380, w: 170 }],
+          platforms: [
+            { x: 260, y: 345, w: 140, h: 24, sprite: 'ice_plat' },
+            { x: 470, y: 280, w: 140, h: 24, sprite: 'crumble_ice', crumble: true },
+            { x: 660, y: 350, w: 140, h: 24, sprite: 'ice_plat' },
+            { x: 930, y: 295, w: 150, h: 24, sprite: 'ice_plat' },
+            { x: 1200, y: 350, w: 140, h: 24, sprite: 'crumble_ice', crumble: true },
+            { x: 1620, y: 315, w: 150, h: 24, sprite: 'ice_plat' },
+            { x: 1860, y: 255, w: 180, h: 24, sprite: 'ice_plat' }
+          ],
+          puzzles: [
+            { type: 'block', x: 540, y: GROUND_Y - 56, w: 56, h: 56, sprite: 'ice_block', pushed: false }
+          ],
+          enemies: [
+            { kind: 'lobo', x: 340, y: GROUND_Y - 54, w: 68, h: 54, minX: 280, maxX: 520, vx: 1.6, stun: 0 },
+            { kind: 'ave_fria', x: 940, y: 220, w: 56, h: 56, minX: 860, maxX: 1140, vx: 1.8, stun: 0 },
+            { kind: 'lobo', x: 1650, y: GROUND_Y - 54, w: 68, h: 54, minX: 1580, maxX: 1840, vx: 1.7, stun: 0 }
+          ],
+          animalPos: { x: 1930, y: 185, w: 82, h: 66 }
+        },
+        {
+          code: '4-2', short: '4-2 · Raposa-ártico',
+          title: 'FASE 4-2 — A RAPOSA-DO-ÁRTICO E A NEVASCA',
+          animalName: 'Raposa-do-ártico', animalSprite: 'arctic_fox',
+          mechanic: 'Nevasca (baixa visibilidade), vento, abrigos e pegadas',
+          objective: 'Use os abrigos contra a nevasca, siga as pegadas e resgate a <strong class="text-gold">Raposa-do-ártico</strong>.',
+          skyTop: '#1E293B', skyBot: '#CBD5E1', hill: '#475569', ground: '#1E293B', top: '#F1F5F9',
+          slippery: true, wind: -0.28, blizzard: true,
+          worldW: 2400,
+          gaps: [{ x: 760, w: 140 }, { x: 1480, w: 160 }],
+          platforms: [
+            { x: 250, y: 350, w: 140, h: 24, sprite: 'ice_plat' },
+            { x: 490, y: 290, w: 150, h: 24, sprite: 'ice_plat' },
+            { x: 750, y: 345, w: 150, h: 24, sprite: 'crumble_ice', crumble: true },
+            { x: 1020, y: 280, w: 150, h: 24, sprite: 'ice_plat' },
+            { x: 1290, y: 340, w: 140, h: 24, sprite: 'ice_plat' },
+            { x: 1680, y: 300, w: 160, h: 24, sprite: 'ice_plat' },
+            { x: 1940, y: 245, w: 180, h: 24, sprite: 'ice_plat' }
+          ],
+          puzzles: [
+            { type: 'shelter', x: 380, y: GROUND_Y - 76, w: 104, h: 76, sprite: 'ice_shelter' },
+            { type: 'shelter', x: 1120, y: GROUND_Y - 76, w: 104, h: 76, sprite: 'ice_shelter' }
+          ],
+          enemies: [
+            { kind: 'ave_fria', x: 520, y: 215, w: 56, h: 56, minX: 430, maxX: 690, vx: 2.0, stun: 0 },
+            { kind: 'lobo', x: 1040, y: GROUND_Y - 54, w: 68, h: 54, minX: 960, maxX: 1260, vx: 1.8, stun: 0 },
+            { kind: 'ave_fria', x: 1740, y: 220, w: 56, h: 56, minX: 1650, maxX: 1900, vx: 2.1, stun: 0 }
+          ],
+          animalPos: { x: 2010, y: 178, w: 80, h: 62 }
+        },
+        {
+          code: '4-3', short: '4-3 · Lobo',
+          title: 'FASE 4-3 — O LOBO DAS CAVERNAS GELADAS',
+          animalName: 'Lobo', animalSprite: 'wolf_rescue',
+          mechanic: 'Estalactites, blocos empurráveis e 2 alavancas de gelo',
+          objective: 'Ative as <strong class="text-gold">2 Alavancas (E)</strong> na caverna cristalina para liberar o caminho até o <strong class="text-gold">Lobo</strong>.',
+          skyTop: '#082F49', skyBot: '#0E7490', hill: '#0369A1', ground: '#164E63', top: '#67E8F9',
+          slippery: false, wind: 0, blizzard: false,
+          worldW: 2450,
+          gaps: [{ x: 880, w: 160 }, { x: 1580, w: 160 }],
+          platforms: [
+            { x: 280, y: 345, w: 145, h: 24, sprite: 'ice_plat' },
+            { x: 520, y: 280, w: 145, h: 24, sprite: 'ice_plat' },
+            { x: 870, y: 345, w: 170, h: 24, sprite: 'floating_ice', bridge: true, active: false },
+            { x: 1120, y: 290, w: 150, h: 24, sprite: 'ice_plat' },
+            { x: 1350, y: 235, w: 140, h: 24, sprite: 'ice_plat' },
+            { x: 1570, y: 345, w: 170, h: 24, sprite: 'floating_ice', bridge: true, active: false },
+            { x: 1850, y: 295, w: 170, h: 24, sprite: 'ice_plat' }
+          ],
+          puzzles: [
+            { type: 'lever', x: 575, y: 222, w: 54, h: 58, sprite: 'ice_lever', done: false, targetIdx: 2 },
+            { type: 'lever', x: 1395, y: 177, w: 54, h: 58, sprite: 'ice_lever', done: false, targetIdx: 5 }
+          ],
+          enemies: [
+            { kind: 'morcego_gelo', x: 400, y: 210, w: 64, h: 54, minX: 300, maxX: 600, vx: 2.1, stun: 0 },
+            { kind: 'lobo', x: 1150, y: GROUND_Y - 54, w: 68, h: 54, minX: 1080, maxX: 1420, vx: 1.9, stun: 0 },
+            { kind: 'morcego_gelo', x: 1880, y: 205, w: 64, h: 54, minX: 1760, maxX: 2060, vx: 2.2, stun: 0 }
+          ],
+          animalPos: { x: 1940, y: 226, w: 74, h: 68 }
+        },
+        {
+          code: '4-4', short: '4-4 · Foca',
+          title: 'FASE 4-4 — A FOCA E O MAR CONGELADO',
+          animalName: 'Foca', animalSprite: 'seal',
+          mechanic: 'Blocos flutuantes, correntes marítimas e gelo quebradiço',
+          objective: 'Salte entre os blocos de gelo flutuantes sobre o mar ártico e resgate a <strong class="text-gold">Foca</strong>.',
+          skyTop: '#0C4A6E', skyBot: '#BAE6FD', hill: '#64748B', ground: '#1E293B', top: '#E0F2FE',
+          slippery: true, wind: 0.16, blizzard: false,
+          worldW: 2500,
+          gaps: [{ x: 420, w: 240 }, { x: 860, w: 260 }, { x: 1360, w: 260 }, { x: 1820, w: 220 }],
+          platforms: [
+            { x: 430, y: 365, w: 130, h: 24, sprite: 'floating_ice', moveX: 60 },
+            { x: 680, y: 325, w: 140, h: 24, sprite: 'brittle_ice', crumble: true },
+            { x: 890, y: 350, w: 140, h: 24, sprite: 'floating_ice', moveX: 70 },
+            { x: 1150, y: 295, w: 150, h: 24, sprite: 'ice_plat' },
+            { x: 1400, y: 350, w: 140, h: 24, sprite: 'floating_ice', moveX: 65 },
+            { x: 1650, y: 300, w: 140, h: 24, sprite: 'brittle_ice', crumble: true },
+            { x: 1860, y: 335, w: 140, h: 24, sprite: 'floating_ice' },
+            { x: 2080, y: 280, w: 180, h: 24, sprite: 'ice_plat' }
+          ],
+          puzzles: [],
+          enemies: [
+            { kind: 'criatura_aquatica', x: 520, y: GROUND_Y - 40, w: 68, h: 52, minX: 430, maxX: 630, vx: 1.8, stun: 0 },
+            { kind: 'ave_fria', x: 1120, y: 205, w: 56, h: 56, minX: 1020, maxX: 1320, vx: 2.1, stun: 0 },
+            { kind: 'criatura_aquatica', x: 1460, y: GROUND_Y - 40, w: 68, h: 52, minX: 1380, maxX: 1600, vx: 2.0, stun: 0 }
+          ],
+          animalPos: { x: 2150, y: 222, w: 84, h: 56 }
+        },
+        {
+          code: '4-5', short: '4-5 · Pinguim',
+          title: 'FASE 4-5 — O PINGUIM E O GUARDIÃO DO GELO',
+          animalName: 'Pinguim', animalSprite: 'penguin',
+          mechanic: 'Chefe: Urso Territorial — acalme com 3 toques de Cajado (E) ou Pedra (Q)',
+          objective: 'Fase Final! Desvie das investidas do <strong class="text-gold">Urso Territorial</strong>, acalme-o (3x E/Q) e resgate o <strong class="text-gold">Pinguim</strong>!',
+          skyTop: '#0F172A', skyBot: '#7DD3FC', hill: '#475569', ground: '#1E293B', top: '#F8FAFC',
+          slippery: true, wind: 0, blizzard: false,
+          worldW: 2350,
+          gaps: [{ x: 640, w: 160 }],
+          platforms: [
+            { x: 260, y: 345, w: 140, h: 24, sprite: 'ice_plat' },
+            { x: 470, y: 280, w: 140, h: 24, sprite: 'crumble_ice', crumble: true },
+            { x: 650, y: 345, w: 140, h: 24, sprite: 'floating_ice' },
+            { x: 1180, y: 335, w: 150, h: 24, sprite: 'ice_plat' },
+            { x: 1440, y: 270, w: 160, h: 24, sprite: 'ice_plat' },
+            { x: 1710, y: 335, w: 150, h: 24, sprite: 'ice_plat' }
+          ],
+          puzzles: [
+            { type: 'barrier', x: 1220, y: 260, w: 54, h: 75, sprite: 'ice_barrier', active: true }
+          ],
+          enemies: [
+            { kind: 'lobo', x: 350, y: GROUND_Y - 54, w: 68, h: 54, minX: 260, maxX: 550, vx: 1.8, stun: 0 },
+            { kind: 'morcego_gelo', x: 950, y: 220, w: 64, h: 54, minX: 840, maxX: 1120, vx: 2.0, stun: 0 }
+          ],
+          boss: { kind: 'chefe_urso_territorial', x: 1650, y: GROUND_Y - 102, w: 112, h: 102, minX: 1320, maxX: 1960, vx: 2.4, hp: 3, maxHp: 3, stun: 0, calmed: false },
+          animalPos: { x: 2110, y: GROUND_Y - 76, w: 64, h: 76 }
+        }
+      ];
+
+      let currentStageIdx = 0;
+      let st = null;
+      let player, grains, scrolls, leaf, stones, particles, snowFlakes, camX, tick, won, hp, invuln;
+      let completedStages = new Set();
+      let soundEnabled = true;
+      const keys = {};
+
+      // Simple WebAudio tones
+      let audioCtx = null;
+      function playTone(freq, dur) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      function loadProgress() {
+        try {
+          const p = JSON.parse(localStorage.getItem('noe_progress') || '{}');
+          if (Array.isArray(p.completed)) {
+            p.completed.forEach(c => { if (c.startsWith('4-')) completedStages.add(c); });
+          }
+        } catch (e) {}
+      }
+      function saveWin(code) {
+        completedStages.add(code);
+        try {
+          const p = JSON.parse(localStorage.getItem('noe_progress') || '{}');
+          const set = new Set(Array.isArray(p.completed) ? p.completed : []);
+          set.add(code);
+          p.completed = Array.from(set);
+          localStorage.setItem('noe_progress', JSON.stringify(p));
+        } catch (e) {}
+        document.getElementById('worldProgressBadge').textContent = `${completedStages.size}/5`;
+      }
+
+      function renderSwitcher() {
+        const sw = document.getElementById('stageSwitcher');
+        sw.innerHTML = '';
+        STAGES.forEach((s, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const act = i === currentStageIdx;
+          const done = completedStages.has(s.code);
+          btn.textContent = done ? `${s.short} ✓` : s.short;
+          btn.className = `px-gutter-sm py-gutter-xs rounded-full font-body text-label-sm border ${
+            act ? 'bg-dark-surface-container-high text-gold border-gold' : 'bg-dark-surface-container text-dark-on-surface-variant border-dark-outline-variant hover:border-gold'
+          }`;
+          btn.addEventListener('click', () => initStage(i));
+          sw.appendChild(btn);
+        });
+      }
+
+      function updateHUD() {
+        const hEls = document.getElementById('heartsContainer').children;
+        for (let i = 0; i < 3; i++) hEls[i].style.opacity = i < hp ? '1' : '0.25';
+        const gGot = grains.filter(g => g.got).length;
+        const sGot = scrolls.filter(s => s.got).length;
+        document.getElementById('grainsCount').textContent = `Grãos ${gGot}/${grains.length}`;
+        document.getElementById('scrollsCount').textContent = `Perg. ${sGot}/${scrolls.length}`;
+        document.getElementById('leafCount').textContent = `Folha ${leaf.got ? 1 : 0}/1`;
+        document.getElementById('worldProgressBadge').textContent = `${completedStages.size}/5`;
+      }
+
+      function initStage(idx) {
+        currentStageIdx = idx;
+        st = JSON.parse(JSON.stringify(STAGES[idx]));
+        st.platforms.forEach(p => { p.baseX = p.x; p.broken = false; p.crumbleTimer = 0; });
+
+        player = { x: 80, y: GROUND_Y - 64, vx: 0, vy: 0, w: 42, h: 60, onGround: false, dir: 1, staffTimer: 0, dashTimer: 0 };
+        hp = 3; invuln = 0; won = false; camX = 0; tick = 0; stones = []; particles = [];
+        grains = Array.from({ length: 20 }, (_, i) => ({ x: 180 + i * 98, y: i % 3 === 0 ? 290 : GROUND_Y - 34, got: false }));
+        scrolls = [
+          { x: 520, y: 225, got: false },
+          { x: 1180, y: 225, got: false },
+          { x: 1780, y: 215, got: false }
+        ];
+        leaf = { x: 1460, y: 195, got: false };
+        snowFlakes = Array.from({ length: st.blizzard ? 110 : 45 }, () => ({
+          x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() * 2.5, s: 1 + Math.random() * 2
+        }));
+
+        document.getElementById('stageHeaderTitle').textContent = st.title;
+        document.getElementById('animalTargetLabel').textContent = st.animalName;
+        document.getElementById('stageMechanicTag').textContent = st.mechanic;
+        document.getElementById('objectiveText').innerHTML = `<strong class="text-gold">Fase ${st.code}:</strong> ${st.objective}`;
+        document.getElementById('toastBanner').textContent = `FASE ${st.code}: ${st.animalName} — Use E para acionar mecanismos e resgatar!`;
+        const nextBtn = document.getElementById('btnVictoryNext');
+        if (idx < STAGES.length - 1) {
+          nextBtn.hidden = false;
+          nextBtn.textContent = `Próxima Fase (${STAGES[idx + 1].code})`;
+        } else {
+          nextBtn.hidden = true;
+        }
+        const vModal = document.getElementById('victoryModal');
+        if (vModal.open) vModal.close();
+
+        renderSwitcher();
+        updateHUD();
+      }
+
+      function triggerWin() {
+        if (won) return;
+        won = true;
+        saveWin(st.code);
+        renderSwitcher();
+        playTone(660, 0.2);
+        document.getElementById('toastBanner').textContent = `${st.animalName} resgatado com sucesso!`;
+        document.getElementById('victoryTitle').textContent = `${st.animalName.toUpperCase()} RESGATADO!`;
+        document.getElementById('victoryDesc').textContent = `Fase ${st.code} concluída! ${st.animalName} foi conduzido em segurança para a Arca.`;
+        document.getElementById('victoryModal').showModal();
+      }
+
+      function hurtPlayer() {
+        if (invuln > 0 || player.dashTimer > 0 || won) return;
+        hp--; invuln = 60;
+        playTone(180, 0.16);
+        updateHUD();
+        if (hp <= 0) {
+          document.getElementById('toastBanner').textContent = 'Noé escorregou! Reiniciando fase...';
+          setTimeout(() => initStage(currentStageIdx), 600);
+        }
+      }
+
+      function useStaff() {
+        if (won) return;
+        player.staffTimer = 14;
+        playTone(340, 0.08);
+        const reachX = player.x + (player.dir > 0 ? player.w : -44);
+
+        // Puzzles: levers, pushable ice block
+        st.puzzles.forEach(pz => {
+          if (pz.type === 'lever' && !pz.done && Math.abs(player.x - pz.x) < 72 && Math.abs(player.y - pz.y) < 80) {
+            pz.done = true;
+            if (st.platforms[pz.targetIdx]) st.platforms[pz.targetIdx].active = true;
+            document.getElementById('toastBanner').textContent = 'Alavanca de gelo ativada! Passagem liberada!';
+            playTone(540, 0.14);
+          }
+          if (pz.type === 'block' && !pz.pushed && Math.abs(player.x - pz.x) < 80 && Math.abs(player.y - pz.y) < 70) {
+            pz.pushed = true;
+            pz.x += 120;
+            document.getElementById('toastBanner').textContent = 'Bloco de gelo posicionado sobre o lago!';
+            playTone(420, 0.12);
+          }
+        });
+
+        // Stun enemies
+        st.enemies.forEach(en => {
+          if (Math.abs(reachX - en.x) < 66 && Math.abs(player.y - en.y) < 66) {
+            en.stun = 95;
+            en.x += player.dir * 28;
+            playTone(460, 0.08);
+          }
+        });
+
+        // Calm Boss (4-5)
+        if (st.boss && !st.boss.calmed && Math.abs(reachX - st.boss.x) < 96 && Math.abs(player.y - st.boss.y) < 96) {
+          if (st.boss.stun <= 0) {
+            st.boss.hp--; st.boss.stun = 42;
+            playTone(500, 0.12);
+            if (st.boss.hp <= 0) {
+              st.boss.calmed = true;
+              document.getElementById('toastBanner').textContent = 'Urso Territorial acalmado! Resgate o Pinguim!';
+            }
+          }
+        }
+
+        // Rescue Animal
+        if (Math.abs(player.x - st.animalPos.x) < 78 && Math.abs(player.y - st.animalPos.y) < 78) {
+          if (!st.boss || st.boss.calmed) triggerWin();
+          else document.getElementById('toastBanner').textContent = 'Acalme o Urso Territorial primeiro (3x Cajado/Pedra)!';
+        }
+      }
+
+      function throwStone() {
+        if (won) return;
+        playTone(480, 0.06);
+        stones.push({ x: player.x + player.w / 2, y: player.y + 22, vx: player.dir * 8.5, life: 55 });
+      }
+
+      function update() {
+        if (won) return;
+        tick++;
+        if (invuln > 0) invuln--;
+        if (player.staffTimer > 0) player.staffTimer--;
+        if (player.dashTimer > 0) player.dashTimer--;
+
+        // Horizontal movement (with ice friction if slippery)
+        const moveAccel = st.slippery ? 0.55 : 1.1;
+        const maxSpd = player.dashTimer > 0 ? 7.8 : 4.2;
+        if (keys['ArrowLeft'] || keys['KeyA']) {
+          player.vx = Math.max(-maxSpd, player.vx - moveAccel);
+          player.dir = -1;
+        } else if (keys['ArrowRight'] || keys['KeyD']) {
+          player.vx = Math.min(maxSpd, player.vx + moveAccel);
+          player.dir = 1;
+        } else {
+          player.vx *= st.slippery ? 0.93 : 0.72;
+          if (Math.abs(player.vx) < 0.08) player.vx = 0;
+        }
+
+        // Wind & Blizzard shelter check
+        const inShelter = st.puzzles.some(pz => pz.type === 'shelter' && player.x + player.w > pz.x && player.x < pz.x + pz.w);
+        if (st.wind && !inShelter && player.dashTimer <= 0) {
+          player.vx += st.wind * 0.16;
+        }
+
+        player.x = Math.max(0, Math.min(st.worldW - player.w, player.x + player.vx));
+        player.vy += 0.58;
+        player.y += player.vy;
+        player.onGround = false;
+
+        // Moving & crumbling platforms
+        st.platforms.forEach(p => {
+          if (p.moveX) p.x = p.baseX + Math.sin(tick * 0.025) * p.moveX;
+          if (p.crumble && p.crumbleTimer > 0) {
+            p.crumbleTimer++;
+            if (p.crumbleTimer > 42) p.broken = true;
+          }
+        });
+
+        // Ground collision (unless over gap)
+        const centerX = player.x + player.w / 2;
+        const overGap = st.gaps.some(g => centerX > g.x && centerX < g.x + g.w);
+        if (!overGap && player.y + player.h >= GROUND_Y && player.y + player.h <= GROUND_Y + 26 && player.vy >= 0) {
+          player.y = GROUND_Y - player.h; player.vy = 0; player.onGround = true;
+        }
+
+        // Platform collisions
+        st.platforms.forEach(p => {
+          if (p.bridge && !p.active) return;
+          if (p.broken) return;
+          if (player.x + player.w > p.x + 4 && player.x < p.x + p.w - 4 &&
+              player.y + player.h >= p.y && player.y + player.h <= p.y + 20 && player.vy >= 0) {
+            player.y = p.y - player.h; player.vy = 0; player.onGround = true;
+            if (p.crumble && p.crumbleTimer === 0) p.crumbleTimer = 1;
+          }
+        });
+
+        // Pushable ice block collision
+        st.puzzles.forEach(pz => {
+          if (pz.type === 'block') {
+            if (player.x + player.w > pz.x && player.x < pz.x + pz.w &&
+                player.y + player.h >= pz.y && player.y + player.h <= pz.y + 20 && player.vy >= 0) {
+              player.y = pz.y - player.h; player.vy = 0; player.onGround = true;
+            }
+          }
+        });
+
+        // Hazard fall
+        if (player.y > H + 30) {
+          hurtPlayer();
+          if (hp > 0) { player.x = Math.max(40, player.x - 160); player.y = GROUND_Y - 120; player.vy = 0; }
+        }
+
+        // Collectibles
+        grains.forEach(g => {
+          if (!g.got && Math.abs(player.x - g.x) < 34 && Math.abs(player.y - g.y) < 42) {
+            g.got = true; playTone(740, 0.05); updateHUD();
+          }
+        });
+        scrolls.forEach(s => {
+          if (!s.got && Math.abs(player.x - s.x) < 36 && Math.abs(player.y - s.y) < 44) {
+            s.got = true; playTone(880, 0.08); updateHUD();
+          }
+        });
+        if (!leaf.got && Math.abs(player.x - leaf.x) < 38 && Math.abs(player.y - leaf.y) < 46) {
+          leaf.got = true; playTone(980, 0.1); updateHUD();
+        }
+
+        // Stones
+        stones.forEach(s => {
+          s.x += s.vx; s.life--;
+          st.enemies.forEach(en => {
+            if (Math.abs(s.x - (en.x + en.w / 2)) < 36 && Math.abs(s.y - (en.y + en.h / 2)) < 36) {
+              en.stun = 95; s.life = 0; playTone(460, 0.08);
+            }
+          });
+          if (st.boss && !st.boss.calmed && Math.abs(s.x - (st.boss.x + st.boss.w / 2)) < 56 && Math.abs(s.y - (st.boss.y + st.boss.h / 2)) < 56) {
+            if (st.boss.stun <= 0) {
+              st.boss.hp--; st.boss.stun = 42; s.life = 0; playTone(500, 0.12);
+              if (st.boss.hp <= 0) { st.boss.calmed = true; document.getElementById('toastBanner').textContent = 'Urso Territorial acalmado! Resgate o Pinguim!'; }
+            }
+          }
+        });
+        stones = stones.filter(s => s.life > 0);
+
+        // Enemies
+        st.enemies.forEach(en => {
+          if (en.stun > 0) { en.stun--; return; }
+          en.x += en.vx;
+          if (en.x < en.minX || en.x > en.maxX) en.vx *= -1;
+          if (Math.abs(player.x + player.w / 2 - (en.x + en.w / 2)) < 34 &&
+              Math.abs(player.y + player.h / 2 - (en.y + en.h / 2)) < 34) {
+            hurtPlayer();
+          }
+        });
+
+        // Boss (4-5)
+        if (st.boss && !st.boss.calmed) {
+          if (st.boss.stun > 0) st.boss.stun--;
+          else {
+            st.boss.x += st.boss.vx;
+            if (st.boss.x < st.boss.minX || st.boss.x > st.boss.maxX) st.boss.vx *= -1;
+            if (Math.abs(player.x + player.w / 2 - (st.boss.x + st.boss.w / 2)) < 56 &&
+                Math.abs(player.y + player.h / 2 - (st.boss.y + st.boss.h / 2)) < 56) {
+              hurtPlayer();
+            }
+          }
+        }
+
+        // Auto-rescue on close contact if no boss or boss calmed
+        if (Math.abs(player.x - st.animalPos.x) < 52 && Math.abs(player.y - st.animalPos.y) < 52) {
+          if (!st.boss || st.boss.calmed) triggerWin();
+        }
+
+        // Snowflakes
+        snowFlakes.forEach(f => {
+          f.y += f.s;
+          f.x += st.blizzard ? -2.4 : -0.5;
+          if (f.y > H) { f.y = -4; f.x = Math.random() * W; }
+          if (f.x < 0) f.x = W;
+        });
+
+        camX = Math.max(0, Math.min(st.worldW - W, player.x - W * 0.36));
+      }
+
+      function draw() {
+        // Sky gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, st.skyTop);
+        grad.addColorStop(1, st.skyBot);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Parallax icy peaks
+        ctx.fillStyle = st.hill;
+        for (let i = -1; i < 8; i++) {
+          const px = ((i * 220) - camX * 0.25) % 1540;
+          ctx.beginPath();
+          ctx.moveTo(px, GROUND_Y);
+          ctx.lineTo(px + 110, 150 + (i % 2) * 45);
+          ctx.lineTo(px + 220, GROUND_Y);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        ctx.save();
+        ctx.translate(-Math.round(camX), 0);
+
+        // Ground & Frozen Water Gaps
+        ctx.fillStyle = st.ground;
+        ctx.fillRect(0, GROUND_Y, st.worldW, H - GROUND_Y);
+        ctx.fillStyle = st.top;
+        ctx.fillRect(0, GROUND_Y, st.worldW, 10);
+
+        st.gaps.forEach(g => {
+          ctx.fillStyle = '#0369A1';
+          ctx.fillRect(g.x, GROUND_Y, g.w, H - GROUND_Y);
+          ctx.fillStyle = '#7DD3FC';
+          ctx.fillRect(g.x, GROUND_Y, g.w, 6);
+        });
+
+        // Platforms
+        st.platforms.forEach(p => {
+          if (p.bridge && !p.active) {
+            ctx.save(); ctx.strokeStyle = 'rgba(186,230,253,0.45)'; ctx.setLineDash([6, 6]);
+            ctx.strokeRect(p.x, p.y, p.w, p.h); ctx.restore();
+            return;
+          }
+          if (p.broken) return;
+          if (!drawM4Atlas(p.sprite, p.x, p.y - 8, p.w, p.h + 18)) {
+            ctx.fillStyle = '#BAE6FD'; ctx.fillRect(p.x, p.y, p.w, p.h);
+          }
+        });
+
+        // Puzzles (ice block, levers, shelters, barriers)
+        st.puzzles.forEach(pz => {
+          if (!drawM4Atlas(pz.sprite, pz.x, pz.y, pz.w, pz.h)) {
+            ctx.fillStyle = pz.done ? '#22C55E' : '#F59E0B';
+            ctx.fillRect(pz.x, pz.y, pz.w, pz.h);
+          }
+        });
+
+        // Collectibles
+        grains.forEach(g => {
+          if (g.got) return;
+          if (!drawCollectible4('grain', g.x - 5, g.y - 5, 20, 20)) {
+            ctx.fillStyle = '#FCD34D'; ctx.fillRect(g.x, g.y, 10, 10);
+          }
+        });
+        scrolls.forEach(s => {
+          if (s.got) return;
+          if (!drawCollectible4('scroll', s.x - 5, s.y - 4, 24, 24)) {
+            ctx.fillStyle = '#FEF3C7'; ctx.fillRect(s.x, s.y, 14, 18); ctx.fillStyle = '#D97706'; ctx.fillRect(s.x, s.y, 14, 4);
+          }
+        });
+        if (!leaf.got) {
+          if (!drawCollectible4('leaf', leaf.x - 5, leaf.y - 5, 24, 26)) {
+            ctx.fillStyle = '#4ADE80'; ctx.fillRect(leaf.x, leaf.y, 14, 14);
+          }
+        }
+
+        // Animal to rescue
+        const a = st.animalPos;
+        if (!drawM4Atlas(st.animalSprite, a.x, a.y, a.w, a.h)) {
+          ctx.fillStyle = '#FCD34D'; ctx.fillRect(a.x, a.y, a.w, a.h);
+        }
+        ctx.fillStyle = '#22C55E'; ctx.fillRect(a.x + a.w / 2 - 5, a.y - 16, 10, 10);
+
+        // Enemies (animated sprite sheet)
+        st.enemies.forEach(en => {
+          const state = en.stun > 0 ? 'stunned' : (Math.floor(tick * 0.14) % 2 === 0 ? 'idle' : 'move');
+          if (!drawOp4(en.kind, state, en.x, en.y, en.w, en.h, en.vx < 0)) {
+            ctx.fillStyle = '#EF4444'; ctx.fillRect(en.x, en.y, en.w, en.h);
+          }
+        });
+
+        // Boss (4-5)
+        if (st.boss) {
+          const b = st.boss;
+          const bState = b.calmed || b.stun > 0 ? 'stunned' : (Math.floor(tick * 0.16) % 2 === 0 ? 'idle' : 'attack');
+          ctx.save(); if (b.calmed) ctx.globalAlpha = 0.6;
+          if (!drawOp4(b.kind, bState, b.x, b.y, b.w, b.h, b.vx < 0)) {
+            ctx.fillStyle = '#991B1B'; ctx.fillRect(b.x, b.y, b.w, b.h);
+          }
+          ctx.restore();
+          if (!b.calmed) {
+            ctx.fillStyle = '#1E293B'; ctx.fillRect(b.x + 14, b.y - 14, 84, 8);
+            ctx.fillStyle = '#EF4444'; ctx.fillRect(b.x + 14, b.y - 14, (84 * b.hp) / b.maxHp, 8);
+          }
+        }
+
+        // Stones
+        stones.forEach(s => { ctx.fillStyle = '#E2E8F0'; ctx.fillRect(s.x - 5, s.y - 5, 10, 10); });
+
+        // Noah
+        if (noahActionsReady && (player.staffTimer > 0 || player.dashTimer > 0)) {
+          const fr = player.staffTimer > 0 ? NOAH_ACTION_FRAMES.staff : NOAH_ACTION_FRAMES.dash;
+          const dh = 64;
+          const dw = Math.round((fr.w / fr.h) * dh);
+          ctx.save();
+          if (invuln > 0 && Math.floor(invuln / 5) % 2 === 0) ctx.globalAlpha = 0.45;
+          ctx.translate(player.x + player.w / 2, player.y + player.h / 2);
+          ctx.scale(player.dir, 1);
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(noahActionsImg, fr.x, fr.y, fr.w, fr.h, -dw / 2, -32, dw, dh);
+          ctx.restore();
+        } else if (noahReady) {
+          const frame = Math.abs(player.vx) > 0.4 ? (Math.floor(tick * 0.2) % 4) : 8;
+          ctx.save();
+          if (invuln > 0 && Math.floor(invuln / 5) % 2 === 0) ctx.globalAlpha = 0.45;
+          ctx.translate(player.x + player.w / 2, player.y + player.h / 2);
+          ctx.scale(player.dir, 1);
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(noahAtlas, (frame % 8) * 72, Math.floor(frame / 8) * 72, 72, 72, -32, -34, 64, 64);
+          ctx.restore();
+        }
+        ctx.restore();
+
+        // Snow & Blizzard overlay
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+        snowFlakes.forEach(f => { ctx.fillRect(Math.round(f.x), Math.round(f.y), f.r, f.r); });
+        if (st.blizzard) {
+          ctx.fillStyle = 'rgba(226, 232, 240, 0.16)';
+          ctx.fillRect(0, 0, W, H);
+        }
+      }
+
+      function loop() {
+        update();
+        draw();
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('keydown', e => {
+        keys[e.code] = true;
+        if ((e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') && player.onGround) {
+          player.vy = -12.6; playTone(520, 0.08);
+        }
+        if (e.code === 'KeyE') useStaff();
+        if (e.code === 'KeyQ') throwStone();
+        if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { player.dashTimer = 14; playTone(400, 0.06); }
+        if (e.code >= 'Digit1' && e.code <= 'Digit5') initStage(Number(e.code.replace('Digit', '')) - 1);
+      });
+      window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+      const bindHold = (id, code) => {
+        const el = document.getElementById(id);
+        el.addEventListener('mousedown', () => keys[code] = true);
+        el.addEventListener('mouseup', () => keys[code] = false);
+        el.addEventListener('mouseleave', () => keys[code] = false);
+        el.addEventListener('touchstart', e => { e.preventDefault(); keys[code] = true; });
+        el.addEventListener('touchend', () => keys[code] = false);
+      };
+      bindHold('btnLeft', 'ArrowLeft');
+      bindHold('btnRight', 'ArrowRight');
+      bindHold('btnCrouch', 'ArrowDown');
+      document.getElementById('btnJump').addEventListener('click', () => { if (player.onGround) { player.vy = -12.6; playTone(520, 0.08); } });
+      document.getElementById('btnStaff').addEventListener('click', useStaff);
+      document.getElementById('btnStone').addEventListener('click', throwStone);
+      document.getElementById('btnDash').addEventListener('click', () => { player.dashTimer = 14; });
+      document.getElementById('btnRestart').addEventListener('click', () => initStage(currentStageIdx));
+      document.getElementById('btnSound').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('soundIcon').textContent = soundEnabled ? 'volume_up' : 'volume_off';
+      });
+      const helpModal = document.getElementById('helpModal');
+      document.getElementById('btnHelp').addEventListener('click', () => helpModal.showModal());
+      document.getElementById('btnCloseHelp').addEventListener('click', () => helpModal.close());
+      document.getElementById('btnOkHelp').addEventListener('click', () => helpModal.close());
+
+      document.getElementById('btnVictoryNext').addEventListener('click', () => {
+        if (currentStageIdx < STAGES.length - 1) initStage(currentStageIdx + 1);
+      });
+      document.getElementById('btnVictoryReplay').addEventListener('click', () => initStage(currentStageIdx));
+
+      loadProgress();
+      initStage(2);
+      requestAnimationFrame(loop);
+    })();
+  </script>
+
+</body></html>

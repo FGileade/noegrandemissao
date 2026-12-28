@@ -1,0 +1,1198 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noé: A Grande Missão — Mundo 3: As Montanhas (3-1 a 3-5)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'gold': '#FCD34D',
+        'light-primary': '#5F2803',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3E18',
+        'light-on-primary-container': '#FFAE83',
+        'light-secondary': '#1B6D24',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A0F399',
+        'light-on-secondary-container': '#217128',
+        'light-tertiary': '#003A67',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00518D',
+        'light-on-tertiary-container': '#96C4FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FAFF',
+        'light-on-background': '#0C1D27',
+        'light-surface': '#F5FAFF',
+        'light-surface-dim': '#CBDCEA',
+        'light-surface-bright': '#F5FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF5FF',
+        'light-surface-container': '#DEF0FE',
+        'light-surface-container-high': '#D9EBF9',
+        'light-surface-container-highest': '#D3E5F3',
+        'light-on-surface': '#0C1D27',
+        'light-surface-variant': '#F6DED3',
+        'light-on-surface-variant': '#53433C',
+        'light-outline': '#86736A',
+        'light-outline-variant': '#D9C2B7',
+        'light-inverse-surface': '#22323D',
+        'light-inverse-on-surface': '#E4F3FF',
+        'light-inverse-primary': '#FFB68F',
+        'dark-primary': '#FFB68F',
+        'dark-on-primary': '#542100',
+        'dark-primary-container': '#7C3E18',
+        'dark-on-primary-container': '#FFAE83',
+        'dark-secondary': '#88D982',
+        'dark-on-secondary': '#003909',
+        'dark-secondary-container': '#005B14',
+        'dark-on-secondary-container': '#81D27C',
+        'dark-tertiary': '#A0C9FF',
+        'dark-on-tertiary': '#00325A',
+        'dark-tertiary-container': '#00518D',
+        'dark-on-tertiary-container': '#96C4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#04151F',
+        'dark-on-background': '#D3E5F3',
+        'dark-surface': '#04151F',
+        'dark-surface-dim': '#04151F',
+        'dark-surface-bright': '#2B3B46',
+        'dark-surface-container-lowest': '#011019',
+        'dark-surface-container-low': '#0C1D27',
+        'dark-surface-container': '#10212B',
+        'dark-surface-container-high': '#1B2C36',
+        'dark-surface-container-highest': '#263741',
+        'dark-on-surface': '#D3E5F3',
+        'dark-surface-variant': '#53433C',
+        'dark-on-surface-variant': '#D9C2B7',
+        'dark-outline': '#A18D83',
+        'dark-outline-variant': '#53433C',
+        'dark-inverse-surface': '#D3E5F3',
+        'dark-inverse-on-surface': '#22323D',
+        'dark-inverse-primary': '#8F4D26',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    canvas#gameCanvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .wood-plaque {
+      background: linear-gradient(180deg, #8F4D26 0%, #6A3210 100%);
+      box-shadow: inset 0 2px 0 rgba(255, 219, 170, 0.3), 0 4px 0 #251105;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Game HUD Header -->
+  <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-xs">
+    <div class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
+      <span class="material-symbols-outlined text-gold" aria-hidden="true">landscape</span>
+      <h1 id="stageHeaderTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-gold tracking-wide">
+        FASE 3-1 — A ÁGUIA DO PENHASCO
+      </h1>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-gutter-xs">
+      <!-- Hearts Pill -->
+      <div id="heartsContainer" role="status" aria-label="Vida de Noé" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-surface-container-lowest rounded-md border-2 border-light-primary-container shadow-md">
+        <span class="material-symbols-outlined text-light-error" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+        <span class="material-symbols-outlined text-light-error" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+        <span class="material-symbols-outlined text-light-error" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+      </div>
+
+      <!-- World Progress Badge -->
+      <div class="wood-plaque flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest tabular-nums">
+        <span class="material-symbols-outlined text-gold text-base" aria-hidden="true">pets</span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-primary">MUNDO 3</span>
+        <span id="worldProgressBadge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" data-design-text-token="label-sm" class="font-body text-label-sm px-gutter-sm py-gutter-xs bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-full">0/5</span>
+      </div>
+
+      <!-- Collectible Counters -->
+      <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs bg-dark-surface-container rounded-md border-2 border-light-primary-container tabular-nums">
+        <span id="animalTargetLabel" data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface">Águia</span>
+        <span id="grainsCount" data-design-text-token="label-sm" class="font-mono text-label-sm text-gold">Grãos 0/20</span>
+        <span id="scrollsCount" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-primary">Perg. 0/3</span>
+        <span id="leafCount" data-design-text-token="label-sm" class="font-mono text-label-sm text-dark-secondary">Folha 0/1</span>
+      </div>
+
+      <!-- HUD Buttons -->
+      <a href="../mapa-mundos/MapaDeMundos.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Mapa de Mundos" title="Mapa de Mundos" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-lg">map</span>
+      </a>
+      <a href="../mundo-3-mapas/MapasMundo3.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Mapas do Mundo 3" title="Mapas do Mundo 3" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-lg">menu_book</span>
+      </a>
+      <a href="../arca-hub/TelaDaArca.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Tela da Arca" title="Tela da Arca" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-lg">sailing</span>
+      </a>
+      <button id="btnSound" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar som" title="Som" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high">
+        <span id="soundIcon" class="material-symbols-outlined text-lg">volume_up</span>
+      </button>
+      <button id="btnHelp" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ajuda e Controles" title="Controles" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-lg">sports_esports</span>
+      </button>
+      <button id="btnRestart" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Reiniciar fase" title="Reiniciar" class="inline-flex items-center justify-center w-9 h-9 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-lg">refresh</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Stage Switcher Bar (3-1 a 3-5) -->
+  <nav aria-label="Fases do Mundo 3" class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-xs mb-gutter-xs">
+    <div id="stageSwitcher" class="flex flex-wrap items-center gap-gutter-xs"></div>
+    <span id="stageMechanicTag" data-design-text-token="label-sm" class="font-body text-label-sm px-gutter-sm py-gutter-xs bg-dark-surface-container text-gold border border-dark-outline-variant rounded-md">
+      Penhascos, corrente de vento e ponte suspensa
+    </span>
+  </nav>
+
+  <!-- Main 16:9 Game Canvas -->
+  <main class="w-full max-w-6xl flex flex-col items-center gap-gutter-xs flex-1 justify-center">
+    <div class="relative w-full aspect-video bg-dark-surface-container-lowest rounded-lg border-4 border-light-primary-container shadow-2xl overflow-hidden">
+      <canvas id="gameCanvas" width="960" height="540" class="w-full h-full block"></canvas>
+
+      <!-- Live Feedback Toast -->
+      <div id="gameToast" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 px-gutter-md py-gutter-xs bg-dark-surface-container/95 border-2 border-gold rounded-full shadow-lg">
+        <span id="toastText" data-design-text-token="label-sm" class="font-body text-label-sm text-gold">
+          FASE 3-1: Águia — Use E para acionar mecanismos e resgatar!
+        </span>
+      </div>
+
+      <!-- Victory / Stage Complete Overlay -->
+      <div id="victoryModal" hidden class="absolute inset-0 bg-dark-surface-container-lowest/85 flex items-center justify-center p-gutter-md">
+        <div data-component-id="modal-dialog" data-component-type="modal" class="wood-plaque max-w-md w-full rounded-lg border-4 border-dark-surface-container-lowest p-gutter-lg text-center text-light-on-primary shadow-2xl">
+          <span class="material-symbols-outlined text-gold text-headline-lg mb-gutter-xs" style="font-variation-settings: &#39;FILL&#39; 1;">emoji_events</span>
+          <h2 id="victoryTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-gold mb-gutter-xs">ANIMAL RESGATADO!</h2>
+          <p id="victoryDesc" data-design-text-token="body-md" class="font-body text-body-md mb-gutter-md">A Águia embarcou em segurança rumo à Arca!</p>
+          <div class="flex items-center justify-center gap-gutter-sm mb-gutter-md text-gold text-headline-md" id="victoryStars">★★★</div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <button id="btnVictoryNext" type="button" class="px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary border-2 border-gold rounded-md font-body text-label-lg">
+              Próxima Fase (3-2)
+            </button>
+            <a id="btnVictoryArk" href="../arca-hub/TelaDaArca.html" hidden class="px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary border-2 border-gold rounded-md font-body text-label-lg">
+              Ir para Tela da Arca
+            </a>
+            <button id="btnVictoryReplay" type="button" class="px-gutter-md py-gutter-xs bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md font-body text-label-lg">
+              Jogar Novamente
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Objective & Controls Bar -->
+    <section class="w-full bg-dark-surface-container border-2 border-light-primary-container rounded-md px-gutter-md py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm max-w-lg">
+        <span class="material-symbols-outlined text-gold" aria-hidden="true">explore</span>
+        <p id="stageObjective" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          <strong class="text-gold">Fase 3-1:</strong> Suba os penhascos, ative a ponte suspensa (E) e resgate a <strong class="text-gold">Águia</strong> no topo.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-end gap-gutter-xs">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button id="btnLeft" type="button" class="px-gutter-sm py-gutter-xs bg-dark-surface-container-high text-dark-on-surface border border-dark-outline rounded-md font-body text-label-sm">&lt;</button>
+          <button id="btnCrouch" type="button" class="px-gutter-sm py-gutter-xs bg-dark-surface-container-high text-dark-on-surface border border-dark-outline rounded-md font-body text-label-sm">v</button>
+          <button id="btnRight" type="button" class="px-gutter-sm py-gutter-xs bg-dark-surface-container-high text-dark-on-surface border border-dark-outline rounded-md font-body text-label-sm">&gt;</button>
+          <button id="btnStaff" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs bg-light-primary-container text-light-on-primary border border-gold rounded-md font-body text-label-sm">
+            <span class="material-symbols-outlined text-base">auto_fix_high</span> Cajado
+          </button>
+          <button id="btnStone" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs bg-dark-surface-container-high text-gold border border-gold rounded-md font-body text-label-sm">
+            <span class="material-symbols-outlined text-base">circle</span> Pedra
+          </button>
+          <button id="btnDash" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs bg-dark-surface-container-high text-dark-on-surface border border-dark-outline rounded-md font-body text-label-sm">
+            <span class="material-symbols-outlined text-base">shield</span> Esquiva
+          </button>
+          <button id="btnJump" type="button" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary border-2 border-gold rounded-md font-body text-label-sm">
+            <span class="material-symbols-outlined text-base">arrow_upward</span> Saltar
+          </button>
+        </div>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">
+          A/D Mover | Espaço Saltar | E Cajado | Q Pedra | Shift Esquiva | 1-5 Fases
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Help Modal -->
+  <dialog id="helpModal" class="bg-transparent p-0 backdrop:bg-dark-surface-container-lowest/80 max-w-md w-full">
+    <div data-component-id="modal-dialog" data-component-type="modal" class="wood-plaque rounded-lg border-4 border-dark-surface-container-lowest p-gutter-lg text-light-on-primary shadow-2xl">
+      <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-gold">MUNDO 3 — MONTANHAS</h2>
+        <button id="btnCloseHelp" type="button" aria-label="Fechar" class="w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <ul class="space-y-gutter-xs font-body text-body-md">
+        <li><strong class="text-gold">Mover:</strong> A / D ou Setas | <strong class="text-gold">Saltar:</strong> Espaço ou W</li>
+        <li><strong class="text-gold">Cajado (E):</strong> Empurra inimigos sem ferir, aciona pontes/totens e resgata o animal.</li>
+        <li><strong class="text-gold">Pedra (Q):</strong> Arremessa uma pedra não-letal para acionar alavancas altas ou afastar aves/predadores.</li>
+        <li><strong class="text-gold">Esquiva (Shift):</strong> Passo ágil para atravessar rajadas de vento e ataques.</li>
+      </ul>
+      <div class="mt-gutter-md flex justify-end">
+        <button id="btnOkHelp" type="button" class="px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary border-2 border-gold rounded-md font-body text-label-lg">Entendi</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="922487b0edf210a7===../../images/sprites/noah_atlas.png|||f1a7ecac4ca73c08===../../images/sprites/oponentes_mundo3_transparent.png|||7f84e0c145aceda8===../../images/sprites/noah_actions_transparent.png|||d156555dfad27cbb===../../images/sprites/collectibles_arca_transparent.png|||b44b48fa8e3f53c1===../../uploads/w3_f1_aguia-26fe0b.png|||999d5a419d284e1e===../../uploads/w3_f1_elemento_02-67ba3b.png|||7b70cbfeafabc8f5===../../uploads/w3_f1_elemento_03-4f4dec.png|||78dc01a3ac630782===../../uploads/w3_f1_elemento_04-3e49fc.png|||80cd47617cff7396===../../uploads/w3_f1_elemento_05-0a87ca.png|||b4769702b748ef8c===../../uploads/w3_f1_elemento_06-3b3828.png|||8152b992c499cf77===../../uploads/w3_f2_cabra_montes-c45ece.png|||9464223a5029c2dc===../../uploads/w3_f2_elemento_02-c46189.png|||440f8f4456b17023===../../uploads/w3_f2_elemento_03-1501c7.png|||a054de3981078a98===../../uploads/w3_f2_elemento_05-bd1a81.png|||9a11c0cbfa931e1d===../../uploads/w3_f2_elemento_06-1ab4df.png|||1e710f24daff22f4===../../uploads/w3_f3_carneiro-c7c882.png|||576e2ca0048eddaf===../../uploads/w3_f3_elemento_02-a91643.png|||2575b0a6f52ecd92===../../uploads/w3_f3_elemento_03-4ac4f3.png|||fa6d3025d926ff07===../../uploads/w3_f3_elemento_04-7f40e3.png|||d6897b771e18c83a===../../uploads/w3_f3_elemento_05-7fe4a9.png|||d6c3ef9555d47abb===../../uploads/w3_f3_elemento_06-b47941.png|||4a8cf92bcaefbedb===../../uploads/w3_f4_puma-02d154.png|||781ffc81d51c1a5a===../../uploads/w3_f4_elemento_02-22d108.png|||0b49fa88b18e77f1===../../uploads/w3_f4_elemento_03-0ca9b3.png|||9d0f49eedbb2f2f3===../../uploads/w3_f4_elemento_04-5c60a9.png|||5ce7a7146b9b9446===../../uploads/w3_f4_elemento_05-65b7ca.png|||bd206b9818ac3953===../../uploads/w3_f4_elemento_06-1c3e36.png|||f8333356e02fc891===../../uploads/w3_f5_condor-08edb2.png|||c15ba73bdd110191===../../uploads/w3_f5_elemento_02-adb6b5.png|||b7e26551f7927f72===../../uploads/w3_f5_elemento_03-b2c653.png|||f07226c243e07678===../../uploads/w3_f5_elemento_04-e7601e.png|||bb27915a080b8ca0===../../uploads/w3_f5_elemento_05-cbaca5.png|||36e70484118f35ce===../../uploads/w3_f5_elemento_06-186565.png">
+    (() => {
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      const W = canvas.width;
+      const H = canvas.height;
+      const WORLD_W = 2400;
+      const GROUND_Y = 468;
+
+      // Noah Sprite Atlas
+      const noahAtlas = new Image();
+      let noahReady = false;
+      noahAtlas.onload = () => { noahReady = true; };
+      noahAtlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBElq7VzunHdi3LbHE2qOZt8v5rRBmF4OuVYrJt10SmiwsNSZxDyy63VSw_8lU1-QNzoTyl8BlTbeANTnrhioxQAAN02HaQDXB1GwQwWHvPBa6ChzFAvOeOQ7Wp20PPX_EyzaBZ2Y4D2uvOjVRSHqX3aUDlrERswlJkMq9Rv_QY7HxkqPnUhmE7aiArB41z3pXZKklxIoBaSyNQD-iMUyI4YezGJcTHctumvXuO7NiClj5s-A';
+
+      const opSheet3 = new Image();
+      let opSheet3Ready = false;
+      opSheet3.onload = () => { opSheet3Ready = true; };
+      opSheet3.src = 'https://lh3.googleusercontent.com/aida/ALJJyrC0U68XwZDPrggvRDh7fnzOprTdqHq50Zh7sT0VaFwFj67wUWHPT1URe7ax3Ry84gwq_KBeK1lZKp2BYJvG2KYaFNTVhSFQLauojOJmp4cOwUHBMrm0uum9s8ntTaOc8T-RFauaU7hchQkBQLRSJYFxCZ3RDVwUXUH2CYC_6jy6rQ0yl_viQB8gHdt26v6PYI5lNBxVC5x2eroL2XfA_L-NcFJDu1z-0Sd6iLzVMIk_pxnnbvo1WL7x3Q15GrmB4lcDCejBUoo';
+      const OP_ATLAS_3 = {
+        morcego:{idle:{x:76,y:15,w:104,h:170},move:{x:289,y:30,w:188,h:155},attack:{x:527,y:61,w:226,h:122},stunned:{x:801,y:30,w:190,h:158}},
+        ave_territorial:{idle:{x:66,y:253,w:124,h:149},move:{x:301,y:231,w:163,h:148},attack:{x:555,y:217,w:168,h:186},stunned:{x:808,y:231,w:167,h:153}},
+        cobra:{idle:{x:60,y:456,w:135,h:128},move:{x:283,y:478,w:208,h:106},attack:{x:545,y:465,w:190,h:120},stunned:{x:821,y:429,w:135,h:156}},
+        abelhas:{idle:{x:48,y:635,w:165,h:148},move:{x:270,y:653,w:242,h:166},attack:{x:537,y:641,w:198,h:178},stunned:{x:808,y:631,w:172,h:155}},
+        chefe_aguia_gigante:{idle:{x:14,y:819,w:224,h:205},move:{x:258,y:819,w:254,h:193},attack:{x:536,y:819,w:213,h:201},stunned:{x:793,y:828,w:198,h:187}}
+      };
+      function drawOpSheet3(key, state, dx, dy, dw, dh, flipX = false) {
+        if (!opSheet3Ready) return false;
+        const entry = OP_ATLAS_3[key];
+        const b = entry && (entry[state] || entry.idle);
+        if (!b) return false;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        if (flipX) {
+          ctx.translate(Math.round(dx + dw), Math.round(dy));
+          ctx.scale(-1, 1);
+          ctx.drawImage(opSheet3, b.x, b.y, b.w, b.h, 0, 0, Math.round(dw), Math.round(dh));
+        } else {
+          ctx.drawImage(opSheet3, b.x, b.y, b.w, b.h, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
+        }
+        ctx.restore();
+        return true;
+      }
+
+      const noahActionsImg = new Image();
+      let noahActionsReady = false;
+      noahActionsImg.onload = () => { noahActionsReady = true; };
+      noahActionsImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBl_Hh4PBK9fu0lTTHkh38WtyFUK3RMjkrAUo4iIYyPvsZ6AAWambBukPSHZpGgAw1_cLkPM_bzS5_qtKox0tReGEStcEzPoQ4B1WhdyG4uOAC5_UM7dg7fmdHHWtbX6djvLLccheLeGJRiR6twWRl19TcjdeS7OesbGU9Thie-uOVhYeWu52dnjwGETlRnXHpiBKjQCbFGCG-JuOnfY-vE2l5zTfJeuYOK3gRgCXNA1vxJYEM7vZ3ZGDAOvcxvrMfwEg';
+      const NOAH_ACTION_FRAMES = {
+        staff: { x: 20,  y: 56, w: 272, h: 201 },
+        dash:  { x: 565, y: 64, w: 227, h: 193 }
+      };
+
+      const collectiblesImg = new Image();
+      let collectiblesReady = false;
+      collectiblesImg.onload = () => { collectiblesReady = true; };
+      collectiblesImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDeaDhBQrKYLONztCue3TZgBXAJH8lEFnSiKTp78nvCiE7_9JMwQYK_ipm-xUuXExwpvTbPsYubSkj176xvfN4sBxF2cWmZwqsAGiOnjuBxPFnS-F-HCs1HENnHffJAD__ux1KGvXeIOMj-ta4FxzoEAXse-qLRUPBa87v12fpv97SL0xQ1CwwaweSYE_7m3Hiee46v8jFtv2BbD1eL7LSwVxHXlvHSDbjKbPOhNX4s6wksQ34ngt0KBxVL5c7zodxkS2pilw9R';
+      const COLLECTIBLES_ATLAS = {
+        grain:  { x: 15,  y: 25, w: 221, h: 232 },
+        scroll: { x: 266, y: 25, w: 231, h: 232 },
+        leaf:   { x: 557, y: 51, w: 165, h: 201 }
+      };
+      function drawCollectible3(key, dx, dy, dw, dh) {
+        if (!collectiblesReady) return false;
+        const fr = COLLECTIBLES_ATLAS[key];
+        if (!fr) return false;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(collectiblesImg, fr.x, fr.y, fr.w, fr.h, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
+        ctx.restore();
+        return true;
+      }
+
+      // All 29 Mundo 3 Individual Sprites (uploads/w3_*)
+      const SPRITE_FILES = {
+        w3_f1_aguia:        'https://lh3.googleusercontent.com/aida/ALJJyrDY9VBt2-GNJlI4W0egASPFcyIphg2Ku3nG62erjtajtiYGcrEd56du1Dkyp7ngzVXFg6Hk1KPheV72aaFjynZP7mnRloQEFSSZ1kyda83UnU5DD0oEMbmKGQqQVsEMDH2p8H0hA2pKf8apGKF2Pdo4bEQoi58__wLMZpzmLxovOgRphPANi6BuV0ShU20fcNih8NRvpQMe69rE2rPcCwj9pQ3xrrctyCWylmxtlHk-pSF5dVRwJMQYc1Y',
+        w3_f1_elemento_02:  'https://lh3.googleusercontent.com/aida/ALJJyrB1HZ11Gjb5k0uoiPiHz3xelMlzTlWQH6A88HdLAUD8dDPkTLN6hTf6vx0hsJT4BWSroatiYz1IZbCGirLDj60B1kE4SYpIO561HEnUU4-XnwaXpketlngtF-k-98KTwYXPh826fQY5EBmtLq-RG_yzHX7n8NIx3BveKBYJ8kIIqSFBPWN1lrgsmu8mwcW3jvR48eV9I52kXwOQgk37X3RDwVuAsTGeejnfoSDTZxI3dg05p5fkFyPt9u4',
+        w3_f1_elemento_03:  'https://lh3.googleusercontent.com/aida/ALJJyrCy1T-d6CfBzoLyohdHctp3GcDRiv8994phvFK7NZ33X4IxaGNT8UHQMRUkuwiM46Nt91qEGn-nJDLIV7KsodgPo5BefXV7wHPOryOizKxQYImhUGr2FPKiXSnhuV43KI8Ol9GnqX0nUzb-kGz-4NAcrbulLjsoRUdLbNH2vaRo7tk4uNJwuwkWe9zncfgKL7COX-pBdiTBv1TlHBmePM1hvA0UT8jh2awDSqdFN36IXVmWVS_ZwKLhX8c',
+        w3_f1_elemento_04:  'https://lh3.googleusercontent.com/aida/ALJJyrBheUQHWX9S_wR6DPNAjAQowS45kDeadBEgAsFKgPmQ0xJ3rsZzoimucbZAnzMqzcP19rp_jR0HjjXILh9cZvyCg20o2xskATq2WnWRXlmCVwnd4QzpvJUfeaCB_CU7Go1GKy7CbQiW0KhgkwGBwMJLAlSptSynnDZE44kt7A1np-74h9fRkcCVcQFOca3dUmNAq7VO_tHyze7Kixe1FYIqbOXdmt6YdHb8enQJJlsTcWvEGqU921ZInHM',
+        w3_f1_elemento_05:  'https://lh3.googleusercontent.com/aida/ALJJyrD-VHRnnRe-vGuRhWgGTjcTAo4gp5j4ObjFsYQ2tZD6vv9gbOfI6wH_TnIL7wieMKIMuFVVVNPyFWsqgLSq4cG_2r8Vhhrdc2h0wug2oTA0sODEeeSSif2NHfsjcLNlQrm9rfTovoblIWpTTOi6iZZH_Nbps9kBSEo555LHcu3FR_YI__QE7sK0ZLMEwFKitllbzlr0r-PjOlFI1Rbg7l29v9F-ZPabuHTVsQH8W0NB9EQB_19CZZpOynQ',
+        w3_f1_elemento_06:  'https://lh3.googleusercontent.com/aida/ALJJyrCBQPIELf_nX_HDzONgp0xfYqQccGfLagLeR5tTO0HyPYiOdishFlfEuf420K9pdnPhFp0_-PA1L7nq_IYlmlLarZEuscJwNAo9DRiVfOeZWv2oM566oQEgs7rc0G3IBVfJNBZWal-W7m7p6D5HiDq2ZkpHSJ1JDXdIXGyiYKE6ZThWOoGhRUKL6mt7tnuinIpuTKIelagamtVl-FFSy3sEJ66QF7Mr0dbffBKond2cOEz-g8CKaBFTKQ',
+        w3_f2_cabra_montes: 'https://lh3.googleusercontent.com/aida/ALJJyrBEAs5eHzJoRpOFFPKzpFzJNfTcHkv6xqHvLJqq2wvN5KVIEB9T11Gt63pyMClYggI1UuoKYgMb4MO-qsl97wfLVv1f9Q7kZqp6UZcRJ5S1eSZZ_xBHAMTO9MaMBIZ5qptHSr8IYrhxxVj1vEI0T3l8DvKHx5nvrtGkDPfnBUOLfqO5dyCTb2b7nE4S2FMLt2lcPIWL7N-6EgOI7FEvoj8iP19a7HFMv2t6txAagwyz0VVcXlL8s4o1huU',
+        w3_f2_elemento_02:  'https://lh3.googleusercontent.com/aida/ALJJyrD1RNLpb4zgZNr8j8vMKkbM3SLuytuFPbE4ogq1NWSwAu8t-7TmW5E_zd_k5pFNSbtI3zShigKAqLo42jsujlAPH21UML_JwH3QBl1X7i04pNvpTTQGgyEU-xoV1ruMd18JwAHO2O90Uy8auDSzoQSufd5C-Kiwk5oi60t13Qu4xP1xZ6c9GMQ7-elfAVNHnhu1g1FxO0U3W7WkF52fTygeT9zpIjwsfbIFUCVfSWuZUEXaT9kc2SSvVFk',
+        w3_f2_elemento_03:  'https://lh3.googleusercontent.com/aida/ALJJyrAzVnwWYerujK_HL0Rr8RHhb8LKm-e222ZYglCy3kHF_wJlUq2f4D6MiDnaVDoVkagFDdwhLseVVvj0aZuBguwxvtP0flewOQ835AIKvYrbxdW738b8HwyjpIoJuRfZL9CQP6Q4AH_MsgvUWZ7JWjAit7ikaW-jFPR0n_hfIUTLzo4J3muUvJUXB884s-6Rdbmbn75jbunJIXrA79scA9plFyLb_pobZTa_CHHT6cuTIdIbTnFvoR7RpP4',
+        w3_f2_elemento_05:  'https://lh3.googleusercontent.com/aida/ALJJyrBqIuIfwRrEjEaJnTxlDyiaH-CGCA1e6rlFW-xvj2nFEff-iwWgkSluXPRJGH_jY4vM1MUcskLMcb_uVlnml2s_DB7P73pFQZLRtuGyoteebmKvTlGALWiGwBFfs7MH71t9vsRJ3ZXUQxmAlH8ieDzs74_7hBRfOP0UvbNeTl35ZkEku9ebbbr8kK1KFdDJEO9kDj7YIWQEQE4rPvn5g5hOVC3OUNYlns3qggt3lhrpLB8eipRw9e9wqw',
+        w3_f2_elemento_06:  'https://lh3.googleusercontent.com/aida/ALJJyrDDcHdbA4aLNtSY3t4B4otwhZmISZqgO6W3jXFmDK0DAu02WUYafBv-MHzZzqy-MqpSvnwRjYwWXNUwlgcZCbybSNfZ6Gy_1W5yPH7lKMyj3BwMD-OwuiflnRd32abiDSEOKfqf8nw2Dv8xHpLXR00SEaxHdOvtalyGQRqKFzaCEn9YXulYW6qwdGa_Rx7TU82Rng3r2YYQgn7qL-7xzYBbl3sku_qP_PAnQJQN0ttpFzydbDO5Hxr4Nw',
+        w3_f3_carneiro:     'https://lh3.googleusercontent.com/aida/ALJJyrBOG6dC4KH1dXezeJmMFOz4e0uePnSqjTlQA1T757waz9Vd7yI9rW8HLefOIf8tJYAdYuTeDr_GQLSvnz_BtaERMpaLBwvPnacC2XPqL1tFgRbXuRB0DKx4d4Wvb7mCuSUmySdgwZD_1-9v3KglXsWyaEGA3_XPybocKfsX9HkEkepeg9XWS6SNe9ddKM2UQHPOSUFs6DqCYqkGwrNDEYmEvgeixbh4G6Dizfh-nQoBnBxtRqmJOO4GmH0',
+        w3_f3_elemento_02:  'https://lh3.googleusercontent.com/aida/ALJJyrBDEm3WmjuH-GrfDodBGz_8ztfUDdbV3bly1-MDGa7UdG_ABtE2Fyj0Qz4Re0EfYA7HlZ0k1PXAQ0_Y_9Gtz1xbAw_pNLcFiDq3cZcPjaZiOmEzKoHF_w9-Q8YJHv99MVMO65Xfje5HvXSKtHsIePsQetmbAY06bbLsUX8TXBGsLwoFGG1_74vvdzJQaXzMthPsypnrQw7C0Up9QgJ7p4L5NU_blz68fBWXSW3q-H4RertfOBo-v_5gyt4',
+        w3_f3_elemento_03:  'https://lh3.googleusercontent.com/aida/ALJJyrCay3veYTgQOJCZnOZy_qP5T2yRPEBLh3NjlZcerlLcMd-YrXnww4hz-RDYEOz8crPJ7HdxNBMIchWbyrb8cJkhD0oD37GgrAXbkOY597Ff16AsPGXVDC8pB34f9gZUKsdDUOa44bQ_DNWKwiXcpoLhjk4Ywg_IwJdum3yVfpdprgHCp5kYrkKE6q0zt0mp5Z81fnkWuXRm4TuCu6JSt83VR0nowP1HaJD2yz0Q8kByzfL9TGzHhx-WAQ',
+        w3_f3_elemento_04:  'https://lh3.googleusercontent.com/aida/ALJJyrCmufL0K04lZMyMmJ6hkPw5w08xmqycupgo8N_bs276t7u3uiP3vpjq9AH8oXT5FT0uVCl-owHeQBria7hUKlVIK5_7lllesqt2MQEA1kQziojP4B7Qjvo3_biGK1FvU78FCwjR08qirs5nNoaJri9-U1MECai9IH57UMsaV064SgygZWg4cQcr7NjvN55TJP_Yf65KdwCoADvpmfku0gYM_uXhBRH3hSB3z3zl5AuGaLMTGzKKeofNmlc',
+        w3_f3_elemento_05:  'https://lh3.googleusercontent.com/aida/ALJJyrCelpNPNbVMDW1x26TRXlBqLMWH60nBSxq2L9GppwSgsEASkGagfamCwNrcRf-PQoVRw_fJwOOV6tOfnB6Ebjvkj57HStEn9K8Zt12ae69hclPWRxCrMEm0NhLvlXo7waWHHXXhy-av-DNHL_qR1vLet87hh473FbUyjTHUJ4DYY8G95ADgQEG5ifGt8UzlXj5q2V3HcfSznfRn_M-Qo7uMoY8jhaVSNJJS5Zx5egN37ABRTh9OxSdw_88',
+        w3_f3_elemento_06:  'https://lh3.googleusercontent.com/aida/ALJJyrBA5Cjf55Ed-fRRvbyRii86jJYD_1CU0O_XwehBzt3wy943H_xUdaF9l4YqwsT0Be_RYFb1KZAbKsj9AnYWJsvRufYw83Fj6JLfriL0qM9WBQ9iCjQhyihf4UIlLYJhpTJVxDEt5dXnAQGlsYcd66Kf1MQ_tgzNlZl0hVPhCI8a7ZbUr2l1fXHKX7xDmdYt-viW7jM6R941RVOEVX2gaP5FuCiafw64I0WWcs9gLOLO3XVTgdNgM5zJvw',
+        w3_f4_puma:         'https://lh3.googleusercontent.com/aida/ALJJyrBZN_1bB_oaBbBmxhk-oWcpaWtM3KpEIMfl5vZ3djX626vdlH1yBP4VZsbj6syMpTl1lwGaMgYQtAuf8nJRb5FgE-uf3qFUyfJT43NJAm6Z7hZ5wYYmnR-GJ459ihWwbASU8M4OEAso0yygz0Qc0EkVI9QjbIyrY7sYAAHemaG6frG0ea_UW4Za_gLrUS0J-vYpe6WhFh7jI7b8OMe9ZPSiqpawzPQeRk3OjlHpTyi35VeS4Tjg1Ajj2AU',
+        w3_f4_elemento_02:  'https://lh3.googleusercontent.com/aida/ALJJyrBNvCQ5O7yA61S7sL30Qlc431p8wwJODbvRXYe8LG_8fQSReNdQCQNFVpwEv26Y8UVBNI7FVSsTg6ZJeeAAy9crz_sFmAfVs6mXxHOuReEX2KUGKNbXrabTo5NY5yqS9GBld2eUjTGqLgpCGKztwntFUoGXk9NEoqV2GsHLeG1WeGA1j1WyVFHfVMl69ST0f2YOSqfuwAy43Rk48_SX6faUBWbdC_BZ2C1i1zM-x_Iki12eiN1YwJHnxg',
+        w3_f4_elemento_03:  'https://lh3.googleusercontent.com/aida/ALJJyrDZY4KVZ_a0OqEl6MHX8iw5crd9heY_2tFi89JX4nuUZrZbRS97Am_ZYnYV3X1zfcoHbx3yv79HSBNh5yqVpBA2oaQ73JwspMESkw8eKyJyZL9-BCTAh25TynG1yGix90HgYEYW-NdgOZkHeMSyGcOv_p7V54upbuDSRhvX-BYlL2E6Kkva7myx4B-PRQHsxV5fOgrHHjL_N34xI-nrfdPe4kQAlI9HnLooaah8-px3c5Ud5v26V7waGA',
+        w3_f4_elemento_04:  'https://lh3.googleusercontent.com/aida/ALJJyrDRGiJvgOaZb4_Yg0XskRHha33EuHPW1fzEkG4vD1Er2i-B0saH0tqwsAIFyrIYYpf6d7PKF3_z_0Z-oJpNNBLfeaooZ4sRcFMJcQYF3fp7Iebf3a3TcUqKctg7fDBXmsDWnj92aby4GpvstKqewPWd0M1IWU4GFY_3atgyLpaNdN2HGjTXUf41p2fRNwPySvgLHLI-sInbRLsKnaO4QmNzqd0PGzDLTZ7axE-oluqRwqIeZz8fIYFzmw',
+        w3_f4_elemento_05:  'https://lh3.googleusercontent.com/aida/ALJJyrCrXiG7PNd6Mo1mqIyXhh0dqsdwIBqp96CefX6gPK-HBOE8g5nzm2743XMqXPkIxdBZhpGHzcEMwuLum1qU1feSh7JOZfDawdrksHP4bCTvhYCywY7uH_SOmIGKDhmlmAK1WqcMJsTD2SrEvCDSLEdCTjsWiX9BBCgNn6AiccU139xtLSmu7AQGNuyHjri6tVQzTR0ywGxKr-yv_k0D5x76eN-MDevduK8xJEAei3U5Ci3p71GRMVF-Y_I',
+        w3_f4_elemento_06:  'https://lh3.googleusercontent.com/aida/ALJJyrDBlgmfyr4puD8xirgUylOrScQQIGSYg9EHe9gpH0hALA4u3_JHxgOb5AmnuqFqNo8uB3p5kSAX27GkB88Mtfx20mroG7LUAeL5gAAr0zh67N2y1KhkjrkoJE1C7vvrF3cU0al0b_iyERXkFFfbf3vp4TfTi8fUH964ZIJ0r1Il4hjfdnUhePvG_u0LCzsLDmTrxa5Wm-9RtCe2rc9-SrQZnYb-sEyU1F9aPNvyq--WtzvVkL2bNA_28bw',
+        w3_f5_condor:       'https://lh3.googleusercontent.com/aida/ALJJyrA6tZ8_9aHzDqBGuLX08XEmbASkgOJrSXah4FpFw_W2lOgrdvyoEWN_T8RaX93T16DMvKz71scjGiuDzYMvq2Fgh4SWDnaBFOdptoYMVnROlg2uun0Bim-OoyvdX1Tb3wDO9RZQjUJPhCOI2sY1AyVBmpKhI7Da7Skh5Lxgp63mGuBKkw4bm4wd5Kp9wnOhBEUuqUGmI0xdGWqqhD9ZWqqupgMf6R4V9xZJE4869m_1BFyNx5Ele_xmdAk',
+        w3_f5_elemento_02:  'https://lh3.googleusercontent.com/aida/ALJJyrB3oj5uyf0dEO7fqip6CEAT-y8Bj1vNi5YDNBIyX44gtTGxWDI3f2BdLo0H9jgMKN27FgqAftEDChes5k_tv9rVCE6ifjhN0XkILWlam1KV2EW3uxBRQecFgSf7S3eT-weS1njolOcPc-M243t0JItbRfTh12UNqi0eKEmEUIdh8cgUiuT0NarpRcyLbp8vRFLJzM36HiCHNm862PUKA5Po7aidVJwenJb-B36yn6JQWBsZXL-L8SdYTxI',
+        w3_f5_elemento_03:  'https://lh3.googleusercontent.com/aida/ALJJyrCnASpHu2I0bjljq-0-LhynTqpio_zDsVGRe7uIH6gaG8ue7HD8ih03sutvgYoMkGVD2T7UBLawBV16f7SwsKgTFdoGcbTaQaC5pNE2uQfHTgjlk8rT36WMr9_R0BBQ5JHYEOiZM2p1imCN7XnOjVnMoI4Wh7b8xGsU7nszZn9eK2xvI0pJpp4-1r8CYji6EpIoF4p6SVK5f8bbEe6b7UjHTl9KIEIekPVT8MD1ImpPAQY2p6vLoj4iiA',
+        w3_f5_elemento_04:  'https://lh3.googleusercontent.com/aida/ALJJyrCKEGgOJjujBntW1QkqwcKn6GnT5y1moqCUuGl4ezegmSd5iyjeLafQLR-rjSzz15fKIB-Qzcdgpq4w25yg7pHWrhAw2TXpp5w3TPw3ORZd55e7GfBnLsL0_-6MqIQavUGGjKtjA_MULqkQaLq2NBbDEjBb6sZPB2BVMjC4xsNFv_b6k1ScWPT9QgK8RenI5Pn4BApC_FYCl5ztEAXNGS8gxsf5RYEkpsPlzXGzpVDviLxGbgeYN93w7A',
+        w3_f5_elemento_05:  'https://lh3.googleusercontent.com/aida/ALJJyrAiPmahSK92Mr3bU9-_ojE0n1QsHkIw0RpHhqZijtK4tw7g98j_pkPPafJds_a8SNqARvpdi5GMNhldjjcDdbS3n7e6vg49g7roPM4d3b4d7luc_1rFzkIS9fOvq00VfAP-rz759yCn9p8Ko3d7FQzbadjH_QjqjZw1gdkko3A39diXwPGf1Q1eLPvsrCCoVhYUHEe9Vmck6AkEk83sbuYboV1nTfCh6hk6yFIkRhHqO4iiWFDjtwtRzJg',
+        w3_f5_elemento_06:  'https://lh3.googleusercontent.com/aida/ALJJyrDXJex_d71yPscXE_F1Mgg5oayvJNOidYjvR3-ZySRly4TgWTtFaBlAg6LoGaXRF_fRzoAGtueC7euvcfv3AMS7xtB0M3Hvf8qkxw67VRca7soSB3bkvBj5L-SVJwvaCjYWShe35d1gjuHG6VJyMXchg15Io8kkMoGjAtsEp3YCa-Xgq91RWbdzyOwOnSEjIy1nhdkFTfwbOq0OvVakAzgHHIro1WITuaYhv6-XQmW081TMgv4h_Re4IA'
+      };
+      const imgs = {};
+      Object.entries(SPRITE_FILES).forEach(([k, src]) => {
+        const im = new Image();
+        im.src = src;
+        imgs[k] = im;
+      });
+
+      const STAGES = [
+        {
+          code: '3-1', short: '3-1 · Águia',
+          title: 'FASE 3-1 — A ÁGUIA DO PENHASCO',
+          animalName: 'Águia',
+          animalSprite: 'w3_f1_aguia',
+          platSprite: 'w3_f1_elemento_04',
+          propSprite: 'w3_f1_elemento_03',
+          bridgeSprite: 'w3_f1_elemento_05',
+          enemySprite: 'w3_f1_elemento_02',
+          nestSprite: 'w3_f1_elemento_06',
+          mechanic: 'Penhascos, ponte suspensa e ninho no topo',
+          objective: 'Suba os penhascos, ative a ponte suspensa (E) e resgate a Águia no ninho alto.',
+          skyTop: '#0F2942', skyMid: '#2563EB', skyBot: '#BAE6FD',
+          mtnFar: '#1E3A5F', mtnNear: '#334155', groundCol: '#475569', groundTop: '#94A3B8',
+          pits: [{ x: 860, w: 180 }, { x: 1480, w: 160 }],
+          platforms: [
+            { x: 260, y: 390, w: 130, h: 28 },
+            { x: 480, y: 330, w: 130, h: 28 },
+            { x: 850, y: 395, w: 200, h: 26, isBridge: true, active: false },
+            { x: 1180, y: 340, w: 140, h: 28 },
+            { x: 1470, y: 380, w: 180, h: 28 },
+            { x: 1760, y: 310, w: 140, h: 28 },
+            { x: 1980, y: 250, w: 180, h: 30 }
+          ],
+          switches: [{ x: 760, y: GROUND_Y - 46, targetBridge: 2, active: false, label: 'Ponte Suspensa' }],
+          winds: [{ x: 1360, y: 240, w: 90, h: 228, dir: -1 }],
+          enemies: [
+            { x: 640, y: GROUND_Y - 48, minX: 540, maxX: 800, vx: 1.5, stun: 0 },
+            { x: 1230, y: 340 - 48, minX: 1180, maxX: 1300, vx: 1.2, stun: 0 }
+          ],
+          animalPos: { x: 2060, y: 250 - 58 },
+          props: [{ x: 180, y: GROUND_Y - 70 }, { x: 1120, y: GROUND_Y - 70 }, { x: 1920, y: GROUND_Y - 70 }]
+        },
+        {
+          code: '3-2', short: '3-2 · Cabra',
+          title: 'FASE 3-2 — A CABRA-MONTÊS E OS ABISMOS',
+          animalName: 'Cabra-montês',
+          animalSprite: 'w3_f2_cabra_montes',
+          platSprite: 'w3_f2_elemento_02',
+          propSprite: 'w3_f2_elemento_03',
+          bridgeSprite: 'w3_f2_elemento_02',
+          enemySprite: 'w3_f2_elemento_05',
+          nestSprite: 'w3_f2_elemento_06',
+          mechanic: 'Abismos profundos, pilares estreitos e salto duplo',
+          objective: 'Salte entre os pilares de rocha sobre os abismos e resgate a Cabra-montês.',
+          skyTop: '#1E1B4B', skyMid: '#4338CA', skyBot: '#C7D2FE',
+          mtnFar: '#312E81', mtnNear: '#475569', groundCol: '#3F3F46', groundTop: '#A1A1AA',
+          pits: [{ x: 520, w: 240 }, { x: 1080, w: 260 }, { x: 1620, w: 240 }],
+          platforms: [
+            { x: 340, y: 385, w: 120, h: 28 },
+            { x: 530, y: 350, w: 100, h: 26 },
+            { x: 670, y: 310, w: 100, h: 26 },
+            { x: 1090, y: 360, w: 110, h: 26 },
+            { x: 1240, y: 315, w: 110, h: 26 },
+            { x: 1640, y: 355, w: 110, h: 26 },
+            { x: 1790, y: 300, w: 110, h: 26 },
+            { x: 1990, y: 360, w: 180, h: 28 }
+          ],
+          switches: [],
+          winds: [{ x: 900, y: 210, w: 90, h: 258, dir: 1 }],
+          enemies: [
+            { x: 880, y: GROUND_Y - 48, minX: 790, maxX: 1040, vx: 1.8, stun: 0 },
+            { x: 1450, y: GROUND_Y - 48, minX: 1360, maxX: 1580, vx: 1.9, stun: 0 }
+          ],
+          animalPos: { x: 2070, y: 360 - 58 },
+          props: [{ x: 220, y: GROUND_Y - 70 }, { x: 960, y: GROUND_Y - 70 }, { x: 1480, y: GROUND_Y - 70 }]
+        },
+        {
+          code: '3-3', short: '3-3 · Carneiro',
+          title: 'FASE 3-3 — O CARNEIRO E OS VENTOS FORTES',
+          animalName: 'Carneiro',
+          animalSprite: 'w3_f3_carneiro',
+          platSprite: 'w3_f3_elemento_02',
+          propSprite: 'w3_f3_elemento_03',
+          bridgeSprite: 'w3_f3_elemento_04',
+          enemySprite: 'w3_f3_elemento_05',
+          nestSprite: 'w3_f3_elemento_06',
+          mechanic: 'Rajadas de vento alpino e totens quebra-vento',
+          objective: 'Use os totens de pedra (E) para bloquear o vento forte e alcançar o Carneiro.',
+          skyTop: '#0C4A6E', skyMid: '#0284C7', skyBot: '#E0F2FE',
+          mtnFar: '#1E3A8A', mtnNear: '#334155', groundCol: '#57534E', groundTop: '#D6D3D1',
+          pits: [{ x: 980, w: 180 }],
+          platforms: [
+            { x: 320, y: 385, w: 130, h: 28 },
+            { x: 560, y: 330, w: 130, h: 28 },
+            { x: 970, y: 390, w: 200, h: 26, isBridge: true, active: false },
+            { x: 1320, y: 345, w: 140, h: 28 },
+            { x: 1580, y: 290, w: 140, h: 28 },
+            { x: 1880, y: 350, w: 190, h: 28 }
+          ],
+          switches: [{ x: 880, y: GROUND_Y - 46, targetBridge: 2, active: false, label: 'Quebra-Vento' }],
+          winds: [
+            { x: 460, y: 220, w: 120, h: 248, dir: -1 },
+            { x: 1240, y: 220, w: 120, h: 248, dir: -1 },
+            { x: 1740, y: 220, w: 110, h: 248, dir: -1 }
+          ],
+          enemies: [
+            { x: 700, y: GROUND_Y - 48, minX: 600, maxX: 850, vx: 1.7, stun: 0 },
+            { x: 1500, y: GROUND_Y - 48, minX: 1380, maxX: 1700, vx: 2.0, stun: 0 }
+          ],
+          animalPos: { x: 1960, y: 350 - 58 },
+          props: [{ x: 200, y: GROUND_Y - 70 }, { x: 1220, y: GROUND_Y - 70 }]
+        },
+        {
+          code: '3-4', short: '3-4 · Puma',
+          title: 'FASE 3-4 — O PUMA DAS CAVERNAS',
+          animalName: 'Puma',
+          animalSprite: 'w3_f4_puma',
+          platSprite: 'w3_f4_elemento_02',
+          propSprite: 'w3_f4_elemento_03',
+          bridgeSprite: 'w3_f4_elemento_04',
+          enemySprite: 'w3_f4_elemento_05',
+          nestSprite: 'w3_f4_elemento_06',
+          mechanic: 'Cavernas de altitude e 2 cristais de passagem',
+          objective: 'Ative os 2 cristais da caverna (E ou Pedra Q) para abrir a ponte até o Puma.',
+          skyTop: '#0F172A', skyMid: '#1E293B', skyBot: '#475569',
+          mtnFar: '#1E1B4B', mtnNear: '#334155', groundCol: '#27272A', groundTop: '#71717A',
+          pits: [{ x: 1220, w: 220 }],
+          platforms: [
+            { x: 300, y: 380, w: 140, h: 28 },
+            { x: 520, y: 300, w: 140, h: 28 },
+            { x: 820, y: 360, w: 150, h: 28 },
+            { x: 1210, y: 390, w: 240, h: 26, isBridge: true, active: false },
+            { x: 1620, y: 330, w: 150, h: 28 },
+            { x: 1920, y: 270, w: 190, h: 30 }
+          ],
+          switches: [
+            { x: 560, y: 300 - 46, targetBridge: 3, active: false, label: 'Cristal Norte' },
+            { x: 1120, y: GROUND_Y - 46, targetBridge: 3, active: false, label: 'Cristal Sul' }
+          ],
+          winds: [],
+          enemies: [
+            { x: 440, y: GROUND_Y - 48, minX: 340, maxX: 680, vx: 2.0, stun: 0 },
+            { x: 960, y: GROUND_Y - 48, minX: 820, maxX: 1140, vx: 2.1, stun: 0 },
+            { x: 1740, y: GROUND_Y - 48, minX: 1540, maxX: 1880, vx: 2.2, stun: 0 }
+          ],
+          animalPos: { x: 2000, y: 270 - 58 },
+          props: [{ x: 190, y: GROUND_Y - 70 }, { x: 760, y: GROUND_Y - 70 }, { x: 1550, y: GROUND_Y - 70 }]
+        },
+        {
+          code: '3-5', short: '3-5 · Condor',
+          title: 'FASE 3-5 — O CONDOR E A ÁGUIA GIGANTE',
+          animalName: 'Condor',
+          animalSprite: 'w3_f5_condor',
+          platSprite: 'w3_f5_elemento_02',
+          propSprite: 'w3_f5_elemento_03',
+          bridgeSprite: 'w3_f5_elemento_04',
+          enemySprite: 'w3_f5_elemento_05',
+          nestSprite: 'w3_f5_elemento_06',
+          mechanic: 'Chefe: Águia Gigante — use cajado/pedra na barreira segura',
+          objective: 'Atravesse o pico final, acalme a Águia Gigante (3 toques de Cajado/Pedra) e resgate o Condor!',
+          skyTop: '#451A03', skyMid: '#B45309', skyBot: '#FDE68A',
+          mtnFar: '#78350F', mtnNear: '#451A03', groundCol: '#44403C', groundTop: '#A8A29E',
+          pits: [{ x: 740, w: 150 }],
+          platforms: [
+            { x: 280, y: 380, w: 130, h: 28 },
+            { x: 520, y: 325, w: 130, h: 28 },
+            { x: 730, y: 390, w: 170, h: 26 },
+            { x: 1120, y: 350, w: 140, h: 28 },
+            { x: 1480, y: 320, w: 140, h: 28 },
+            { x: 1960, y: 350, w: 180, h: 28 }
+          ],
+          switches: [],
+          winds: [{ x: 960, y: 210, w: 100, h: 258, dir: -1 }],
+          enemies: [
+            { x: 420, y: GROUND_Y - 48, minX: 320, maxX: 640, vx: 2.0, stun: 0 },
+            { x: 1300, y: GROUND_Y - 48, minX: 1120, maxX: 1440, vx: 2.2, stun: 0 }
+          ],
+          boss: { x: 1760, y: GROUND_Y - 96, minX: 1560, maxX: 1920, vx: 2.4, hp: 3, maxHp: 3, stun: 0, calmed: false },
+          animalPos: { x: 2050, y: 350 - 58 },
+          props: [{ x: 180, y: GROUND_Y - 70 }, { x: 1020, y: GROUND_Y - 70 }, { x: 2160, y: GROUND_Y - 70 }]
+        }
+      ];
+
+      let currentStageIdx = 0;
+      const completedStages = new Set();
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function playTone(freq, dur = 0.1, type = 'triangle') {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (e) {}
+      }
+
+      const keys = {};
+      let player, grains, scrolls, leaf, stones, particles, cameraX, tick, stageWon, hp, invuln;
+
+      function toast(msg) {
+        document.getElementById('toastText').textContent = msg;
+      }
+
+      function loadProgress() {
+        try {
+          const p = JSON.parse(localStorage.getItem('noe_progress') || '{}');
+          if (Array.isArray(p.completed)) {
+            p.completed.forEach(c => { if (c.startsWith('3-')) completedStages.add(c); });
+          }
+        } catch (e) {}
+      }
+
+      function saveProgress(code) {
+        completedStages.add(code);
+        try {
+          const p = JSON.parse(localStorage.getItem('noe_progress') || '{}');
+          const set = new Set(Array.isArray(p.completed) ? p.completed : []);
+          set.add(code);
+          p.completed = Array.from(set);
+          localStorage.setItem('noe_progress', JSON.stringify(p));
+        } catch (e) {}
+      }
+
+      function initStage(idx) {
+        currentStageIdx = idx;
+        const st = STAGES[idx];
+        st.switches.forEach(sw => { sw.active = false; });
+        st.platforms.forEach(pl => { if (pl.isBridge) pl.active = false; });
+        st.enemies.forEach(en => { en.stun = 0; });
+        if (st.boss) { st.boss.hp = st.boss.maxHp; st.boss.calmed = false; st.boss.stun = 0; }
+
+        player = { x: 80, y: GROUND_Y - 64, vx: 0, vy: 0, w: 42, h: 60, onGround: false, dir: 1, crouch: false, staffTimer: 0, dashTimer: 0, anim: 0 };
+        hp = 3;
+        invuln = 0;
+        stageWon = false;
+        cameraX = 0;
+        tick = 0;
+        stones = [];
+        particles = [];
+
+        grains = [];
+        for (let i = 0; i < 20; i++) {
+          grains.push({ x: 180 + i * 95, y: (i % 3 === 0 ? 310 : GROUND_Y - 36), got: false });
+        }
+        scrolls = [
+          { x: 520, y: 260, got: false },
+          { x: 1220, y: 270, got: false },
+          { x: 1800, y: 240, got: false }
+        ];
+        leaf = { x: 1620, y: 230, got: false };
+
+        document.getElementById('stageHeaderTitle').textContent = st.title;
+        document.getElementById('animalTargetLabel').textContent = st.animalName;
+        document.getElementById('stageMechanicTag').textContent = st.mechanic;
+        document.getElementById('stageObjective').innerHTML = `<strong class="text-gold">Fase ${st.code}:</strong> ${st.objective}`;
+        document.getElementById('victoryModal').hidden = true;
+        toast(`FASE ${st.code}: ${st.animalName} — Use E para acionar mecanismos e resgatar!`);
+        syncHUD();
+        renderSwitcher();
+      }
+
+      function renderSwitcher() {
+        const sw = document.getElementById('stageSwitcher');
+        sw.innerHTML = '';
+        STAGES.forEach((st, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = i === currentStageIdx;
+          const done = completedStages.has(st.code);
+          btn.className = `px-gutter-sm py-gutter-xs rounded-full font-body text-label-sm border transition-colors ${
+            active ? 'bg-dark-surface-container-high text-gold border-gold' : 'bg-dark-surface-container text-dark-on-surface-variant border-dark-outline-variant hover:border-gold'
+          }`;
+          btn.textContent = done ? `${st.short} ✓` : st.short;
+          btn.addEventListener('click', () => initStage(i));
+          sw.appendChild(btn);
+        });
+      }
+
+      function syncHUD() {
+        const hc = document.getElementById('heartsContainer');
+        hc.innerHTML = '';
+        for (let i = 0; i < 3; i++) {
+          const sp = document.createElement('span');
+          sp.className = `material-symbols-outlined ${i < hp ? 'text-light-error' : 'text-dark-outline-variant'}`;
+          sp.style.fontVariationSettings = "'FILL' 1";
+          sp.textContent = 'favorite';
+          hc.appendChild(sp);
+        }
+        document.getElementById('worldProgressBadge').textContent = `${completedStages.size}/5`;
+        document.getElementById('grainsCount').textContent = `Grãos ${grains.filter(g => g.got).length}/20`;
+        document.getElementById('scrollsCount').textContent = `Perg. ${scrolls.filter(s => s.got).length}/3`;
+        document.getElementById('leafCount').textContent = `Folha ${leaf.got ? 1 : 0}/1`;
+      }
+
+      function spawnBurst(x, y, col) {
+        for (let i = 0; i < 8; i++) {
+          particles.push({ x, y, vx: (Math.random() - 0.5) * 4, vy: -Math.random() * 4 - 1, life: 24, col });
+        }
+      }
+
+      function useStaff() {
+        if (stageWon) return;
+        player.staffTimer = 14;
+        playTone(480, 0.08);
+        const st = STAGES[currentStageIdx];
+        const reachX = player.x + (player.dir > 0 ? player.w : -44);
+
+        st.switches.forEach(sw => {
+          if (!sw.active && Math.abs(player.x - sw.x) < 64 && Math.abs(player.y - sw.y) < 70) {
+            sw.active = true;
+            playTone(760, 0.14);
+            spawnBurst(sw.x + 16, sw.y, '#FCD34D');
+            const allForTarget = st.switches.filter(s => s.targetBridge === sw.targetBridge).every(s => s.active);
+            if (allForTarget) {
+              st.platforms[sw.targetBridge].active = true;
+              toast(`${sw.label} ativado! Passagem liberada!`);
+            } else {
+              toast(`${sw.label} ativado! Falta mais um cristal.`);
+            }
+          }
+        });
+
+        st.enemies.forEach(en => {
+          if (Math.abs(reachX - en.x) < 62 && Math.abs(player.y - en.y) < 64) {
+            en.stun = 90;
+            en.x += player.dir * 32;
+            playTone(320, 0.1);
+            spawnBurst(en.x + 20, en.y + 20, '#93C5FD');
+          }
+        });
+
+        if (st.boss && !st.boss.calmed) {
+          if (Math.abs(reachX - st.boss.x) < 88 && Math.abs(player.y - st.boss.y) < 90) {
+            hitBoss();
+          }
+        }
+
+        if (Math.abs(player.x - st.animalPos.x) < 78 && Math.abs(player.y - st.animalPos.y) < 78) {
+          if (st.boss && !st.boss.calmed) {
+            toast('Acalme a Águia Gigante primeiro com o Cajado (E) ou Pedra (Q)!');
+          } else {
+            winStage();
+          }
+        }
+      }
+
+      function throwStone() {
+        if (stageWon) return;
+        playTone(620, 0.07);
+        stones.push({ x: player.x + 20, y: player.y + 24, vx: player.dir * 8.5, vy: -2.5, life: 70 });
+      }
+
+      function hitBoss() {
+        const st = STAGES[currentStageIdx];
+        if (!st.boss || st.boss.calmed || st.boss.stun > 0) return;
+        st.boss.hp--;
+        st.boss.stun = 45;
+        playTone(540, 0.15);
+        spawnBurst(st.boss.x + 40, st.boss.y + 30, '#FCD34D');
+        if (st.boss.hp <= 0) {
+          st.boss.calmed = true;
+          toast('Águia Gigante acalmada! Resgate o Condor!');
+        } else {
+          toast(`Águia Gigante recuou! (${st.boss.hp} restante${st.boss.hp > 1 ? 's' : ''})`);
+        }
+      }
+
+      function winStage() {
+        stageWon = true;
+        const st = STAGES[currentStageIdx];
+        saveProgress(st.code);
+        syncHUD();
+        renderSwitcher();
+        playTone(880, 0.2);
+        const stars = 1 + (grains.filter(g => g.got).length >= 10 ? 1 : 0) + (leaf.got ? 1 : 0);
+        document.getElementById('victoryTitle').textContent = `${st.animalName.toUpperCase()} RESGATADO!`;
+        document.getElementById('victoryDesc').textContent = `Fase ${st.code} concluída! O ${st.animalName} seguiu em segurança para a Arca.`;
+        document.getElementById('victoryStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+        const nextBtn = document.getElementById('btnVictoryNext');
+        const arkBtn = document.getElementById('btnVictoryArk');
+        if (currentStageIdx < STAGES.length - 1) {
+          nextBtn.textContent = `Próxima Fase (${STAGES[currentStageIdx + 1].code})`;
+          nextBtn.hidden = false;
+          arkBtn.hidden = true;
+        } else {
+          nextBtn.hidden = true;
+          arkBtn.hidden = false;
+        }
+        document.getElementById('victoryModal').hidden = false;
+      }
+
+      function hurtPlayer() {
+        if (invuln > 0 || player.dashTimer > 0 || stageWon) return;
+        hp--;
+        invuln = 60;
+        playTone(180, 0.2, 'sawtooth');
+        syncHUD();
+        if (hp <= 0) {
+          toast('Noé perdeu a energia! Reiniciando fase...');
+          setTimeout(() => initStage(currentStageIdx), 600);
+        }
+      }
+
+      function update() {
+        tick++;
+        const st = STAGES[currentStageIdx];
+        if (stageWon) return;
+
+        if (invuln > 0) invuln--;
+        if (player.staffTimer > 0) player.staffTimer--;
+        if (player.dashTimer > 0) player.dashTimer--;
+
+        const moveSpeed = player.dashTimer > 0 ? 7.2 : (player.crouch ? 2.0 : 4.2);
+        if (keys['ArrowLeft'] || keys['KeyA']) { player.vx = -moveSpeed; player.dir = -1; }
+        else if (keys['ArrowRight'] || keys['KeyD']) { player.vx = moveSpeed; player.dir = 1; }
+        else { player.vx *= 0.72; }
+
+        // Wind zones
+        st.winds.forEach(wz => {
+          if (player.x + player.w > wz.x && player.x < wz.x + wz.w && player.y + player.h > wz.y && player.dashTimer <= 0) {
+            player.vx += wz.dir * 1.4;
+          }
+        });
+
+        player.crouch = !!(keys['ArrowDown'] || keys['KeyS']);
+        player.vy += 0.58;
+        player.x = Math.max(10, Math.min(WORLD_W - player.w - 10, player.x + player.vx));
+        player.y += player.vy;
+
+        // Ground + Pits collision
+        player.onGround = false;
+        const overPit = st.pits.some(p => player.x + player.w * 0.5 > p.x && player.x + player.w * 0.5 < p.x + p.w);
+        if (!overPit && player.y + player.h >= GROUND_Y && player.vy >= 0) {
+          player.y = GROUND_Y - player.h;
+          player.vy = 0;
+          player.onGround = true;
+        }
+
+        // Platforms collision
+        st.platforms.forEach(pl => {
+          if (pl.isBridge && !pl.active) return;
+          if (player.vy >= 0 &&
+              player.x + player.w - 6 > pl.x && player.x + 6 < pl.x + pl.w &&
+              player.y + player.h >= pl.y && player.y + player.h <= pl.y + 18) {
+            player.y = pl.y - player.h;
+            player.vy = 0;
+            player.onGround = true;
+          }
+        });
+
+        // Pit fall recovery
+        if (player.y > H + 40) {
+          hurtPlayer();
+          player.x = Math.max(60, player.x - 140);
+          player.y = 220;
+          player.vy = 0;
+        }
+
+        // Stones
+        stones.forEach(s => {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.22;
+          s.life--;
+          st.switches.forEach(sw => {
+            if (!sw.active && Math.abs(s.x - sw.x) < 36 && Math.abs(s.y - sw.y) < 36) {
+              sw.active = true;
+              s.life = 0;
+              const allForTarget = st.switches.filter(x => x.targetBridge === sw.targetBridge).every(x => x.active);
+              if (allForTarget) st.platforms[sw.targetBridge].active = true;
+              toast(`${sw.label} ativado com pedra!`);
+            }
+          });
+          st.enemies.forEach(en => {
+            if (Math.abs(s.x - (en.x + 20)) < 32 && Math.abs(s.y - (en.y + 20)) < 32) {
+              en.stun = 90;
+              s.life = 0;
+              spawnBurst(en.x + 20, en.y + 20, '#93C5FD');
+            }
+          });
+          if (st.boss && !st.boss.calmed && Math.abs(s.x - (st.boss.x + 42)) < 48 && Math.abs(s.y - (st.boss.y + 42)) < 48) {
+            s.life = 0;
+            hitBoss();
+          }
+        });
+        stones = stones.filter(s => s.life > 0);
+
+        // Enemies
+        st.enemies.forEach(en => {
+          if (en.stun > 0) { en.stun--; return; }
+          en.x += en.vx;
+          if (en.x <= en.minX || en.x >= en.maxX) en.vx *= -1;
+          if (Math.abs(player.x - en.x) < 34 && Math.abs(player.y - en.y) < 42) hurtPlayer();
+        });
+
+        // Boss
+        if (st.boss && !st.boss.calmed) {
+          if (st.boss.stun > 0) st.boss.stun--;
+          else {
+            st.boss.x += st.boss.vx;
+            if (st.boss.x <= st.boss.minX || st.boss.x >= st.boss.maxX) st.boss.vx *= -1;
+            if (Math.abs(player.x - st.boss.x) < 54 && Math.abs(player.y - st.boss.y) < 64) hurtPlayer();
+          }
+        }
+
+        // Collectibles
+        grains.forEach(g => {
+          if (!g.got && Math.abs(player.x + 20 - g.x) < 28 && Math.abs(player.y + 30 - g.y) < 32) {
+            g.got = true; playTone(740, 0.06); syncHUD();
+          }
+        });
+        scrolls.forEach(sc => {
+          if (!sc.got && Math.abs(player.x + 20 - sc.x) < 30 && Math.abs(player.y + 30 - sc.y) < 36) {
+            sc.got = true; playTone(880, 0.12); syncHUD();
+          }
+        });
+        if (!leaf.got && Math.abs(player.x + 20 - leaf.x) < 32 && Math.abs(player.y + 30 - leaf.y) < 36) {
+          leaf.got = true; playTone(980, 0.16); syncHUD();
+        }
+
+        // Rescue on touch if no boss blocking
+        if (Math.abs(player.x - st.animalPos.x) < 46 && Math.abs(player.y - st.animalPos.y) < 50) {
+          if (!st.boss || st.boss.calmed) winStage();
+        }
+
+        particles.forEach(p => { p.x += p.vx; p.y += p.vy; p.life--; });
+        particles = particles.filter(p => p.life > 0);
+
+        cameraX = Math.max(0, Math.min(WORLD_W - W, player.x - W * 0.35));
+      }
+
+      function draw() {
+        const st = STAGES[currentStageIdx];
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, st.skyTop);
+        sky.addColorStop(0.6, st.skyMid);
+        sky.addColorStop(1, st.skyBot);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // Far parallax mountains
+        ctx.fillStyle = st.mtnFar;
+        for (let i = -1; i < 6; i++) {
+          const mx = i * 280 - (cameraX * 0.25) % 280;
+          ctx.beginPath();
+          ctx.moveTo(mx, GROUND_Y);
+          ctx.lineTo(mx + 140, 140);
+          ctx.lineTo(mx + 280, GROUND_Y);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Near parallax peaks
+        ctx.fillStyle = st.mtnNear;
+        for (let i = -1; i < 7; i++) {
+          const mx = i * 220 - (cameraX * 0.5) % 220;
+          ctx.beginPath();
+          ctx.moveTo(mx, GROUND_Y);
+          ctx.lineTo(mx + 110, 210);
+          ctx.lineTo(mx + 220, GROUND_Y);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        ctx.save();
+        ctx.translate(-Math.round(cameraX), 0);
+
+        // Ground & pits
+        ctx.fillStyle = st.groundCol;
+        ctx.fillRect(0, GROUND_Y, WORLD_W, H - GROUND_Y);
+        ctx.fillStyle = st.groundTop;
+        ctx.fillRect(0, GROUND_Y, WORLD_W, 10);
+        st.pits.forEach(p => {
+          ctx.fillStyle = '#090D16';
+          ctx.fillRect(p.x, GROUND_Y, p.w, H - GROUND_Y);
+        });
+
+        // Props
+        st.props.forEach(pr => {
+          const im = imgs[st.propSprite];
+          if (im && im.complete && im.naturalWidth > 0) ctx.drawImage(im, pr.x, pr.y, 70, 70);
+        });
+
+        // Winds
+        st.winds.forEach(wz => {
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.14)';
+          ctx.fillRect(wz.x, wz.y, wz.w, wz.h);
+          for (let y = wz.y + 20; y < wz.y + wz.h; y += 36) {
+            const ox = ((tick * 4 * wz.dir) % wz.w + wz.w) % wz.w;
+            ctx.fillStyle = 'rgba(255,255,255,0.45)';
+            ctx.fillRect(wz.x + ox, y, 22, 3);
+          }
+        });
+
+        // Platforms & Bridges
+        st.platforms.forEach(pl => {
+          if (pl.isBridge && !pl.active) {
+            ctx.strokeStyle = 'rgba(252,211,77,0.45)';
+            ctx.setLineDash([6, 6]);
+            ctx.strokeRect(pl.x, pl.y, pl.w, pl.h);
+            ctx.setLineDash([]);
+            return;
+          }
+          const im = imgs[pl.isBridge ? st.bridgeSprite : st.platSprite];
+          if (im && im.complete && im.naturalWidth > 0) ctx.drawImage(im, pl.x, pl.y - 6, pl.w, pl.h + 12);
+          else { ctx.fillStyle = '#64748B'; ctx.fillRect(pl.x, pl.y, pl.w, pl.h); }
+        });
+
+        // Switches
+        st.switches.forEach(sw => {
+          ctx.fillStyle = sw.active ? '#22C55E' : '#F59E0B';
+          ctx.fillRect(sw.x, sw.y, 26, 46);
+          ctx.fillStyle = '#FCD34D';
+          ctx.fillRect(sw.x + 6, sw.y + 6, 14, 14);
+        });
+
+        // Collectibles
+        grains.forEach(g => {
+          if (g.got) return;
+          if (!drawCollectible3('grain', g.x - 10, g.y - 10, 20, 20)) {
+            ctx.fillStyle = '#FCD34D';
+            ctx.fillRect(g.x - 5, g.y - 5, 10, 10);
+          }
+        });
+        scrolls.forEach(sc => {
+          if (sc.got) return;
+          if (!drawCollectible3('scroll', sc.x - 12, sc.y - 12, 24, 24)) {
+            ctx.fillStyle = '#FEF3C7';
+            ctx.fillRect(sc.x - 8, sc.y - 10, 16, 20);
+            ctx.fillStyle = '#B45309';
+            ctx.fillRect(sc.x - 10, sc.y - 10, 20, 4);
+          }
+        });
+        if (!leaf.got) {
+          if (!drawCollectible3('leaf', leaf.x - 12, leaf.y - 12, 24, 26)) {
+            ctx.fillStyle = '#4ADE80';
+            ctx.fillRect(leaf.x - 9, leaf.y - 9, 18, 18);
+          }
+        }
+
+        // Animal Target + Nest
+        const nestIm = imgs[st.nestSprite];
+        if (nestIm && nestIm.complete && nestIm.naturalWidth > 0) {
+          ctx.drawImage(nestIm, st.animalPos.x - 12, st.animalPos.y + 18, 72, 46);
+        }
+        const anIm = imgs[st.animalSprite];
+        const bob = Math.sin(tick * 0.08) * 3;
+        if (anIm && anIm.complete && anIm.naturalWidth > 0) {
+          ctx.drawImage(anIm, st.animalPos.x, st.animalPos.y + bob, 60, 56);
+        }
+
+        // Enemies
+        const m3OpKey = st.code === '3-1' ? 'ave_territorial' : st.code === '3-2' ? 'morcego' : st.code === '3-3' ? 'cobra' : st.code === '3-4' ? 'abelhas' : 'morcego';
+        st.enemies.forEach(en => {
+          const im = imgs[st.enemySprite];
+          const enState = en.stun > 0 ? 'stunned' : (Math.floor(tick * 0.14) % 2 === 0 ? 'idle' : 'move');
+          ctx.save();
+          if (en.stun > 0) ctx.globalAlpha = 0.72;
+          if (!drawOpSheet3(m3OpKey, enState, en.x, en.y, 54, 48, en.vx < 0)) {
+            if (im && im.complete && im.naturalWidth > 0) ctx.drawImage(im, en.x, en.y, 52, 48);
+          }
+          ctx.restore();
+        });
+
+        // Boss
+        if (st.boss) {
+          const b = st.boss;
+          const im = imgs[st.enemySprite];
+          const bState = b.calmed || b.stun > 0 ? 'stunned' : (Math.abs(b.vx) > 2.2 ? 'attack' : (Math.floor(tick * 0.16) % 2 === 0 ? 'idle' : 'move'));
+          ctx.save();
+          if (b.calmed) ctx.globalAlpha = 0.6;
+          if (!drawOpSheet3('chefe_aguia_gigante', bState, b.x, b.y, 100, 92, b.vx < 0)) {
+            if (im && im.complete && im.naturalWidth > 0) ctx.drawImage(im, b.x, b.y, 96, 92);
+          }
+          ctx.restore();
+          if (!b.calmed) {
+            ctx.fillStyle = '#1E293B';
+            ctx.fillRect(b.x + 12, b.y - 14, 72, 8);
+            ctx.fillStyle = '#EF4444';
+            ctx.fillRect(b.x + 12, b.y - 14, (72 * b.hp) / b.maxHp, 8);
+          }
+        }
+
+        // Stones
+        stones.forEach(s => {
+          ctx.fillStyle = '#E2E8F0';
+          ctx.fillRect(s.x - 5, s.y - 5, 10, 10);
+        });
+
+        // Noah
+        if ((noahReady || noahActionsReady) && (invuln % 6 < 3)) {
+          if (noahActionsReady && (player.staffTimer > 0 || player.dashTimer > 0)) {
+            const fr = player.staffTimer > 0 ? NOAH_ACTION_FRAMES.staff : NOAH_ACTION_FRAMES.dash;
+            const dh = 64;
+            const dw = Math.round((fr.w / fr.h) * dh);
+            ctx.save();
+            ctx.imageSmoothingEnabled = false;
+            ctx.translate(player.x + player.w / 2, player.y + player.h / 2);
+            ctx.scale(player.dir, 1);
+            ctx.drawImage(noahActionsImg, fr.x, fr.y, fr.w, fr.h, -dw / 2, -32, dw, dh);
+            ctx.restore();
+          } else {
+            const frame = Math.abs(player.vx) > 0.4 ? (Math.floor(tick * 0.2) % 4) : 8;
+            const sx = (frame % 8) * 72;
+            const sy = Math.floor(frame / 8) * 72;
+            ctx.save();
+            ctx.translate(player.x + player.w / 2, player.y + player.h / 2);
+            ctx.scale(player.dir, 1);
+            ctx.drawImage(noahAtlas, sx, sy, 72, 72, -32, -34, 64, 64);
+            ctx.restore();
+          }
+        }
+
+        // Particles
+        particles.forEach(p => {
+          ctx.fillStyle = p.col;
+          ctx.fillRect(p.x, p.y, 5, 5);
+        });
+
+        ctx.restore();
+      }
+
+      function loop() {
+        update();
+        draw();
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('keydown', e => {
+        keys[e.code] = true;
+        if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+          e.preventDefault();
+          if (player.onGround) { player.vy = -12.6; playTone(520, 0.08); }
+        }
+        if (e.code === 'KeyE') useStaff();
+        if (e.code === 'KeyQ') throwStone();
+        if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') { player.dashTimer = 14; playTone(400, 0.06); }
+        if (e.code >= 'Digit1' && e.code <= 'Digit5') initStage(Number(e.code.replace('Digit', '')) - 1);
+      });
+      window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+      // Touch / Button bindings
+      const bindHold = (id, code) => {
+        const el = document.getElementById(id);
+        el.addEventListener('mousedown', () => keys[code] = true);
+        el.addEventListener('mouseup', () => keys[code] = false);
+        el.addEventListener('mouseleave', () => keys[code] = false);
+        el.addEventListener('touchstart', e => { e.preventDefault(); keys[code] = true; });
+        el.addEventListener('touchend', () => keys[code] = false);
+      };
+      bindHold('btnLeft', 'ArrowLeft');
+      bindHold('btnRight', 'ArrowRight');
+      bindHold('btnCrouch', 'ArrowDown');
+      document.getElementById('btnJump').addEventListener('click', () => { if (player.onGround) { player.vy = -12.6; playTone(520, 0.08); } });
+      document.getElementById('btnStaff').addEventListener('click', useStaff);
+      document.getElementById('btnStone').addEventListener('click', throwStone);
+      document.getElementById('btnDash').addEventListener('click', () => { player.dashTimer = 14; });
+      document.getElementById('btnRestart').addEventListener('click', () => initStage(currentStageIdx));
+      document.getElementById('btnSound').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('soundIcon').textContent = soundEnabled ? 'volume_up' : 'volume_off';
+      });
+      const helpModal = document.getElementById('helpModal');
+      document.getElementById('btnHelp').addEventListener('click', () => helpModal.showModal());
+      document.getElementById('btnCloseHelp').addEventListener('click', () => helpModal.close());
+      document.getElementById('btnOkHelp').addEventListener('click', () => helpModal.close());
+
+      document.getElementById('btnVictoryNext').addEventListener('click', () => {
+        if (currentStageIdx < STAGES.length - 1) initStage(currentStageIdx + 1);
+      });
+      document.getElementById('btnVictoryReplay').addEventListener('click', () => initStage(currentStageIdx));
+
+      loadProgress();
+      initStage(0);
+      requestAnimationFrame(loop);
+    })();
+  </script>
+
+</body></html>

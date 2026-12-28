@@ -1,0 +1,842 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noé: A Grande Missão — Mapas do Mundo 3 (3-1 a 3-5)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'gold': '#FCD34D',
+        'light-primary': '#5F2803',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3E18',
+        'light-on-primary-container': '#FFAE83',
+        'light-secondary': '#1B6D24',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A0F399',
+        'light-on-secondary-container': '#217128',
+        'light-tertiary': '#003A67',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00518D',
+        'light-on-tertiary-container': '#96C4FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FAFF',
+        'light-on-background': '#0C1D27',
+        'light-surface': '#F5FAFF',
+        'light-surface-dim': '#CBDCEA',
+        'light-surface-bright': '#F5FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF5FF',
+        'light-surface-container': '#DEF0FE',
+        'light-surface-container-high': '#D9EBF9',
+        'light-surface-container-highest': '#D3E5F3',
+        'light-on-surface': '#0C1D27',
+        'light-surface-variant': '#F6DED3',
+        'light-on-surface-variant': '#53433C',
+        'light-outline': '#86736A',
+        'light-outline-variant': '#D9C2B7',
+        'light-inverse-surface': '#22323D',
+        'light-inverse-on-surface': '#E4F3FF',
+        'light-inverse-primary': '#FFB68F',
+        'dark-primary': '#FFB68F',
+        'dark-on-primary': '#542100',
+        'dark-primary-container': '#7C3E18',
+        'dark-on-primary-container': '#FFAE83',
+        'dark-secondary': '#88D982',
+        'dark-on-secondary': '#003909',
+        'dark-secondary-container': '#005B14',
+        'dark-on-secondary-container': '#81D27C',
+        'dark-tertiary': '#A0C9FF',
+        'dark-on-tertiary': '#00325A',
+        'dark-tertiary-container': '#00518D',
+        'dark-on-tertiary-container': '#96C4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#04151F',
+        'dark-on-background': '#D3E5F3',
+        'dark-surface': '#04151F',
+        'dark-surface-dim': '#04151F',
+        'dark-surface-bright': '#2B3B46',
+        'dark-surface-container-lowest': '#011019',
+        'dark-surface-container-low': '#0C1D27',
+        'dark-surface-container': '#10212B',
+        'dark-surface-container-high': '#1B2C36',
+        'dark-surface-container-highest': '#263741',
+        'dark-on-surface': '#D3E5F3',
+        'dark-surface-variant': '#53433C',
+        'dark-on-surface-variant': '#D9C2B7',
+        'dark-outline': '#A18D83',
+        'dark-outline-variant': '#53433C',
+        'dark-inverse-surface': '#D3E5F3',
+        'dark-inverse-on-surface': '#22323D',
+        'dark-inverse-primary': '#8F4D26',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    canvas#blueprintCanvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .wood-plaque {
+      background: linear-gradient(180deg, #8F4D26 0%, #6A3210 100%);
+      box-shadow: inset 0 2px 0 rgba(255, 219, 170, 0.3), 0 4px 0 #251105;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Header -->
+  <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-sm">
+    <div class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
+      <span class="material-symbols-outlined text-gold" aria-hidden="true">landscape</span>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-gold tracking-wide">
+        MUNDO 3 — AS MONTANHAS DO CÉU (3-1 A 3-5)
+      </h1>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-gutter-xs">
+      <!-- Stage Quick Info Badge -->
+      <div data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
+        <span class="material-symbols-outlined text-gold" aria-hidden="true">pets</span>
+        <span id="stageAnimalBadge" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary">3-1: Águia</span>
+        <span id="stageDiffBadge" data-design-text-token="label-sm" class="font-body text-label-sm px-gutter-sm py-gutter-xs bg-dark-surface-container text-gold rounded-full">★★★☆☆</span>
+      </div>
+
+      <!-- Navigation Icons -->
+      <a href="../mapa-mundos/MapaDeMundos.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar ao Mapa de Mundos" title="Mapa de Mundos" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined">map</span>
+      </a>
+      <a href="../mundo-2-mapas/MapasMundo2.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Ver Mapas do Mundo 2" title="Mapas do Mundo 2" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined">wb_sunny</span>
+      </a>
+      <a href="../arca-hub/TelaDaArca.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Abrir Tela da Arca" title="Tela da Arca" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined">sailing</span>
+      </a>
+      <a id="btnPlayStage" href="../fase-3-montanhas/Fase3AsMontanhas.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md h-10 bg-light-secondary text-light-on-secondary border-2 border-dark-surface-container-lowest rounded-md shadow-sm hover:brightness-110 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">play_arrow</span>
+        <span id="btnPlayStageLabel" data-design-text-token="label-lg" class="font-body text-label-lg">Jogar 3-1</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main 16:9 Interactive Level Blueprint Viewport -->
+  <main class="w-full max-w-6xl flex flex-col items-center gap-gutter-sm flex-1 justify-center">
+    <!-- Stage Tabs + Legend -->
+    <nav aria-label="Fases do Mundo 3" class="w-full flex flex-wrap items-center justify-between gap-gutter-xs">
+      <div id="stageTabs" class="flex flex-wrap items-center gap-gutter-xs">
+        <!-- Populated by JS -->
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm text-label-sm font-body text-dark-on-surface-variant bg-dark-surface-container px-gutter-md py-gutter-xs rounded-md border border-dark-outline-variant tabular-nums">
+        <span id="stageCollectBadge" class="text-gold">🌾 75 • 📜 3 • 🌿 1 • 🚩 2</span>
+      </div>
+    </nav>
+
+    <div class="relative w-full aspect-video bg-dark-surface-container-lowest rounded-lg border-4 border-light-primary-container shadow-2xl overflow-hidden">
+      <canvas id="blueprintCanvas" width="960" height="540" class="w-full h-full block cursor-pointer"></canvas>
+    </div>
+
+    <!-- Bottom Adaptive Inspector Bar -->
+    <section class="w-full bg-dark-surface-container border-2 border-light-primary-container rounded-md px-gutter-md py-gutter-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col gap-gutter-xs max-w-2xl">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span id="inspectorTag" data-design-text-token="label-sm" class="font-body text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-gold border border-gold">FASE 3-1</span>
+          <h2 id="inspectorTitle" data-design-text-token="title-md" class="font-body text-title-md text-gold">A Águia do Penhasco — Encostas rochosas e penhascos</h2>
+        </div>
+        <p id="inspectorDesc" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          Clique em qualquer marcador no mapa para inspecionar penhascos, pontes suspensas, correntes de vento, cavernas, oponentes e o resgate.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <button id="btnPrevStage" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs bg-dark-surface-container-high text-dark-on-surface border border-dark-outline rounded-md hover:bg-dark-surface-bright">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Anterior</span>
+        </button>
+        <button id="btnNextStage" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs bg-dark-surface-container-high text-gold border border-gold rounded-md hover:bg-dark-surface-bright">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Próxima</span>
+          <span class="material-symbols-outlined text-base" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script data-stitch-original-script="281586f263e4ef01===../../uploads/mundo3_atlas-155bf2.png|||f50dfa3fea5c1809===../../uploads/w1_f5_elemento_06-a6b8b5.png">
+    (function () {
+      const canvas = document.getElementById('blueprintCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      // Mundo 3 HD Pixel Art Atlas (uploads/mundo3_atlas-155bf2.png + mundo3_atlas-b24b3a.json)
+      const mundo3Atlas = new Image();
+      mundo3Atlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDVswyiBE5XF8XnBau1ZHwZYyPRFdh2EwY7A5Fym3O0NumZ60h2ks361VY6xRrcqOjLMV3K8Vh8tqQAf11McH79fw9kPO8CbH_Zesj9XAxk9Fq_-Pz3B16YC80IVAVLd93X5F5WI-dShcyqv05M9YUr5VqoZR2wV7p1FOWJuzZVyKzzefOL9vp3wbU__hxei7KtSPXgkzLs_QurpBYB-uFH_nJcMeba0V32GZ9AreoxAik8kOlj-eJnlg';
+      let atlasReady = false;
+      mundo3Atlas.onload = () => { atlasReady = true; };
+
+      const noahImg = new Image();
+      noahImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBWUKtbb02d4Wg1YwEGG8lBy4sK1y21En9pdVp3CY96vHvA6Y-SnRiM4GZL4su0c7kOENiMr2zUbX6jG-Pu2Maa0IG_vY-E9-8AmwvlIZ4oanrhQhfBoJG8IYobM_p2SDrcg65HVRVqBMM_BkkOvYnV1CkjtnzQYscrNDZ_5OoBVIg3TRg3qvj1i_55_EodjUkudokY2CM36N2hBsgJ95vIcmF1y5spbFGBTFqE77RAJoe7PRGRpTu_-1E';
+      let noahReady = false;
+      noahImg.onload = () => { noahReady = true; };
+
+      const ATLAS_FRAMES = {
+        w3_f1_aguia:        { x: 51,   y: 29,  w: 183, h: 172 },
+        w3_f1_elemento_02:  { x: 284,  y: 69,  w: 207, h: 101 },
+        w3_f1_elemento_03:  { x: 540,  y: 24,  w: 176, h: 180 },
+        w3_f1_elemento_04:  { x: 777,  y: 78,  w: 230, h: 117 },
+        w3_f1_elemento_05:  { x: 1040, y: 63,  w: 230, h: 129 },
+        w3_f1_elemento_06:  { x: 1326, y: 13,  w: 166, h: 192 },
+        w3_f2_cabra_montes: { x: 46,   y: 227, w: 191, h: 183 },
+        w3_f2_elemento_02:  { x: 293,  y: 250, w: 184, h: 160 },
+        w3_f2_elemento_03:  { x: 529,  y: 288, w: 221, h: 116 },
+        w3_f2_elemento_04:  { x: 873,  y: 227, w: 37,  h: 183 },
+        w3_f2_elemento_05:  { x: 1056, y: 256, w: 168, h: 154 },
+        w3_f2_elemento_06:  { x: 1282, y: 205, w: 238, h: 182 },
+        w3_f3_carneiro:     { x: 32,   y: 410, w: 193, h: 204 },
+        w3_f3_elemento_02:  { x: 319,  y: 410, w: 128, h: 184 },
+        w3_f3_elemento_03:  { x: 517,  y: 471, w: 225, h: 122 },
+        w3_f3_elemento_04:  { x: 826,  y: 410, w: 112, h: 200 },
+        w3_f3_elemento_05:  { x: 1031, y: 410, w: 225, h: 173 },
+        w3_f3_elemento_06:  { x: 1303, y: 431, w: 216, h: 178 },
+        w3_f4_puma:         { x: 11,   y: 614, w: 245, h: 205 },
+        w3_f4_elemento_02:  { x: 256,  y: 668, w: 251, h: 151 },
+        w3_f4_elemento_03:  { x: 549,  y: 629, w: 219, h: 168 },
+        w3_f4_elemento_04:  { x: 768,  y: 629, w: 250, h: 190 },
+        w3_f4_elemento_05:  { x: 1065, y: 655, w: 165, h: 136 },
+        w3_f4_elemento_06:  { x: 1304, y: 642, w: 188, h: 177 },
+        w3_f5_condor:       { x: 18,   y: 819, w: 238, h: 191 },
+        w3_f5_elemento_02:  { x: 256,  y: 819, w: 256, h: 189 },
+        w3_f5_elemento_03:  { x: 512,  y: 835, w: 256, h: 172 },
+        w3_f5_elemento_04:  { x: 768,  y: 819, w: 220, h: 188 },
+        w3_f5_elemento_05:  { x: 1032, y: 834, w: 202, h: 173 },
+        w3_f5_elemento_06:  { x: 1281, y: 819, w: 238, h: 188 }
+      };
+
+      function drawAtlasSprite(key, dx, dy, dw, dh) {
+        if (!atlasReady) return false;
+        const fr = ATLAS_FRAMES[key];
+        if (!fr) return false;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(mundo3Atlas, fr.x, fr.y, fr.w, fr.h, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
+        ctx.restore();
+        return true;
+      }
+
+      function markerSpriteKey(stageId, m) {
+        if (m.kind === 'entry') return 'noah';
+        if (m.kind === 'exit') return 'w3_f5_elemento_06';
+        if (m.kind === 'checkpoint') return 'w3_f4_elemento_03';
+        if (m.kind === 'animal') {
+          if (stageId === '3-1') return 'w3_f1_aguia';
+          if (stageId === '3-2') return 'w3_f2_cabra_montes';
+          if (stageId === '3-3') return 'w3_f3_carneiro';
+          if (stageId === '3-4') return 'w3_f4_puma';
+          if (stageId === '3-5') return 'w3_f5_condor';
+        }
+        if (m.kind === 'boss') return 'w3_f5_elemento_02';
+        if (m.kind === 'enemy') {
+          if (m.label.includes('Morcegos')) return stageId === '3-4' ? 'w3_f4_elemento_02' : 'w3_f1_elemento_02';
+          if (m.label.includes('Morc.')) return 'w3_f4_elemento_02';
+          if (m.label.includes('Ave')) return 'w3_f1_elemento_03';
+          if (m.label.includes('Cobra')) return 'w3_f2_elemento_02';
+          if (m.label.includes('Abelhas')) return 'w3_f3_elemento_02';
+        }
+        if (m.kind === 'puzzle') {
+          if (m.label.includes('Ponte Suspensa')) return 'w3_f1_elemento_05';
+          if (m.label.includes('Ponte & Rajada')) return 'w3_f3_elemento_03';
+          if (m.label.includes('Corrente')) return 'w3_f3_elemento_04';
+          if (m.label.includes('Plat. Instável')) return 'w3_f2_elemento_03';
+          if (m.label.includes('Corda')) return 'w3_f2_elemento_04';
+          if (m.label.includes('Empurrar Rocha')) return 'w3_f2_elemento_05';
+          if (m.label.includes('Abrigo')) return 'w3_f3_elemento_06';
+          if (m.label.includes('Lamparinas')) return 'w3_f4_elemento_03';
+          if (m.label.includes('Puzzle Rochas')) return 'w3_f4_elemento_06';
+          if (m.label.includes('Mecanismos')) return 'w3_f5_elemento_05';
+        }
+        return null;
+      }
+
+      const STAGES = [
+        {
+          id: '3-1',
+          code: 'FASE 3-1',
+          title: 'A Águia do Penhasco',
+          env: 'Encostas rochosas e penhascos',
+          animal: 'Águia',
+          diff: '★★★☆☆',
+          collectibles: '🌾 75 • 📜 3 • 🌿 1 • 🚩 2',
+          mechanic: 'Escalada rochosa, pedras que caem, vento e ponte suspensa',
+          theme: { skyTop: '#0369A1', skyBot: '#BAE6FD', bgHill: '#475569', ground: '#334155', top: '#94A3B8', hazard: '#0F172A' },
+          summary: 'Escale paredes rochosas, desvie de pedras que caem e morcegos, atravesse uma ponte suspensa e use correntes de vento para alcançar a Águia no penhasco.',
+          zones: [
+            { x: 30, w: 220, label: '1. Encosta Inicial', y: 400 },
+            { x: 250, w: 210, label: '2. Ponte Suspensa & Abismo', y: 422, hazard: true },
+            { x: 460, w: 240, label: '3. Corrente de Vento', y: 400 },
+            { x: 700, w: 230, label: '4. Penhasco da Águia', y: 400 }
+          ],
+          platforms: [
+            { x: 145, y: 336, w: 80, h: 14, kind: 'stone' },
+            { x: 268, y: 360, w: 170, h: 10, kind: 'bridge' },
+            { x: 495, y: 320, w: 82, h: 14, kind: 'stone' },
+            { x: 585, y: 245, w: 82, h: 14, kind: 'wind' },
+            { x: 770, y: 255, w: 110, h: 14, kind: 'stone' }
+          ],
+          markers: [
+            { x: 62, y: 378, kind: 'entry', label: 'Entrada', detail: 'Início nas encostas rochosas (3 corações).' },
+            { x: 180, y: 292, kind: 'enemy', label: 'Morcegos', detail: 'Saem de pequenas cavernas em trajetórias repetitivas; afaste com o Cajado.' },
+            { x: 354, y: 342, kind: 'puzzle', label: 'Ponte Suspensa', detail: 'Atravesse a ponte suspensa sobre o abismo com atenção ao balanço.' },
+            { x: 472, y: 372, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Altar de pedra com lamparina após a ponte.' },
+            { x: 535, y: 382, kind: 'enemy', label: 'Ave Territ.', detail: 'Sobrevoa plataformas e realiza mergulhos quando Noé se aproxima.' },
+            { x: 626, y: 224, kind: 'puzzle', label: 'Corrente Vento', detail: 'Use a corrente de vento ascendente para alcançar plataformas altas.' },
+            { x: 725, y: 372, kind: 'checkpoint', label: 'Checkpoint 2', detail: 'Segundo checkpoint antes da escalada final.' },
+            { x: 825, y: 232, kind: 'animal', label: 'Águia', detail: 'Águia isolada no penhasco — libere a passagem segura de retorno.' },
+            { x: 895, y: 356, kind: 'exit', label: 'Saída (3-2)', detail: 'Desbloqueia a Fase 3-2: A Cabra-montês e o Desfiladeiro.' }
+          ]
+        },
+        {
+          id: '3-2',
+          code: 'FASE 3-2',
+          title: 'A Cabra-montês e o Desfiladeiro',
+          env: 'Desfiladeiros e montanhas íngremes',
+          animal: 'Cabra-montês',
+          diff: '★★★★☆',
+          collectibles: '🌾 85 • 📜 3 • 🌿 1 • 🚩 2',
+          mechanic: 'Plataformas que desmoronam, cordas suspensas e rochas móveis',
+          theme: { skyTop: '#1E3A8A', skyBot: '#93C5FD', bgHill: '#334155', ground: '#1E293B', top: '#64748B', hazard: '#020617' },
+          summary: 'Atravesse plataformas instáveis, escape de uma avalanche de pedras, use cordas suspensas sobre o desfiladeiro, empurre rochas e reconstrua a ponte até a Cabra-montês.',
+          zones: [
+            { x: 30, w: 220, label: '1. Encosta Instável', y: 400 },
+            { x: 250, w: 230, label: '2. Desfiladeiro & Corda', y: 422, hazard: true },
+            { x: 480, w: 240, label: '3. Avalanche & Rocha', y: 400 },
+            { x: 720, w: 210, label: '4. Passagem da Cabra', y: 400 }
+          ],
+          platforms: [
+            { x: 140, y: 340, w: 72, h: 14, kind: 'crumble' },
+            { x: 270, y: 335, w: 68, h: 14, kind: 'crumble' },
+            { x: 365, y: 265, w: 88, h: 12, kind: 'bridge' },
+            { x: 540, y: 342, w: 48, h: 58, kind: 'log' },
+            { x: 640, y: 300, w: 88, h: 14, kind: 'stone' }
+          ],
+          markers: [
+            { x: 62, y: 378, kind: 'entry', label: 'Entrada', detail: 'Início antes do grande desfiladeiro.' },
+            { x: 176, y: 318, kind: 'puzzle', label: 'Plat. Instável', detail: 'Plataforma que desmorona logo após Noé pisar.' },
+            { x: 210, y: 382, kind: 'enemy', label: 'Cobra Mont.', detail: 'Cobra das montanhas escondida entre pedras — ataca de perto.' },
+            { x: 410, y: 244, kind: 'puzzle', label: 'Corda Suspensa', detail: 'Use a corda suspensa com impulso para cruzar o abismo.' },
+            { x: 495, y: 372, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Altar de checkpoint após o desfiladeiro.' },
+            { x: 564, y: 326, kind: 'puzzle', label: 'Empurrar Rocha', detail: 'Empurre a rocha móvel para ativar o mecanismo e reconstruir a ponte.' },
+            { x: 620, y: 235, kind: 'enemy', label: 'Morcegos', detail: 'Morcegos surgem nas passagens estreitas.' },
+            { x: 740, y: 372, kind: 'checkpoint', label: 'Checkpoint 2', detail: 'Segundo checkpoint antes da passagem final.' },
+            { x: 820, y: 370, kind: 'animal', label: 'Cabra-montês', detail: 'Cabra-montês isolada do outro lado do desfiladeiro.' },
+            { x: 895, y: 356, kind: 'exit', label: 'Saída (3-3)', detail: 'Desbloqueia a Fase 3-3: O Carneiro dos Ventos.' }
+          ]
+        },
+        {
+          id: '3-3',
+          code: 'FASE 3-3',
+          title: 'O Carneiro dos Ventos',
+          env: 'Planaltos elevados e pontes naturais',
+          animal: 'Carneiro',
+          diff: '★★★★☆',
+          collectibles: '🌾 95 • 📜 3 • 🌿 1 • 🚩 3',
+          mechanic: 'Ventos laterais, correntes ascendentes, abrigos e plat. móveis',
+          theme: { skyTop: '#0284C7', skyBot: '#E0F2FE', bgHill: '#475569', ground: '#334155', top: '#CBD5E1', hazard: '#0F172A' },
+          summary: 'Domine os ventos intensos: proteja-se atrás de rochas durante rajadas laterais, use correntes ascendentes, salte em plataformas móveis e resgate o Carneiro no planalto.',
+          zones: [
+            { x: 30, w: 220, label: '1. Ventos Laterais', y: 400 },
+            { x: 250, w: 220, label: '2. Ponte Estreita & Vento', y: 422, hazard: true },
+            { x: 470, w: 250, label: '3. Corrente Ascendente', y: 400 },
+            { x: 720, w: 210, label: '4. Planalto do Carneiro', y: 400 }
+          ],
+          platforms: [
+            { x: 145, y: 342, w: 48, h: 58, kind: 'log' },
+            { x: 270, y: 356, w: 175, h: 10, kind: 'bridge' },
+            { x: 500, y: 295, w: 82, h: 14, kind: 'wind' },
+            { x: 610, y: 245, w: 92, h: 14, kind: 'moving' },
+            { x: 760, y: 265, w: 112, h: 14, kind: 'stone' }
+          ],
+          markers: [
+            { x: 62, y: 378, kind: 'entry', label: 'Entrada', detail: 'Planaltos elevados com ventos laterais que alteram os saltos.' },
+            { x: 168, y: 326, kind: 'puzzle', label: 'Abrigo Rocha', detail: 'Proteja-se atrás das rochas durante as rajadas mais fortes.' },
+            { x: 222, y: 280, kind: 'enemy', label: 'Abelhas', detail: 'Grupos de abelhas que protegem as passagens.' },
+            { x: 262, y: 372, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Primeiro checkpoint antes da ponte estreita.' },
+            { x: 358, y: 336, kind: 'puzzle', label: 'Ponte & Rajada', detail: 'Atravesse a ponte estreita nos intervalos entre rajadas.' },
+            { x: 492, y: 372, kind: 'checkpoint', label: 'Checkpoint 2', detail: 'Checkpoint após a ponte.' },
+            { x: 540, y: 274, kind: 'puzzle', label: 'Corrente Subida', detail: 'Corrente ascendente que impulsiona Noé para plataformas móveis.' },
+            { x: 655, y: 190, kind: 'enemy', label: 'Ave Territ.', detail: 'Aves territoriais atacam pelo alto.' },
+            { x: 740, y: 372, kind: 'checkpoint', label: 'Checkpoint 3', detail: 'Terceiro checkpoint na base do planalto.' },
+            { x: 815, y: 242, kind: 'animal', label: 'Carneiro', detail: 'Carneiro resgatado no planalto cercado por abismos.' },
+            { x: 895, y: 356, kind: 'exit', label: 'Saída (3-4)', detail: 'Desbloqueia a Fase 3-4: O Puma das Cavernas.' }
+          ]
+        },
+        {
+          id: '3-4',
+          code: 'FASE 3-4',
+          title: 'O Puma das Cavernas',
+          env: 'Cavernas e túneis rochosos',
+          animal: 'Puma',
+          diff: '★★★★★',
+          collectibles: '🌾 105 • 📜 3 • 🌿 1 • 🚩 3',
+          mechanic: 'Pouca luz, lamparinas, rochas empurráveis e interruptores',
+          theme: { skyTop: '#090D16', skyBot: '#1E293B', bgHill: '#1E293B', ground: '#334155', top: '#475569', hazard: '#020617' },
+          summary: 'Explore túneis escuros sob as montanhas: acenda lamparinas, atravesse plataformas móveis sobre abismos, resolva puzzles com rochas e interruptores e liberte o Puma.',
+          zones: [
+            { x: 30, w: 200, label: '1. Entrada da Caverna', y: 400 },
+            { x: 230, w: 250, label: '2. Túnel Escuro & Lamparinas', y: 400 },
+            { x: 480, w: 250, label: '3. Abismos & Puzzle Rochas', y: 422, hazard: true },
+            { x: 730, w: 200, label: '4. Câmara do Puma', y: 400 }
+          ],
+          platforms: [
+            { x: 165, y: 334, w: 74, h: 14, kind: 'stone' },
+            { x: 290, y: 306, w: 84, h: 14, kind: 'stone' },
+            { x: 500, y: 342, w: 82, h: 14, kind: 'moving' },
+            { x: 615, y: 310, w: 48, h: 58, kind: 'log' },
+            { x: 680, y: 270, w: 82, h: 14, kind: 'stone' }
+          ],
+          markers: [
+            { x: 62, y: 378, kind: 'entry', label: 'Entrada', detail: 'Entrada da rede de cavernas subterrâneas.' },
+            { x: 185, y: 245, kind: 'enemy', label: 'Morcegos', detail: 'Voam em grupos nas cavernas escuras.' },
+            { x: 245, y: 372, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Primeiro checkpoint na entrada do túnel.' },
+            { x: 332, y: 286, kind: 'puzzle', label: 'Lamparinas', detail: 'Acenda lamparinas para iluminar passagens secretas e abismos.' },
+            { x: 395, y: 382, kind: 'enemy', label: 'Cobras', detail: 'Cobras escondidas nas passagens estreitas.' },
+            { x: 492, y: 372, kind: 'checkpoint', label: 'Checkpoint 2', detail: 'Checkpoint antes do setor de abismos e puzzle.' },
+            { x: 638, y: 292, kind: 'puzzle', label: 'Puzzle Rochas', detail: 'Empurre a rocha e acione o interruptor para abrir a passagem.' },
+            { x: 750, y: 372, kind: 'checkpoint', label: 'Checkpoint 3', detail: 'Terceiro checkpoint na câmara subterrânea.' },
+            { x: 825, y: 370, kind: 'animal', label: 'Puma', detail: 'Puma isolado na câmara subterrânea após o desmoronamento.' },
+            { x: 895, y: 356, kind: 'exit', label: 'Saída (3-5)', detail: 'Desbloqueia a Fase 3-5: O Condor e o Guardião dos Céus.' }
+          ]
+        },
+        {
+          id: '3-5',
+          code: 'FASE 3-5',
+          title: 'O Condor e o Guardião dos Céus',
+          env: 'Pico mais alto + Arena da Águia Gigante',
+          animal: 'Condor',
+          diff: '★★★★★',
+          collectibles: '🌾 120 • 📜 3 • 🌿 1 • 🚩 3',
+          mechanic: 'Escalada, vento, pontes + Chefe Águia Gigante (3 etapas)',
+          theme: { skyTop: '#1E1B4B', skyBot: '#7DD3FC', bgHill: '#334155', ground: '#1E293B', top: '#E2E8F0', hazard: '#0F172A' },
+          summary: 'Grande final do Mundo 3! Chegue ao topo das montanhas e enfrente a Águia Gigante em 3 etapas: desvie dos mergulhos, proteja-se das rajadas atrás das rochas e ative os 2 mecanismos para resgatar o Condor sem ferir a águia.',
+          zones: [
+            { x: 30, w: 210, label: '1. Escalada ao Pico', y: 400 },
+            { x: 240, w: 190, label: '2. Ponte & Vento', y: 422, hazard: true },
+            { x: 430, w: 370, label: '3. Arena: Águia Gigante', y: 400, boss: true },
+            { x: 800, w: 130, label: '4. Condor & Mundo 4', y: 400 }
+          ],
+          platforms: [
+            { x: 140, y: 332, w: 76, h: 14, kind: 'stone' },
+            { x: 255, y: 356, w: 155, h: 10, kind: 'bridge' },
+            { x: 485, y: 320, w: 86, h: 14, kind: 'stone' },
+            { x: 635, y: 290, w: 86, h: 14, kind: 'stone' },
+            { x: 745, y: 342, w: 48, h: 58, kind: 'puzzle' },
+            { x: 815, y: 265, w: 96, h: 14, kind: 'stone' }
+          ],
+          markers: [
+            { x: 62, y: 378, kind: 'entry', label: 'Entrada', detail: 'Início da subida ao pico mais alto das montanhas.' },
+            { x: 175, y: 382, kind: 'enemy', label: 'Morc. & Cobras', detail: 'Morcegos, aves territoriais e cobras no caminho ao topo.' },
+            { x: 248, y: 372, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Primeiro checkpoint antes da ponte suspensa.' },
+            { x: 416, y: 372, kind: 'checkpoint', label: 'Checkpoint 2', detail: 'Checkpoint pré-chefe antes da arena no pico.' },
+            { x: 590, y: 260, kind: 'boss', label: 'Águia Gigante', detail: 'Chefe (3 etapas): 1. Mergulhos • 2. Rajadas de vento (abrigo nas rochas) • 3. Ativar 2 mecanismos nas extremidades para abrir passagem sem ferir a águia.' },
+            { x: 768, y: 326, kind: 'puzzle', label: '2 Mecanismos', detail: 'Ative os dois mecanismos da arena para liberar a passagem alternativa.' },
+            { x: 792, y: 372, kind: 'checkpoint', label: 'Checkpoint 3', detail: 'Checkpoint após superar a Águia Gigante.' },
+            { x: 860, y: 242, kind: 'animal', label: 'Condor', detail: 'Condor resgatado! Os 5 animais das montanhas chegam em segurança à Arca.' },
+            { x: 898, y: 356, kind: 'exit', label: 'Mundo 4: A Neve', detail: 'Conclui o Mundo 3 e desbloqueia o Mundo 4 — A Neve.' }
+          ]
+        }
+      ];
+
+      let currentStageIdx = 0;
+      let selectedMarkerIdx = -1;
+      let timeTick = 0;
+
+      const stageTabs = document.getElementById('stageTabs');
+      const stageAnimalBadge = document.getElementById('stageAnimalBadge');
+      const stageDiffBadge = document.getElementById('stageDiffBadge');
+      const stageCollectBadge = document.getElementById('stageCollectBadge');
+      const inspectorTag = document.getElementById('inspectorTag');
+      const inspectorTitle = document.getElementById('inspectorTitle');
+      const inspectorDesc = document.getElementById('inspectorDesc');
+      const btnPlayStage = document.getElementById('btnPlayStage');
+      const btnPlayStageLabel = document.getElementById('btnPlayStageLabel');
+      const STAGE_PLAY_HREFS = {
+        '3-1': '../fase-3-montanhas/Fase3AsMontanhas.html',
+        '3-2': '../fase-3-2-cabra/Fase3_2Cabra.html',
+        '3-3': '../fase-3-3-carneiro/Fase3_3Carneiro.html',
+        '3-4': '../fase-3-4-puma/Fase3_4Puma.html',
+        '3-5': '../fase-3-5-condor/Fase3_5Condor.html'
+      };
+
+      function renderTabs() {
+        stageTabs.innerHTML = '';
+        STAGES.forEach((st, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = idx === currentStageIdx;
+          btn.className = active
+            ? 'px-gutter-md py-gutter-xs rounded-md font-body text-label-lg bg-light-primary text-gold border-2 border-gold shadow-md'
+            : 'px-gutter-md py-gutter-xs rounded-md font-body text-label-lg bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high';
+          btn.textContent = `${st.id} • ${st.animal}`;
+          btn.addEventListener('click', () => selectStage(idx));
+          stageTabs.appendChild(btn);
+        });
+      }
+
+      function selectStage(idx) {
+        currentStageIdx = (idx + STAGES.length) % STAGES.length;
+        selectedMarkerIdx = -1;
+        const st = STAGES[currentStageIdx];
+        stageAnimalBadge.textContent = `${st.id}: ${st.animal}`;
+        stageDiffBadge.textContent = st.diff;
+        stageCollectBadge.textContent = st.collectibles;
+        inspectorTag.textContent = st.code;
+        inspectorTitle.textContent = `${st.title} — ${st.env}`;
+        inspectorDesc.textContent = st.summary;
+        if (btnPlayStage && STAGE_PLAY_HREFS[st.id]) {
+          btnPlayStage.href = STAGE_PLAY_HREFS[st.id];
+          btnPlayStageLabel.textContent = `Jogar ${st.id}`;
+        }
+        renderTabs();
+      }
+
+      document.getElementById('btnPrevStage').addEventListener('click', () => selectStage(currentStageIdx - 1));
+      document.getElementById('btnNextStage').addEventListener('click', () => selectStage(currentStageIdx + 1));
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') selectStage(currentStageIdx - 1);
+        else if (e.key === 'ArrowRight') selectStage(currentStageIdx + 1);
+        else if (['1', '2', '3', '4', '5'].includes(e.key)) selectStage(Number(e.key) - 1);
+      });
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width) * W;
+        const my = ((e.clientY - rect.top) / rect.height) * H;
+        const st = STAGES[currentStageIdx];
+        let hitIdx = -1;
+        st.markers.forEach((m, i) => {
+          if (Math.hypot(mx - m.x, my - m.y) < 26) hitIdx = i;
+        });
+        if (hitIdx >= 0) {
+          selectedMarkerIdx = hitIdx;
+          const m = st.markers[hitIdx];
+          inspectorTag.textContent = `${st.id} • ${m.label.toUpperCase()}`;
+          inspectorTitle.textContent = `${m.label} (${st.title})`;
+          inspectorDesc.textContent = m.detail;
+        }
+      });
+
+      function markerColor(kind) {
+        if (kind === 'entry' || kind === 'exit') return '#88D982';
+        if (kind === 'animal' || kind === 'puzzle') return '#FCD34D';
+        if (kind === 'enemy' || kind === 'boss') return '#EF4444';
+        if (kind === 'checkpoint') return '#FFB68F';
+        return '#D3E5F3';
+      }
+
+      function drawBlueprint() {
+        timeTick += 0.05;
+        const st = STAGES[currentStageIdx];
+
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, st.theme.skyTop);
+        grad.addColorStop(1, st.theme.skyBot);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Blueprint grid
+        ctx.strokeStyle = 'rgba(4, 21, 31, 0.08)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 40) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
+        for (let gy = 0; gy < H; gy += 40) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+
+        // Distant jagged mountain peaks silhouettes
+        ctx.fillStyle = st.theme.bgHill;
+        ctx.globalAlpha = 0.36;
+        for (let mx = -30; mx < W + 90; mx += 170) {
+          ctx.beginPath();
+          ctx.moveTo(mx, 400);
+          ctx.lineTo(mx + 85, 190);
+          ctx.lineTo(mx + 170, 400);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // Zones
+        for (const z of st.zones) {
+          if (z.hazard) {
+            ctx.fillStyle = st.theme.hazard;
+            ctx.fillRect(z.x, z.y, z.w, H - z.y);
+            ctx.fillStyle = '#38BDF8';
+            ctx.fillRect(z.x, z.y, z.w, 4);
+          } else {
+            ctx.fillStyle = st.theme.ground;
+            ctx.fillRect(z.x, z.y, z.w, H - z.y);
+            ctx.fillStyle = st.theme.top;
+            ctx.fillRect(z.x, z.y, z.w, 12);
+            if (atlasReady) {
+              const gKey = st.id === '3-5' ? 'w3_f5_elemento_03' : 'w3_f1_elemento_04';
+              const fr = ATLAS_FRAMES[gKey];
+              const tileW = 84;
+              for (let tx = z.x; tx < z.x + z.w; tx += tileW) {
+                const dw = Math.min(tileW, z.x + z.w - tx);
+                const sw = Math.round((dw / tileW) * fr.w);
+                ctx.save();
+                ctx.imageSmoothingEnabled = false;
+                ctx.drawImage(mundo3Atlas, fr.x, fr.y, sw, fr.h, Math.round(tx), Math.round(z.y - 4), Math.round(dw), 44);
+                ctx.restore();
+              }
+            }
+          }
+          if (z.boss) {
+            ctx.strokeStyle = 'rgba(239, 68, 68, 0.7)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 4]);
+            ctx.strokeRect(z.x + 4, 210, z.w - 8, z.y - 210);
+            ctx.setLineDash([]);
+          }
+          ctx.fillStyle = 'rgba(4, 21, 31, 0.82)';
+          ctx.fillRect(z.x + 6, 468, z.w - 12, 26);
+          ctx.fillStyle = '#FCD34D';
+          ctx.font = 'bold 12px Capriola, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(z.label, z.x + z.w / 2, 485);
+        }
+
+        // Platforms
+        for (const p of st.platforms) {
+          if (p.kind === 'crumble') {
+            if (!drawAtlasSprite('w3_f2_elemento_03', p.x - 4, p.y - 6, p.w + 8, 36)) {
+              ctx.fillStyle = '#64748B';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.strokeStyle = '#FCD34D';
+              ctx.setLineDash([4, 3]);
+              ctx.strokeRect(p.x, p.y, p.w, p.h);
+              ctx.setLineDash([]);
+            }
+          } else if (p.kind === 'bridge') {
+            const bKey = st.id === '3-2' ? 'w3_f2_elemento_06' : 'w3_f1_elemento_05';
+            if (!drawAtlasSprite(bKey, p.x - 4, p.y - 18, p.w + 8, 46)) {
+              ctx.fillStyle = '#7C3E18';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.strokeStyle = '#FCD34D';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y - 10);
+              ctx.quadraticCurveTo(p.x + p.w / 2, p.y + 4, p.x + p.w, p.y - 10);
+              ctx.stroke();
+            }
+          } else if (p.kind === 'wind') {
+            if (!drawAtlasSprite('w3_f3_elemento_04', p.x + p.w / 2 - 22, p.y - 12, 44, 72)) {
+              ctx.fillStyle = '#38BDF8';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.strokeStyle = 'rgba(224, 242, 254, 0.65)';
+              ctx.setLineDash([4, 4]);
+              ctx.beginPath();
+              ctx.moveTo(p.x + 12, p.y + 45);
+              ctx.lineTo(p.x + 12, p.y + 18);
+              ctx.moveTo(p.x + p.w - 12, p.y + 52);
+              ctx.lineTo(p.x + p.w - 12, p.y + 20);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+          } else if (p.kind === 'moving') {
+            const dx = Math.sin(timeTick) * 10;
+            if (!drawAtlasSprite('w3_f3_elemento_05', p.x + dx - 4, p.y - 10, p.w + 8, 42)) {
+              ctx.fillStyle = '#0284C7';
+              ctx.fillRect(p.x + dx, p.y, p.w, p.h);
+              ctx.fillStyle = '#FCD34D';
+              ctx.fillRect(p.x + dx + 3, p.y + 2, p.w - 6, 4);
+            }
+          } else if (p.kind === 'log') {
+            const lKey = st.id === '3-2' ? 'w3_f2_elemento_05' : (st.id === '3-3' ? 'w3_f3_elemento_06' : 'w3_f4_elemento_05');
+            if (!drawAtlasSprite(lKey, p.x - 6, p.y + 4, p.w + 12, p.h - 2)) {
+              ctx.fillStyle = '#475569';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.fillStyle = '#94A3B8';
+              ctx.fillRect(p.x + 4, p.y + 4, p.w - 8, p.h - 8);
+            }
+          } else if (p.kind === 'puzzle') {
+            if (!drawAtlasSprite('w3_f5_elemento_05', p.x - 6, p.y + 4, p.w + 12, p.h - 2)) {
+              ctx.fillStyle = 'rgba(252, 211, 77, 0.25)';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.strokeStyle = '#FCD34D';
+              ctx.lineWidth = 2;
+              ctx.strokeRect(p.x, p.y, p.w, p.h);
+            }
+          } else {
+            const sKey = st.id === '3-5' ? 'w3_f5_elemento_03' : 'w3_f1_elemento_04';
+            if (!drawAtlasSprite(sKey, p.x - 4, p.y - 6, p.w + 8, 36)) {
+              ctx.fillStyle = '#475569';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.fillStyle = '#CBD5E1';
+              ctx.fillRect(p.x, p.y, p.w, 4);
+            }
+          }
+        }
+
+        // Top Stage Banner
+        ctx.fillStyle = 'rgba(16, 33, 43, 0.9)';
+        ctx.fillRect(20, 16, W - 40, 44);
+        ctx.strokeStyle = '#7C3E18';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(20, 16, W - 40, 44);
+        ctx.fillStyle = '#FCD34D';
+        ctx.font = '22px Boogaloo, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${st.code}: ${st.title.toUpperCase()}`, 36, 45);
+        ctx.fillStyle = '#D3E5F3';
+        ctx.font = '13px Capriola, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(`Mecânica: ${st.mechanic}`, W - 36, 43);
+
+        // Markers with HD Atlas Sprites
+        st.markers.forEach((m, idx) => {
+          const col = markerColor(m.kind);
+          const isSel = idx === selectedMarkerIdx;
+          const bob = Math.sin(timeTick * 1.5 + idx) * 2.5;
+          const sprKey = markerSpriteKey(st.id, m);
+
+          ctx.save();
+          if (sprKey === 'noah' && noahReady) {
+            const maxDim = 44;
+            const scale = Math.min(maxDim / noahImg.width, maxDim / noahImg.height);
+            const dw = Math.round(noahImg.width * scale);
+            const dh = Math.round(noahImg.height * scale);
+
+            ctx.fillStyle = 'rgba(4, 21, 31, 0.55)';
+            ctx.beginPath();
+            ctx.arc(m.x, m.y + bob, isSel ? 24 : 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = isSel ? '#FFFFFF' : col;
+            ctx.lineWidth = isSel ? 2.5 : 1.8;
+            ctx.stroke();
+
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(noahImg, Math.round(m.x - dw / 2), Math.round(m.y + bob - dh / 2), dw, dh);
+          } else if (sprKey && sprKey !== 'noah' && atlasReady && ATLAS_FRAMES[sprKey]) {
+            const fr = ATLAS_FRAMES[sprKey];
+            const maxDim = m.kind === 'boss' ? 56 : (m.kind === 'animal' || m.kind === 'exit' ? 46 : 38);
+            const scale = Math.min(maxDim / fr.w, maxDim / fr.h);
+            const dw = Math.round(fr.w * scale);
+            const dh = Math.round(fr.h * scale);
+
+            ctx.fillStyle = 'rgba(4, 21, 31, 0.55)';
+            ctx.beginPath();
+            ctx.arc(m.x, m.y + bob, isSel ? 24 : 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = isSel ? '#FFFFFF' : col;
+            ctx.lineWidth = isSel ? 2.5 : 1.8;
+            ctx.stroke();
+
+            drawAtlasSprite(sprKey, m.x - dw / 2, m.y + bob - dh / 2, dw, dh);
+          } else {
+            const r = isSel ? 15 : 12;
+            ctx.fillStyle = '#04151F';
+            ctx.beginPath();
+            ctx.arc(m.x, m.y + bob, r + 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = col;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y + bob, r, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (isSel) {
+              ctx.strokeStyle = '#FFFFFF';
+              ctx.lineWidth = 2.5;
+              ctx.stroke();
+            }
+          }
+
+          ctx.font = 'bold 11px "Sometype Mono", monospace';
+          const tw = ctx.measureText(m.label).width + 12;
+          const labelY = (sprKey && (atlasReady || noahReady)) ? m.y + bob - 38 : m.y + bob - 32;
+          ctx.fillStyle = 'rgba(4, 21, 31, 0.90)';
+          ctx.fillRect(m.x - tw / 2, labelY, tw, 16);
+          ctx.fillStyle = col;
+          ctx.textAlign = 'center';
+          ctx.fillText(m.label, m.x, labelY + 12);
+          ctx.restore();
+        });
+
+        requestAnimationFrame(drawBlueprint);
+      }
+
+      selectStage(0);
+      requestAnimationFrame(drawBlueprint);
+    })();
+  </script>
+
+
+</body></html>

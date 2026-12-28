@@ -1,0 +1,819 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noé: A Grande Missão — Mapas do Mundo 1 (1-1 a 1-5)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'gold': '#FCD34D',
+        'light-primary': '#5F2803',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3E18',
+        'light-on-primary-container': '#FFAE83',
+        'light-secondary': '#1B6D24',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A0F399',
+        'light-on-secondary-container': '#217128',
+        'light-tertiary': '#003A67',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00518D',
+        'light-on-tertiary-container': '#96C4FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FAFF',
+        'light-on-background': '#0C1D27',
+        'light-surface': '#F5FAFF',
+        'light-surface-dim': '#CBDCEA',
+        'light-surface-bright': '#F5FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF5FF',
+        'light-surface-container': '#DEF0FE',
+        'light-surface-container-high': '#D9EBF9',
+        'light-surface-container-highest': '#D3E5F3',
+        'light-on-surface': '#0C1D27',
+        'light-surface-variant': '#F6DED3',
+        'light-on-surface-variant': '#53433C',
+        'light-outline': '#86736A',
+        'light-outline-variant': '#D9C2B7',
+        'light-inverse-surface': '#22323D',
+        'light-inverse-on-surface': '#E4F3FF',
+        'light-inverse-primary': '#FFB68F',
+        'dark-primary': '#FFB68F',
+        'dark-on-primary': '#542100',
+        'dark-primary-container': '#7C3E18',
+        'dark-on-primary-container': '#FFAE83',
+        'dark-secondary': '#88D982',
+        'dark-on-secondary': '#003909',
+        'dark-secondary-container': '#005B14',
+        'dark-on-secondary-container': '#81D27C',
+        'dark-tertiary': '#A0C9FF',
+        'dark-on-tertiary': '#00325A',
+        'dark-tertiary-container': '#00518D',
+        'dark-on-tertiary-container': '#96C4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#04151F',
+        'dark-on-background': '#D3E5F3',
+        'dark-surface': '#04151F',
+        'dark-surface-dim': '#04151F',
+        'dark-surface-bright': '#2B3B46',
+        'dark-surface-container-lowest': '#011019',
+        'dark-surface-container-low': '#0C1D27',
+        'dark-surface-container': '#10212B',
+        'dark-surface-container-high': '#1B2C36',
+        'dark-surface-container-highest': '#263741',
+        'dark-on-surface': '#D3E5F3',
+        'dark-surface-variant': '#53433C',
+        'dark-on-surface-variant': '#D9C2B7',
+        'dark-outline': '#A18D83',
+        'dark-outline-variant': '#53433C',
+        'dark-inverse-surface': '#D3E5F3',
+        'dark-inverse-on-surface': '#22323D',
+        'dark-inverse-primary': '#8F4D26',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    canvas#blueprintCanvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .wood-plaque {
+      background: linear-gradient(180deg, #8F4D26 0%, #6A3210 100%);
+      box-shadow: inset 0 2px 0 rgba(255, 219, 170, 0.3), 0 4px 0 #251105;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Header -->
+  <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-sm">
+    <div class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
+      <span class="material-symbols-outlined text-light-secondary-container" aria-hidden="true">forest</span>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-gold tracking-wide">
+        MUNDO 1 — MAPAS DAS FASES (1-1 A 1-5)
+      </h1>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-gutter-xs">
+      <!-- Stage Quick Info Badge -->
+      <div data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
+        <span class="material-symbols-outlined text-gold" aria-hidden="true">pets</span>
+        <span id="stageAnimalBadge" data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary">1-1: Tucano</span>
+        <span id="stageDiffBadge" data-design-text-token="label-sm" class="font-body text-label-sm px-gutter-sm py-gutter-xs bg-dark-surface-container text-gold rounded-full">★☆☆☆☆</span>
+      </div>
+
+      <!-- Navigation Icons -->
+      <a href="../mapa-mundos/MapaDeMundos.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar ao Mapa de Mundos" title="Mapa de Mundos" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined">map</span>
+      </a>
+      <a href="../arca-hub/TelaDaArca.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Abrir Tela da Arca" title="Tela da Arca" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined">sailing</span>
+      </a>
+      <a id="btnPlayStage" href="../fase-1-floresta/Fase1AFloresta.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md h-10 bg-light-secondary text-light-on-secondary border-2 border-dark-surface-container-lowest rounded-md shadow-sm hover:brightness-110 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-base" aria-hidden="true">play_arrow</span>
+        <span id="btnPlayStageLabel" data-design-text-token="label-lg" class="font-body text-label-lg">Jogar 1-1</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main 16:9 Interactive Level Blueprint Viewport -->
+  <main class="w-full max-w-6xl flex flex-col items-center gap-gutter-sm flex-1 justify-center">
+    <!-- Stage Tabs -->
+    <nav aria-label="Fases do Mundo 1" class="w-full flex flex-wrap items-center justify-between gap-gutter-xs">
+      <div id="stageTabs" class="flex flex-wrap items-center gap-gutter-xs">
+        <!-- Populated by JS -->
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm text-label-sm font-body text-dark-on-surface-variant bg-dark-surface-container px-gutter-md py-gutter-xs rounded-md border border-dark-outline-variant">
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-light-secondary inline-block"></span> Entrada/Saída</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-gold inline-block"></span> Animal/Puzzle</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-light-error inline-block"></span> Oponentes</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-dark-primary inline-block"></span> Checkpoint</span>
+      </div>
+    </nav>
+
+    <div class="relative w-full aspect-video bg-dark-surface-container-lowest rounded-lg border-4 border-light-primary-container shadow-2xl overflow-hidden">
+      <canvas id="blueprintCanvas" width="960" height="540" class="w-full h-full block cursor-pointer"></canvas>
+    </div>
+
+    <!-- Bottom Adaptive Inspector Bar -->
+    <section class="w-full bg-dark-surface-container border-2 border-light-primary-container rounded-md px-gutter-md py-gutter-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col gap-gutter-xs max-w-2xl">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span id="inspectorTag" data-design-text-token="label-sm" class="font-body text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-gold border border-gold">FASE 1-1</span>
+          <h2 id="inspectorTitle" data-design-text-token="title-md" class="font-body text-title-md text-gold">O Tucano Perdido — Entrada da Floresta</h2>
+        </div>
+        <p id="inspectorDesc" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          Clique em qualquer marcador no mapa para inspecionar terrenos, oponentes, checkpoints, puzzles e o local do resgate.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <button id="btnPrevStage" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs bg-dark-surface-container-high text-dark-on-surface border border-dark-outline rounded-md hover:bg-dark-surface-bright">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Anterior</span>
+        </button>
+        <button id="btnNextStage" type="button" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs bg-dark-surface-container-high text-gold border border-gold rounded-md hover:bg-dark-surface-bright">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Próxima</span>
+          <span class="material-symbols-outlined text-base" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script data-stitch-original-script="fd8e941380abfd1f===../../uploads/mundo1_atlas-c7f92b.png">
+    (function () {
+      const canvas = document.getElementById('blueprintCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      // Mundo 1 HD Pixel Art Atlas (uploads/mundo1_atlas-c7f92b.png + mundo1_atlas-e9873b.json)
+      const mundo1Atlas = new Image();
+      mundo1Atlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrB6w5Gk6IuowRnFJDjOLT8BCdU0XNCY1NDvKRhVl2PLgJekpyp8QQdhNNnkWl_FU7wF62K6gGV0S3EW2R_n4mEnTzLDGXCOWGtLN4GQ8hSCQJnIW8b9Azyn7XW4dL9cDiRZx83JiBqflryztKHDALJD7_t459UVRzZDvC7PPImvADgSa4rKuaOxBbRz-2TR4qz7znZVa2CrdgYXAh-de8IZWpX5fro_UVYptsrhpCgGKS3VV6LaV2l6ORY';
+      let atlasReady = false;
+      mundo1Atlas.onload = () => { atlasReady = true; };
+
+      const ATLAS_FRAMES = {
+        w1_f1_tucano:      { x: 47,   y: 46,  w: 201, h: 145 },
+        w1_f1_elemento_02: { x: 316,  y: 76,  w: 161, h: 104 },
+        w1_f1_elemento_03: { x: 544,  y: 68,  w: 182, h: 103 },
+        w1_f1_elemento_04: { x: 786,  y: 59,  w: 219, h: 125 },
+        w1_f1_elemento_05: { x: 1049, y: 53,  w: 217, h: 141 },
+        w1_f1_elemento_06: { x: 1318, y: 27,  w: 182, h: 173 },
+        w1_f2_macaco:      { x: 59,   y: 245, w: 163, h: 156 },
+        w1_f2_elemento_02: { x: 303,  y: 245, w: 173, h: 156 },
+        w1_f2_elemento_03: { x: 525,  y: 272, w: 230, h: 106 },
+        w1_f2_elemento_04: { x: 799,  y: 284, w: 195, h: 85  },
+        w1_f2_elemento_05: { x: 1037, y: 287, w: 237, h: 85  },
+        w1_f2_elemento_06: { x: 1376, y: 226, w: 73,  h: 184 },
+        w1_f3_onca:        { x: 24,   y: 437, w: 208, h: 157 },
+        w1_f3_elemento_02: { x: 291,  y: 468, w: 193, h: 123 },
+        w1_f3_elemento_03: { x: 536,  y: 487, w: 201, h: 94  },
+        w1_f3_elemento_04: { x: 785,  y: 473, w: 221, h: 105 },
+        w1_f3_elemento_05: { x: 1072, y: 447, w: 171, h: 143 },
+        w1_f3_elemento_06: { x: 1323, y: 410, w: 160, h: 179 },
+        w1_f4_preguica:    { x: 32,   y: 640, w: 224, h: 151 },
+        w1_f4_elemento_02: { x: 256,  y: 659, w: 196, h: 115 },
+        w1_f4_elemento_03: { x: 580,  y: 632, w: 112, h: 156 },
+        w1_f4_elemento_04: { x: 796,  y: 631, w: 187, h: 156 },
+        w1_f4_elemento_05: { x: 1040, y: 662, w: 226, h: 123 },
+        w1_f4_elemento_06: { x: 1329, y: 640, w: 162, h: 148 },
+        w1_f5_arara:       { x: 41,   y: 831, w: 215, h: 167 },
+        w1_f5_elemento_02: { x: 256,  y: 834, w: 238, h: 166 },
+        w1_f5_elemento_03: { x: 525,  y: 871, w: 235, h: 118 },
+        w1_f5_elemento_04: { x: 799,  y: 850, w: 192, h: 144 },
+        w1_f5_elemento_05: { x: 1039, y: 824, w: 227, h: 170 },
+        w1_f5_elemento_06: { x: 1320, y: 822, w: 166, h: 180 }
+      };
+
+      function drawAtlasSprite(key, dx, dy, dw, dh) {
+        if (!atlasReady) return false;
+        const fr = ATLAS_FRAMES[key];
+        if (!fr) return false;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(mundo1Atlas, fr.x, fr.y, fr.w, fr.h, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
+        ctx.restore();
+        return true;
+      }
+
+      function markerSpriteKey(stageId, m) {
+        if (m.kind === 'entry') return 'w1_f5_elemento_06';
+        if (m.kind === 'exit') return 'w1_f5_elemento_05';
+        if (m.kind === 'checkpoint') return 'w1_f4_elemento_06';
+        if (m.kind === 'animal') {
+          if (stageId === '1-1') return 'w1_f1_tucano';
+          if (stageId === '1-2') return 'w1_f2_macaco';
+          if (stageId === '1-3') return 'w1_f3_onca';
+          if (stageId === '1-4') return 'w1_f4_preguica';
+          if (stageId === '1-5') return 'w1_f5_arara';
+        }
+        const lbl = m.label;
+        if (lbl === 'Lagarta') return 'w1_f1_elemento_03';
+        if (lbl === 'Aranha') return stageId === '1-4' ? 'w1_f4_elemento_03' : 'w1_f1_elemento_02';
+        if (lbl === 'Teia + Alvo') return 'w1_f1_elemento_06';
+        if (lbl === 'Cobra') return 'w1_f2_elemento_02';
+        if (lbl === 'Morcego') return 'w1_f2_elemento_03';
+        if (lbl === 'Tronco Móvel') return 'w1_f2_elemento_05';
+        if (lbl === 'Cipó Alto' || lbl === 'Cipós em Série') return 'w1_f2_elemento_06';
+        if (lbl === 'Javali') return 'w1_f3_elemento_02';
+        if (lbl === 'Planta Esp.') return 'w1_f3_elemento_03';
+        if (lbl === 'Empurrar Tronco') return 'w1_f3_elemento_04';
+        if (lbl === 'Mecanismo (E)') return 'w1_f3_elemento_06';
+        if (lbl === 'Abelhas') return 'w1_f4_elemento_02';
+        if (lbl === 'Galho Balança') return 'w1_f4_elemento_04';
+        if (lbl === 'Javali Alfa') return 'w1_f5_elemento_02';
+        if (lbl === 'Isolamento') return 'w1_f5_elemento_04';
+        return null;
+      }
+
+      const STAGES = [
+        {
+          id: '1-1',
+          code: 'FASE 1-1',
+          title: 'O Tucano Perdido',
+          env: 'Entrada da floresta',
+          animal: 'Tucano',
+          diff: '★☆☆☆☆',
+          mechanic: 'Saltos, Cajado (E), Pedra (Q) e Checkpoint',
+          theme: { skyTop: '#38BDF8', skyBot: '#BAE6FD', tree: '#166534', ground: '#6A3210', grass: '#1B6D24', water: '#0284C7' },
+          summary: 'Fase tutorial: aprenda a saltar sobre raízes, afastar aranhas e lagartas com o Cajado (E), usar o alvo de pedra e resgatar o Tucano no galho alto.',
+          zones: [
+            { x: 30, w: 220, label: '1. Entrada & Raízes', y: 400 },
+            { x: 250, w: 160, label: '2. Riacho (Pedras)', y: 430, water: true },
+            { x: 410, w: 320, label: '3. Árvore das Aranhas & Galhos', y: 400 },
+            { x: 730, w: 200, label: '4. Portal da Arca', y: 400 }
+          ],
+          platforms: [
+            { x: 130, y: 340, w: 80, h: 14, kind: 'branch', note: 'Galho inicial sobre lagarta' },
+            { x: 275, y: 398, w: 46, h: 14, kind: 'stone', note: 'Pedra musgosa 1 no riacho' },
+            { x: 345, y: 394, w: 46, h: 14, kind: 'stone', note: 'Pedra musgosa 2 no riacho' },
+            { x: 455, y: 332, w: 88, h: 14, kind: 'branch', note: 'Galho com teia removível (Cajado)' },
+            { x: 565, y: 274, w: 92, h: 14, kind: 'branch', note: 'Galho médio com aranha' },
+            { x: 470, y: 218, w: 84, h: 14, kind: 'branch', note: 'Rota alternativa alta' },
+            { x: 590, y: 175, w: 92, h: 14, kind: 'branch', note: 'Galho auxiliar (alvo de pedra)' },
+            { x: 675, y: 130, w: 105, h: 14, kind: 'branch', note: 'Ninho do Tucano' }
+          ],
+          markers: [
+            { x: 62, y: 378, kind: 'entry', label: 'Entrada', detail: 'Ponto inicial de Noé na entrada da floresta (3 corações).' },
+            { x: 165, y: 386, kind: 'enemy', label: 'Lagarta', detail: 'Lagarta Espinhosa: patrulha o chão; salte por cima ou atordoe com Cajado (E).' },
+            { x: 428, y: 372, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Bandeira de ponto seguro logo após a travessia do riacho.' },
+            { x: 495, y: 312, kind: 'puzzle', label: 'Teia + Alvo', detail: 'Teia bloqueia o galho (remover com Cajado E); alvo de pedra (Q) libera galho extra.' },
+            { x: 608, y: 245, kind: 'enemy', label: 'Aranha', detail: 'Aranha descendo por fio: afaste temporariamente com Cajado (E) ou Pedra (Q).' },
+            { x: 724, y: 106, kind: 'animal', label: 'Tucano', detail: 'Tucano perdido no galho mais alto — aproxime-se e pressione AÇÃO (E).' },
+            { x: 870, y: 356, kind: 'exit', label: 'Saída (Arca)', detail: 'Portal da Arca: abre após o resgate (1/1) e desbloqueia a Fase 1-2.' }
+          ]
+        },
+        {
+          id: '1-2',
+          code: 'FASE 1-2',
+          title: 'O Macaco na Floresta Alagada',
+          env: 'Rio e árvores gigantes',
+          animal: 'Macaco',
+          diff: '★★☆☆☆',
+          mechanic: 'Pedras escorregadias, troncos flutuantes e cipós',
+          theme: { skyTop: '#0EA5E9', skyBot: '#BAE6FD', tree: '#14532D', ground: '#5F2803', grass: '#15803D', water: '#0369A1' },
+          summary: 'Após a chuva, parte da floresta está alagada: atravesse pedras escorregadias e troncos móveis sobre a água, evite cobras e morcegos e escale o cipó até o Macaco.',
+          zones: [
+            { x: 30, w: 170, label: '1. Margem Inicial', y: 400 },
+            { x: 200, w: 340, label: '2. Floresta Alagada (Troncos Móveis)', y: 428, water: true },
+            { x: 540, w: 220, label: '3. Árvore Gigante & Cipós', y: 400 },
+            { x: 760, w: 170, label: '4. Saída da Região', y: 400 }
+          ],
+          platforms: [
+            { x: 220, y: 396, w: 52, h: 14, kind: 'stone', note: 'Pedra escorregadia 1' },
+            { x: 295, y: 386, w: 72, h: 14, kind: 'moving', note: 'Tronco flutuante móvel (horizontal)' },
+            { x: 405, y: 392, w: 52, h: 14, kind: 'stone', note: 'Pedra escorregadia 2' },
+            { x: 472, y: 378, w: 62, h: 14, kind: 'moving', note: 'Plataforma móvel sobre o rio' },
+            { x: 590, y: 318, w: 86, h: 14, kind: 'branch', note: 'Patamar da árvore gigante' },
+            { x: 640, y: 220, w: 92, h: 14, kind: 'branch', note: 'Galho intermediário' },
+            { x: 580, y: 140, w: 112, h: 14, kind: 'branch', note: 'Copa do Macaco' }
+          ],
+          vines: [
+            { x: 572, topY: 140, bottomY: 396 }
+          ],
+          markers: [
+            { x: 62, y: 378, kind: 'entry', label: 'Entrada', detail: 'Margem antes da área alagada.' },
+            { x: 155, y: 386, kind: 'enemy', label: 'Cobra', detail: 'Cobra entre raízes próximas ao rio — salte ou afaste com o Cajado.' },
+            { x: 330, y: 364, kind: 'puzzle', label: 'Tronco Móvel', detail: 'Tronco flutuante que oscila na água: sincronize o salto.' },
+            { x: 425, y: 268, kind: 'enemy', label: 'Morcego', detail: 'Morcego em trajetória horizontal previsível sobre o rio.' },
+            { x: 552, y: 372, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Ponto seguro na base da árvore gigante após o rio.' },
+            { x: 572, y: 265, kind: 'puzzle', label: 'Cipó Alto', detail: 'Escalada de cipó (↑/↓) até os galhos superiores.' },
+            { x: 636, y: 116, kind: 'animal', label: 'Macaco', detail: 'Macaco preso no alto da árvore cercado pela água.' },
+            { x: 870, y: 356, kind: 'exit', label: 'Saída', detail: 'Passagem liberada para as ruínas da Fase 1-3.' }
+          ]
+        },
+        {
+          id: '1-3',
+          code: 'FASE 1-3',
+          title: 'A Onça e as Ruínas Esquecidas',
+          env: 'Clareira e ruínas de pedra',
+          animal: 'Onça-pintada',
+          diff: '★★★☆☆',
+          mechanic: 'Empurrar troncos, ativar mecanismos e desviar de javalis',
+          theme: { skyTop: '#0284C7', skyBot: '#E0F2FE', tree: '#1E3A2F', ground: '#475569', grass: '#1B6D24', water: '#0284C7' },
+          summary: 'Puzzles ambientais nas ruínas antigas: desvie de javalis que avançam, empurre o tronco até a parede como degrau e acione o mecanismo antigo com o Cajado para alcançar a Onça-pintada.',
+          zones: [
+            { x: 30, w: 220, label: '1. Clareira dos Javalis', y: 400 },
+            { x: 250, w: 300, label: '2. Ruínas & Tronco Empurrável', y: 400 },
+            { x: 550, w: 210, label: '3. Platô Elevado da Onça', y: 320 },
+            { x: 760, w: 170, label: '4. Saída Segura', y: 400 }
+          ],
+          platforms: [
+            { x: 185, y: 334, w: 80, h: 14, kind: 'ruin', note: 'Bloco de pedra antigo' },
+            { x: 365, y: 345, w: 46, h: 55, kind: 'log', note: 'Tronco empurrável (AÇÃO + direção)' },
+            { x: 465, y: 315, w: 82, h: 14, kind: 'moving', note: 'Plataforma ativada pelo mecanismo' },
+            { x: 550, y: 320, w: 210, h: 80, kind: 'ruin', note: 'Platô elevado de pedra da Onça' },
+            { x: 600, y: 230, w: 110, h: 14, kind: 'ruin', note: 'Altar da Onça-pintada' }
+          ],
+          markers: [
+            { x: 62, y: 378, kind: 'entry', label: 'Entrada', detail: 'Entrada da clareira rumo às ruínas.' },
+            { x: 175, y: 382, kind: 'enemy', label: 'Javali', detail: 'Javali territorial: avança quando Noé se aproxima; salte ou esquive (Shift).' },
+            { x: 280, y: 372, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Checkpoint na entrada das ruínas de pedra.' },
+            { x: 388, y: 334, kind: 'puzzle', label: 'Empurrar Tronco', detail: 'Empurre o tronco até a parede do platô para usá-lo como degrau.' },
+            { x: 492, y: 378, kind: 'enemy', label: 'Planta Esp.', detail: 'Planta espinhosa bloqueando a passagem inferior.' },
+            { x: 455, y: 285, kind: 'puzzle', label: 'Mecanismo (E)', detail: 'Ative o mecanismo antigo com o Cajado (E) para mover a plataforma.' },
+            { x: 655, y: 206, kind: 'animal', label: 'Onça-pintada', detail: 'Onça-pintada isolada no platô elevado das ruínas.' },
+            { x: 870, y: 356, kind: 'exit', label: 'Saída', detail: 'Passagem aberta nas ruínas — desbloqueia a Fase 1-4.' }
+          ]
+        },
+        {
+          id: '1-4',
+          code: 'FASE 1-4',
+          title: 'A Preguiça nas Copas das Árvores',
+          env: 'Floresta vertical',
+          animal: 'Preguiça',
+          diff: '★★★★☆',
+          mechanic: 'Escalada vertical em sequência de cipós e galhos que balançam',
+          theme: { skyTop: '#0369A1', skyBot: '#A7F3D0', tree: '#0F3D1A', ground: '#5F2803', grass: '#15803D', water: '#0284C7' },
+          summary: 'Chão bloqueado: fase vertical nas copas das árvores! Escale uma sequência de cipós, desvie de enxames de abelhas e aranhas, salte entre galhos que balançam e resgate a Preguiça.',
+          zones: [
+            { x: 30, w: 220, label: '1. Base Bloqueada', y: 400 },
+            { x: 250, w: 480, label: '2. Subida Vertical (Copas & Cipós)', y: 400 },
+            { x: 730, w: 200, label: '3. Descida & Saída', y: 400 }
+          ],
+          platforms: [
+            { x: 210, y: 345, w: 40, h: 55, kind: 'ruin', note: 'Bloqueio natural no chão' },
+            { x: 265, y: 345, w: 110, h: 14, kind: 'branch', note: 'Galho nível 1' },
+            { x: 405, y: 290, w: 100, h: 14, kind: 'swing', note: 'Galho que balança 1' },
+            { x: 280, y: 225, w: 105, h: 14, kind: 'branch', note: 'Galho nível 2 (passagem nas folhas)' },
+            { x: 440, y: 175, w: 105, h: 14, kind: 'swing', note: 'Galho que balança 2' },
+            { x: 585, y: 130, w: 130, h: 14, kind: 'branch', note: 'Copa alta da Preguiça' },
+            { x: 740, y: 260, w: 96, h: 14, kind: 'branch', note: 'Rota de descida segura' }
+          ],
+          vines: [
+            { x: 295, topY: 225, bottomY: 345 },
+            { x: 525, topY: 130, bottomY: 290 }
+          ],
+          markers: [
+            { x: 62, y: 378, kind: 'entry', label: 'Entrada', detail: 'Início na base da árvore gigante.' },
+            { x: 295, y: 285, kind: 'puzzle', label: 'Cipós em Série', detail: 'Sequência de cipós para subir até as copas da floresta.' },
+            { x: 455, y: 268, kind: 'puzzle', label: 'Galho Balança', detail: 'Galho suspenso que inclina/balança com o peso de Noé.' },
+            { x: 350, y: 195, kind: 'enemy', label: 'Abelhas', detail: 'Enxame de abelhas protegendo os galhos médios — evite ou use Esquiva.' },
+            { x: 525, y: 215, kind: 'checkpoint', label: 'Checkpoint 1', detail: 'Checkpoint no galho intermediário antes do topo.' },
+            { x: 550, y: 165, kind: 'enemy', label: 'Aranha', detail: 'Aranha descendo por fio entre as folhas.' },
+            { x: 650, y: 106, kind: 'animal', label: 'Preguiça', detail: 'Preguiça presa no topo das copas — ajude-a a descer em segurança.' },
+            { x: 870, y: 356, kind: 'exit', label: 'Saída', detail: 'Saída das copas — desbloqueia o confronto final em 1-5.' }
+          ]
+        },
+        {
+          id: '1-5',
+          code: 'FASE 1-5',
+          title: 'A Arara e o Guardião da Floresta',
+          env: 'Floresta profunda + Arena do Chefe',
+          animal: 'Arara',
+          diff: '★★★★★',
+          mechanic: 'Combinação de habilidades + Chefe Javali Alfa (3 etapas)',
+          theme: { skyTop: '#1E293B', skyBot: '#14532D', tree: '#092B12', ground: '#451A03', grass: '#166534', water: '#0284C7' },
+          summary: 'Grande final do Mundo 1! Combine saltos, cipós, cobras e morcegos até a Arena do Javali Alfa: sobreviva às 3 etapas e atraia o chefe para a área de isolamento sem feri-lo, liberando a Arara!',
+          zones: [
+            { x: 30, w: 230, label: '1. Floresta Profunda', y: 400 },
+            { x: 260, w: 220, label: '2. Trilha Final (Cipó & Morcegos)', y: 400 },
+            { x: 480, w: 320, label: '3. Arena do Chefe: Javali Alfa', y: 400, boss: true },
+            { x: 800, w: 130, label: '4. Arara & Mundo 2', y: 400 }
+          ],
+          platforms: [
+            { x: 140, y: 340, w: 76, h: 14, kind: 'branch', note: 'Galho sobre cobra' },
+            { x: 300, y: 295, w: 86, h: 14, kind: 'branch', note: 'Galho antes da arena' },
+            { x: 525, y: 322, w: 84, h: 14, kind: 'branch', note: 'Plataforma de esquiva (Etapa 2)' },
+            { x: 645, y: 292, w: 84, h: 14, kind: 'branch', note: 'Plataforma alta da arena' },
+            { x: 745, y: 345, w: 48, h: 55, kind: 'puzzle', note: 'Área de isolamento (Etapa 3)' },
+            { x: 810, y: 210, w: 100, h: 14, kind: 'branch', note: 'Árvore da Arara' }
+          ],
+          vines: [
+            { x: 280, topY: 295, bottomY: 400 }
+          ],
+          markers: [
+            { x: 62, y: 378, kind: 'entry', label: 'Entrada', detail: 'Entrada na floresta profunda.' },
+            { x: 175, y: 382, kind: 'enemy', label: 'Cobra', detail: 'Cobra patrulhando a vegetação densa.' },
+            { x: 350, y: 245, kind: 'enemy', label: 'Morcego', detail: 'Morcego antes da entrada da arena.' },
+            { x: 470, y: 372, kind: 'checkpoint', label: 'Checkpoint Pré-Chefe', detail: 'Último ponto seguro antes da Arena do Javali Alfa.' },
+            { x: 605, y: 370, kind: 'boss', label: 'Javali Alfa', detail: 'Chefe do Mundo 1 (3 etapas): 1. Investidas • 2. Plataformas • 3. Atraia para o isolamento sem feri-lo.' },
+            { x: 768, y: 332, kind: 'puzzle', label: 'Isolamento', detail: 'Área onde o Javali Alfa fica isolado com segurança, abrindo passagem à Arara.' },
+            { x: 855, y: 186, kind: 'animal', label: 'Arara', detail: 'Arara colorida resgatada! Conclui o Mundo 1 e reúne os 5 animais na Arca.' },
+            { x: 895, y: 356, kind: 'exit', label: 'Mundo 2: Deserto', detail: 'Conclusão do Mundo 1 — desbloqueia o Mundo 2 (Deserto).' }
+          ]
+        }
+      ];
+
+      let currentStageIdx = 0;
+      let selectedMarkerIdx = -1;
+      let timeTick = 0;
+
+      const stageTabs = document.getElementById('stageTabs');
+      const stageAnimalBadge = document.getElementById('stageAnimalBadge');
+      const stageDiffBadge = document.getElementById('stageDiffBadge');
+      const inspectorTag = document.getElementById('inspectorTag');
+      const inspectorTitle = document.getElementById('inspectorTitle');
+      const inspectorDesc = document.getElementById('inspectorDesc');
+      const btnPlayStage = document.getElementById('btnPlayStage');
+      const btnPlayStageLabel = document.getElementById('btnPlayStageLabel');
+      const STAGE_PLAY_HREFS = {
+        '1-1': '../fase-1-floresta/Fase1AFloresta.html',
+        '1-2': '../fase-1-2-macaco/Fase1_2Macaco.html',
+        '1-3': '../fase-1-3-onca/Fase1_3Onca.html',
+        '1-4': '../fase-1-4-preguica/Fase1_4Preguica.html',
+        '1-5': '../fase-1-5-arara/Fase1_5Arara.html'
+      };
+
+      function renderTabs() {
+        stageTabs.innerHTML = '';
+        STAGES.forEach((st, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = idx === currentStageIdx;
+          btn.className = active
+            ? 'px-gutter-md py-gutter-xs rounded-md font-body text-label-lg bg-light-primary text-gold border-2 border-gold shadow-md'
+            : 'px-gutter-md py-gutter-xs rounded-md font-body text-label-lg bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high';
+          btn.textContent = `${st.id} • ${st.animal}`;
+          btn.addEventListener('click', () => selectStage(idx));
+          stageTabs.appendChild(btn);
+        });
+      }
+
+      function selectStage(idx) {
+        currentStageIdx = (idx + STAGES.length) % STAGES.length;
+        selectedMarkerIdx = -1;
+        const st = STAGES[currentStageIdx];
+        stageAnimalBadge.textContent = `${st.id}: ${st.animal}`;
+        stageDiffBadge.textContent = st.diff;
+        inspectorTag.textContent = st.code;
+        inspectorTitle.textContent = `${st.title} — ${st.env}`;
+        inspectorDesc.textContent = st.summary;
+        if (btnPlayStage && STAGE_PLAY_HREFS[st.id]) {
+          btnPlayStage.href = STAGE_PLAY_HREFS[st.id];
+          btnPlayStageLabel.textContent = `Jogar ${st.id}`;
+        }
+        renderTabs();
+      }
+
+      document.getElementById('btnPrevStage').addEventListener('click', () => selectStage(currentStageIdx - 1));
+      document.getElementById('btnNextStage').addEventListener('click', () => selectStage(currentStageIdx + 1));
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') selectStage(currentStageIdx - 1);
+        else if (e.key === 'ArrowRight') selectStage(currentStageIdx + 1);
+        else if (['1', '2', '3', '4', '5'].includes(e.key)) selectStage(Number(e.key) - 1);
+      });
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width) * W;
+        const my = ((e.clientY - rect.top) / rect.height) * H;
+        const st = STAGES[currentStageIdx];
+        let hitIdx = -1;
+        st.markers.forEach((m, i) => {
+          if (Math.hypot(mx - m.x, my - m.y) < 26) hitIdx = i;
+        });
+        if (hitIdx >= 0) {
+          selectedMarkerIdx = hitIdx;
+          const m = st.markers[hitIdx];
+          inspectorTag.textContent = `${st.id} • ${m.label.toUpperCase()}`;
+          inspectorTitle.textContent = `${m.label} (${st.title})`;
+          inspectorDesc.textContent = m.detail;
+        }
+      });
+
+      function markerColor(kind) {
+        if (kind === 'entry' || kind === 'exit') return '#88D982';
+        if (kind === 'animal' || kind === 'puzzle') return '#FCD34D';
+        if (kind === 'enemy' || kind === 'boss') return '#EF4444';
+        if (kind === 'checkpoint') return '#FFB68F';
+        return '#D3E5F3';
+      }
+
+      function drawBlueprint() {
+        timeTick += 0.05;
+        const st = STAGES[currentStageIdx];
+
+        // Sky gradient
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, st.theme.skyTop);
+        grad.addColorStop(1, st.theme.skyBot);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Blueprint grid overlay
+        ctx.strokeStyle = 'rgba(4, 21, 31, 0.08)';
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < W; gx += 40) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
+        for (let gy = 0; gy < H; gy += 40) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+        }
+
+        // Distant forest silhouettes
+        ctx.fillStyle = st.theme.tree;
+        for (let tx = 20; tx < W; tx += 95) {
+          ctx.fillRect(tx + 14, 150, 18, 250);
+          ctx.beginPath();
+          ctx.arc(tx + 23, 140, 38, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Zones (Ground, Water, Boss Arena)
+        for (const z of st.zones) {
+          if (z.water) {
+            ctx.fillStyle = st.theme.water;
+            ctx.fillRect(z.x, z.y, z.w, H - z.y);
+            ctx.fillStyle = '#7DD3FC';
+            ctx.fillRect(z.x, z.y, z.w, 6);
+          } else {
+            ctx.fillStyle = st.theme.ground;
+            ctx.fillRect(z.x, z.y, z.w, H - z.y);
+            ctx.fillStyle = st.theme.grass;
+            ctx.fillRect(z.x, z.y, z.w, 12);
+            if (atlasReady) {
+              const gKey = (st.id === '1-3' || st.id === '1-5') ? 'w1_f5_elemento_03' : 'w1_f1_elemento_04';
+              const fr = ATLAS_FRAMES[gKey];
+              const tileW = 76;
+              for (let tx = z.x; tx < z.x + z.w; tx += tileW) {
+                const dw = Math.min(tileW, z.x + z.w - tx);
+                const sw = Math.round((dw / tileW) * fr.w);
+                ctx.save();
+                ctx.imageSmoothingEnabled = false;
+                ctx.drawImage(mundo1Atlas, fr.x, fr.y, sw, fr.h, Math.round(tx), Math.round(z.y - 4), Math.round(dw), 46);
+                ctx.restore();
+              }
+            }
+          }
+          if (z.boss) {
+            ctx.strokeStyle = 'rgba(239, 68, 68, 0.65)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 4]);
+            ctx.strokeRect(z.x + 4, 220, z.w - 8, z.y - 220);
+            ctx.setLineDash([]);
+          }
+          // Zone label banner
+          ctx.fillStyle = 'rgba(4, 21, 31, 0.78)';
+          ctx.fillRect(z.x + 6, 468, z.w - 12, 26);
+          ctx.fillStyle = '#FCD34D';
+          ctx.font = 'bold 12px Capriola, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(z.label, z.x + z.w / 2, 485);
+        }
+
+        // Vines if present
+        if (st.vines) {
+          for (const v of st.vines) {
+            if (atlasReady) {
+              for (let vy = v.topY; vy < v.bottomY; vy += 58) {
+                const vh = Math.min(60, v.bottomY - vy);
+                drawAtlasSprite('w1_f2_elemento_06', v.x - 13, vy, 26, vh);
+              }
+            } else {
+              ctx.fillStyle = '#22C55E';
+              ctx.fillRect(v.x - 3, v.topY, 6, v.bottomY - v.topY);
+              for (let vy = v.topY + 12; vy < v.bottomY; vy += 24) {
+                ctx.fillRect(v.x - 8, vy, 6, 4);
+                ctx.fillRect(v.x + 2, vy + 10, 6, 4);
+              }
+            }
+          }
+        }
+
+        // Platforms & puzzles
+        for (const p of st.platforms) {
+          if (p.kind === 'stone') {
+            if (!drawAtlasSprite('w1_f2_elemento_04', p.x - 4, p.y - 10, p.w + 8, 28)) {
+              ctx.fillStyle = '#64748B';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.fillStyle = '#88D982';
+              ctx.fillRect(p.x + 4, p.y, p.w - 8, 4);
+            }
+          } else if (p.kind === 'moving' || p.kind === 'swing') {
+            const dx = p.kind === 'moving' ? Math.sin(timeTick) * 10 : 0;
+            const dy = p.kind === 'swing' ? Math.sin(timeTick * 1.4) * 5 : 0;
+            const sprKey = p.kind === 'swing' ? 'w1_f4_elemento_04' : 'w1_f2_elemento_05';
+            const sh = p.kind === 'swing' ? 42 : 28;
+            const sy = p.kind === 'swing' ? p.y + dy - 22 : p.y + dy - 8;
+            if (!drawAtlasSprite(sprKey, p.x + dx - 4, sy, p.w + 8, sh)) {
+              ctx.fillStyle = '#D97706';
+              ctx.fillRect(p.x + dx, p.y + dy, p.w, p.h);
+              ctx.fillStyle = '#FCD34D';
+              ctx.fillRect(p.x + dx + 3, p.y + dy + 2, p.w - 6, 4);
+            }
+          } else if (p.kind === 'ruin') {
+            if (p.h <= 24) {
+              if (!drawAtlasSprite('w1_f3_elemento_05', p.x - 2, p.y - 6, p.w + 4, 34)) {
+                ctx.fillStyle = '#475569';
+                ctx.fillRect(p.x, p.y, p.w, p.h);
+              }
+            } else {
+              ctx.fillStyle = '#475569';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.fillStyle = '#94A3B8';
+              ctx.fillRect(p.x + 2, p.y + 2, p.w - 4, 4);
+            }
+          } else if (p.kind === 'log') {
+            if (!drawAtlasSprite('w1_f3_elemento_04', p.x - 6, p.y + 8, p.w + 12, p.h - 4)) {
+              ctx.fillStyle = '#7C3E18';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.fillStyle = '#A16207';
+              ctx.fillRect(p.x + 4, p.y + 4, p.w - 8, p.h - 8);
+            }
+          } else if (p.kind === 'puzzle') {
+            if (!drawAtlasSprite('w1_f5_elemento_04', p.x - 6, p.y + 4, p.w + 12, p.h - 2)) {
+              ctx.fillStyle = 'rgba(252, 211, 77, 0.25)';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.strokeStyle = '#FCD34D';
+              ctx.lineWidth = 2;
+              ctx.strokeRect(p.x, p.y, p.w, p.h);
+            }
+          } else {
+            const branchKey = st.id === '1-4' ? 'w1_f4_elemento_05' : 'w1_f1_elemento_05';
+            if (!drawAtlasSprite(branchKey, p.x - 6, p.y - 8, p.w + 12, 38)) {
+              ctx.fillStyle = '#5F2803';
+              ctx.fillRect(p.x, p.y, p.w, p.h);
+              ctx.fillStyle = '#1B6D24';
+              ctx.fillRect(p.x, p.y, p.w, 5);
+            }
+          }
+        }
+
+        // Top Stage Banner inside Canvas
+        ctx.fillStyle = 'rgba(16, 33, 43, 0.9)';
+        ctx.fillRect(20, 16, W - 40, 44);
+        ctx.strokeStyle = '#7C3E18';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(20, 16, W - 40, 44);
+        ctx.fillStyle = '#FCD34D';
+        ctx.font = '22px Boogaloo, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${st.code}: ${st.title.toUpperCase()}`, 36, 45);
+        ctx.fillStyle = '#D3E5F3';
+        ctx.font = '13px Capriola, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText(`Mecânica: ${st.mechanic}`, W - 36, 43);
+
+        // Interactive Markers with Atlas HD Sprites
+        st.markers.forEach((m, idx) => {
+          const col = markerColor(m.kind);
+          const isSel = idx === selectedMarkerIdx;
+          const bob = Math.sin(timeTick * 1.5 + idx) * 2.5;
+          const sprKey = markerSpriteKey(st.id, m);
+
+          ctx.save();
+          if (sprKey && atlasReady) {
+            const fr = ATLAS_FRAMES[sprKey];
+            const maxDim = m.kind === 'boss' ? 56 : (m.kind === 'animal' || m.kind === 'exit' ? 46 : 38);
+            const scale = Math.min(maxDim / fr.w, maxDim / fr.h);
+            const dw = Math.round(fr.w * scale);
+            const dh = Math.round(fr.h * scale);
+
+            // Subtle selection / kind ring behind sprite
+            ctx.fillStyle = 'rgba(4, 21, 31, 0.55)';
+            ctx.beginPath();
+            ctx.arc(m.x, m.y + bob, isSel ? 24 : 18, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = isSel ? '#FFFFFF' : col;
+            ctx.lineWidth = isSel ? 2.5 : 1.8;
+            ctx.stroke();
+
+            drawAtlasSprite(sprKey, m.x - dw / 2, m.y + bob - dh / 2, dw, dh);
+          } else {
+            const r = isSel ? 15 : 12;
+            ctx.fillStyle = '#04151F';
+            ctx.beginPath();
+            ctx.arc(m.x, m.y + bob, r + 3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = col;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y + bob, r, 0, Math.PI * 2);
+            ctx.fill();
+            if (isSel) {
+              ctx.strokeStyle = '#FFFFFF';
+              ctx.lineWidth = 2.5;
+              ctx.stroke();
+            }
+          }
+
+          // Label pill
+          ctx.font = 'bold 11px "Sometype Mono", monospace';
+          const tw = ctx.measureText(m.label).width + 12;
+          ctx.fillStyle = 'rgba(4, 21, 31, 0.9)';
+          ctx.fillRect(m.x - tw / 2, m.y + bob - 40, tw, 16);
+          ctx.fillStyle = col;
+          ctx.textAlign = 'center';
+          ctx.fillText(m.label, m.x, m.y + bob - 28);
+          ctx.restore();
+        });
+
+        requestAnimationFrame(drawBlueprint);
+      }
+
+      selectStage(0);
+      requestAnimationFrame(drawBlueprint);
+    })();
+  </script>
+
+
+</body></html>

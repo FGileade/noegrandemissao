@@ -1,0 +1,747 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noé: A Grande Missão — Tela da Arca</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'gold': '#FCD34D',
+        'light-primary': '#5F2803',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3E18',
+        'light-on-primary-container': '#FFAE83',
+        'light-secondary': '#1B6D24',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A0F399',
+        'light-on-secondary-container': '#217128',
+        'light-tertiary': '#003A67',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00518D',
+        'light-on-tertiary-container': '#96C4FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FAFF',
+        'light-on-background': '#0C1D27',
+        'light-surface': '#F5FAFF',
+        'light-surface-dim': '#CBDCEA',
+        'light-surface-bright': '#F5FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF5FF',
+        'light-surface-container': '#DEF0FE',
+        'light-surface-container-high': '#D9EBF9',
+        'light-surface-container-highest': '#D3E5F3',
+        'light-on-surface': '#0C1D27',
+        'light-surface-variant': '#F6DED3',
+        'light-on-surface-variant': '#53433C',
+        'light-outline': '#86736A',
+        'light-outline-variant': '#D9C2B7',
+        'light-inverse-surface': '#22323D',
+        'light-inverse-on-surface': '#E4F3FF',
+        'light-inverse-primary': '#FFB68F',
+        'dark-primary': '#FFB68F',
+        'dark-on-primary': '#542100',
+        'dark-primary-container': '#7C3E18',
+        'dark-on-primary-container': '#FFAE83',
+        'dark-secondary': '#88D982',
+        'dark-on-secondary': '#003909',
+        'dark-secondary-container': '#005B14',
+        'dark-on-secondary-container': '#81D27C',
+        'dark-tertiary': '#A0C9FF',
+        'dark-on-tertiary': '#00325A',
+        'dark-tertiary-container': '#00518D',
+        'dark-on-tertiary-container': '#96C4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#04151F',
+        'dark-on-background': '#D3E5F3',
+        'dark-surface': '#04151F',
+        'dark-surface-dim': '#04151F',
+        'dark-surface-bright': '#2B3B46',
+        'dark-surface-container-lowest': '#011019',
+        'dark-surface-container-low': '#0C1D27',
+        'dark-surface-container': '#10212B',
+        'dark-surface-container-high': '#1B2C36',
+        'dark-surface-container-highest': '#263741',
+        'dark-on-surface': '#D3E5F3',
+        'dark-surface-variant': '#53433C',
+        'dark-on-surface-variant': '#D9C2B7',
+        'dark-outline': '#A18D83',
+        'dark-outline-variant': '#53433C',
+        'dark-inverse-surface': '#D3E5F3',
+        'dark-inverse-on-surface': '#22323D',
+        'dark-inverse-primary': '#8F4D26',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    canvas#arkCanvas, canvas.sprite-thumb {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .wood-plaque {
+      background: linear-gradient(180deg, #8F4D26 0%, #6A3210 100%);
+      box-shadow: inset 0 2px 0 rgba(255, 219, 170, 0.3), 0 4px 0 #251105;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Game Shell & Ark Hub Header -->
+  <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-sm">
+    <!-- Left Wood Plaque: Ark Title -->
+    <div class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
+      <span class="material-symbols-outlined text-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">sailing</span>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-gold tracking-wide">
+        ARCA DE NOÉ — CENTRO DE JORNADA
+      </h1>
+    </div>
+
+    <!-- Right: Total Rescued Counter + Navigation Buttons -->
+    <div class="flex flex-wrap items-center gap-gutter-sm">
+      <div class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
+        <span class="material-symbols-outlined text-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pets</span>
+        <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary">NA ARCA</span>
+        <!-- COMPONENT: badge-numeric -->
+        <span id="arkCountBadge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-full tabular-nums">
+          <span id="arkCountText" data-design-text-token="label-sm" class="font-body text-label-sm">1/25</span>
+        </span>
+      </div>
+
+      <!-- HUD Action Buttons -->
+      <div class="flex items-center gap-gutter-xs">
+        <a href="../mapa-mundos/MapaDeMundos.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Ir para o Mapa de Mundos" title="Mapa de Mundos" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined">map</span>
+        </a>
+        <a href="../fase-1-floresta/Fase1AFloresta.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Jogar Fase 1-1" title="Jogar Fase 1-1" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-light-secondary-container border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined">play_arrow</span>
+        </a>
+        <button id="btnSound" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar som" title="Som" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+          <span id="soundIcon" class="material-symbols-outlined">volume_up</span>
+        </button>
+        <button id="btnHelp" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Sobre a Arca" title="Ajuda" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined">help</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 16:9 Interactive Ark Deck Viewport -->
+  <main class="w-full max-w-6xl flex flex-col items-center gap-gutter-sm flex-1 justify-center">
+    <div class="relative w-full aspect-video bg-dark-surface-container-lowest rounded-lg border-4 border-light-primary-container shadow-2xl overflow-hidden">
+      <canvas id="arkCanvas" width="960" height="540" class="w-full h-full block"></canvas>
+
+      <!-- Live Journey Status Banner -->
+      <div class="pointer-events-none hidden sm:block absolute top-3 left-1/2 -translate-x-1/2 px-gutter-md py-gutter-xs bg-dark-surface-container/90 border-2 border-gold rounded-full shadow-lg">
+        <span id="arkToastText" data-design-text-token="label-sm" class="font-body text-label-sm text-gold">
+          Cada animal resgatado ocupa seu lugar na Arca! Clique nos cards abaixo para simular.
+        </span>
+      </div>
+    </div>
+
+    <!-- Bottom Journey Hub Panel: World Filter + 5 Animal Slots -->
+    <section aria-label="Animais por Mundo" class="w-full flex flex-col gap-gutter-sm bg-dark-surface-container p-gutter-sm rounded-lg border-2 border-light-primary-container">
+      <!-- Top Row: World Filter Tabs + Quick Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div id="worldFilterTabs" class="flex flex-wrap items-center gap-gutter-xs">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button id="btnJournal" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-surface-container-high text-gold border border-gold rounded-md font-body text-label-sm hover:bg-dark-surface-bright">
+            <span class="material-symbols-outlined text-body-md">menu_book</span>
+            <span>Livro da Jornada</span>
+          </button>
+          <button id="btnFillDemo" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-surface-container-high text-gold border border-gold rounded-md font-body text-label-sm hover:bg-dark-surface-bright">
+            <span class="material-symbols-outlined text-body-md">auto_awesome</span>
+            <span>Preencher Mundo</span>
+          </button>
+          <a href="../mapa-mundos/MapaDeMundos.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary border-2 border-gold rounded-md shadow-sm hover:brightness-110">
+            <span class="material-symbols-outlined text-title-md">map</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Explorar Mapa</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 5-Animal Grid for Selected World -->
+      <div id="animalsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm items-stretch">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Help Modal -->
+  <dialog id="helpModal" class="bg-transparent p-0 backdrop:bg-dark-surface-container-lowest/80 max-w-md w-full">
+    <div data-component-id="modal-dialog" data-component-type="modal" class="wood-plaque rounded-lg border-4 border-dark-surface-container-lowest p-gutter-lg text-light-on-primary shadow-2xl">
+      <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-gold">
+          CENTRO DA ARCA
+        </h2>
+        <button id="btnCloseHelp" type="button" aria-label="Fechar" class="w-10 h-10 rounded-md bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <ul class="space-y-gutter-sm font-body text-body-md">
+        <li><strong class="text-gold">Centro da Jornada:</strong> A Arca reúne os 25 animais dos 5 mundos conforme Noé conclui cada fase.</li>
+        <li><strong class="text-gold">Convés Vivo:</strong> Os animais resgatados aparecem diretamente no convés da Arca ao lado de Noé.</li>
+        <li><strong class="text-gold">Livro da Jornada:</strong> Consulte fragmentos bíblicos, Folhas da Criação, estrelas e mundos concluídos.</li>
+      </ul>
+      <div class="mt-gutter-md flex justify-end">
+        <button id="btnOkHelp" type="button" class="px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary border-2 border-gold rounded-md font-body text-label-lg">
+          Entendi
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Livro da Jornada Modal -->
+  <dialog id="journalModal" class="bg-transparent p-0 backdrop:bg-dark-surface-container-lowest/80 max-w-lg w-full">
+    <div data-component-id="modal-dialog" data-component-type="modal" class="p-gutter-lg bg-dark-surface-container text-dark-on-surface border-2 border-gold rounded-lg shadow-2xl">
+      <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-gold">
+          LIVRO DA JORNADA
+        </h2>
+        <button id="btnCloseJournal" type="button" aria-label="Fechar Livro da Jornada" class="w-10 h-10 rounded-md bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-xs mb-gutter-md font-body text-label-sm tabular-nums">
+        <div class="p-gutter-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant flex items-center gap-gutter-xs">
+          <canvas data-collectible="ark" width="36" height="36" class="sprite-thumb w-9 h-9 shrink-0"></canvas>
+          <div>
+            <span class="text-dark-on-surface-variant block">Animais</span>
+            <strong id="jAnimals" class="text-gold text-title-md">1/25</strong>
+          </div>
+        </div>
+        <div class="p-gutter-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant flex items-center gap-gutter-xs">
+          <canvas data-collectible="scroll" width="36" height="36" class="sprite-thumb w-9 h-9 shrink-0"></canvas>
+          <div>
+            <span class="text-dark-on-surface-variant block">Fragmentos</span>
+            <strong id="jScrolls" class="text-gold text-title-md">0/75</strong>
+          </div>
+        </div>
+        <div class="p-gutter-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant flex items-center gap-gutter-xs">
+          <canvas data-collectible="leaf" width="36" height="36" class="sprite-thumb w-9 h-9 shrink-0"></canvas>
+          <div>
+            <span class="text-dark-on-surface-variant block">Folhas</span>
+            <strong id="jLeaves" class="text-dark-secondary text-title-md">0/25</strong>
+          </div>
+        </div>
+        <div class="p-gutter-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant flex items-center gap-gutter-xs">
+          <canvas data-collectible="grain" width="36" height="36" class="sprite-thumb w-9 h-9 shrink-0"></canvas>
+          <div>
+            <span class="text-dark-on-surface-variant block">Estrelas</span>
+            <strong id="jStars" class="text-gold text-title-md">0/75</strong>
+          </div>
+        </div>
+        <div class="p-gutter-sm rounded-md bg-dark-surface-container-high border border-dark-outline-variant col-span-2 sm:col-span-2 flex items-center gap-gutter-xs">
+          <canvas data-collectible="altar_on" width="36" height="36" class="sprite-thumb w-9 h-9 shrink-0"></canvas>
+          <div>
+            <span class="text-dark-on-surface-variant block">Mundos Concluídos</span>
+            <strong id="jWorlds" class="text-dark-on-surface text-title-md">0/5</strong>
+          </div>
+        </div>
+      </div>
+      <div class="p-gutter-md bg-dark-surface-container-high rounded-md border border-light-primary-container mb-gutter-md">
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-gold block mb-1">PASSAGEM DESBLOQUEADA (MUNDO 1)</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">
+          “Assim fez Noé; conforme a tudo o que Deus lhe mandou, assim o fez.” — Gênesis 6:22
+        </p>
+      </div>
+      <div class="flex justify-end">
+        <button id="btnOkJournal" type="button" class="px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary border-2 border-gold rounded-md font-body text-label-lg">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="922487b0edf210a7===../../images/sprites/noah_atlas.png|||d156555dfad27cbb===../../images/sprites/collectibles_arca_transparent.png|||919ac6e5504a7d34===../../uploads/w1_f1_tucano-299c09.png|||27c535b565f3a6b1===../../uploads/w1_f2_macaco-8e552d.png|||9c06a72fbcd0f28d===../../uploads/w1_f3_onca-1595cc.png|||7c9ae93f87b0ad77===../../uploads/w1_f4_preguica-5da6c7.png|||3bc9d9728110d874===../../uploads/w1_f5_arara-3c6590.png|||b3711b3864f26a2a===../../uploads/w2_f1_camelo-c2e79c.png|||a35a4ceb62cfee19===../../uploads/w2_f2_escorpiao-a18848.png|||3f77b5d36efe8a1d===../../uploads/w2_f3_lagarto-9e4440.png|||97e5f69763730293===../../uploads/w2_f4_suricato-e652d3.png|||43cbeae7ae9d4ac2===../../uploads/w2_f5_raposa-6485dc.png|||b44b48fa8e3f53c1===../../uploads/w3_f1_aguia-26fe0b.png|||8152b992c499cf77===../../uploads/w3_f2_cabra_montes-c45ece.png|||1e710f24daff22f4===../../uploads/w3_f3_carneiro-c7c882.png|||4a8cf92bcaefbedb===../../uploads/w3_f4_puma-02d154.png|||f8333356e02fc891===../../uploads/w3_f5_condor-08edb2.png|||654246e7ef7cc7a4===../../images/sprites/mundo4_neve_transparent.png|||c970551a955146e6===../../images/sprites/mundo5_oceano_transparent.png">
+    (() => {
+      const canvas = document.getElementById('arkCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const noahAtlas = new Image();
+      let noahReady = false;
+      noahAtlas.onload = () => { noahReady = true; };
+      noahAtlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBElq7VzunHdi3LbHE2qOZt8v5rRBmF4OuVYrJt10SmiwsNSZxDyy63VSw_8lU1-QNzoTyl8BlTbeANTnrhioxQAAN02HaQDXB1GwQwWHvPBa6ChzFAvOeOQ7Wp20PPX_EyzaBZ2Y4D2uvOjVRSHqX3aUDlrERswlJkMq9Rv_QY7HxkqPnUhmE7aiArB41z3pXZKklxIoBaSyNQD-iMUyI4YezGJcTHctumvXuO7NiClj5s-A';
+
+      const collectiblesAtlas = new Image();
+      let collectiblesReady = false;
+      const COLLECTIBLE_RECTS = {
+        grain: { x: 15, y: 25, w: 221, h: 232 },
+        scroll: { x: 266, y: 25, w: 231, h: 232 },
+        fruit: { x: 808, y: 46, w: 181, h: 200 },
+        leaf: { x: 557, y: 51, w: 165, h: 201 },
+        ark: { x: 563, y: 378, w: 411, h: 268 },
+        altar_off: { x: 51, y: 511, w: 154, h: 293 },
+        altar_on: { x: 302, y: 511, w: 164, h: 293 },
+        ark_sailing: { x: 568, y: 742, w: 400, h: 252 }
+      };
+
+      function drawThumbFit(tCanvas, img, rect) {
+        if (!tCanvas || !img || !img.complete || img.naturalWidth === 0) return;
+        const tCtx = tCanvas.getContext('2d');
+        tCtx.imageSmoothingEnabled = false;
+        tCtx.clearRect(0, 0, tCanvas.width, tCanvas.height);
+        const sx = rect ? rect.x : 0;
+        const sy = rect ? rect.y : 0;
+        const sw = rect ? rect.w : img.naturalWidth;
+        const sh = rect ? rect.h : img.naturalHeight;
+        const scale = Math.min(tCanvas.width / sw, tCanvas.height / sh);
+        const dw = Math.round(sw * scale);
+        const dh = Math.round(sh * scale);
+        const dx = Math.round((tCanvas.width - dw) / 2);
+        const dy = Math.round((tCanvas.height - dh) / 2);
+        tCtx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      }
+
+      function renderJournalThumbs() {
+        document.querySelectorAll('canvas[data-collectible]').forEach((el) => {
+          const key = el.getAttribute('data-collectible');
+          if (COLLECTIBLE_RECTS[key]) drawThumbFit(el, collectiblesAtlas, COLLECTIBLE_RECTS[key]);
+        });
+      }
+
+      collectiblesAtlas.onload = () => {
+        collectiblesReady = true;
+        renderJournalThumbs();
+      };
+      collectiblesAtlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDeaDhBQrKYLONztCue3TZgBXAJH8lEFnSiKTp78nvCiE7_9JMwQYK_ipm-xUuXExwpvTbPsYubSkj176xvfN4sBxF2cWmZwqsAGiOnjuBxPFnS-F-HCs1HENnHffJAD__ux1KGvXeIOMj-ta4FxzoEAXse-qLRUPBa87v12fpv97SL0xQ1CwwaweSYE_7m3Hiee46v8jFtv2BbD1eL7LSwVxHXlvHSDbjKbPOhNX4s6wksQ34ngt0KBxVL5c7zodxkS2pilw9R';
+
+      const ANIMAL_FILES = {
+        '1-1': 'https://lh3.googleusercontent.com/aida/ALJJyrD_FHSb46tODZhA2RnsZPupiTYSVWRppbP_xXFNOSa-W17L4fhubT9OwhdZ4STj5DjCHwwCpooAsjOt2ntI6dsK3sXl-dBrkpEArpBOR871BHRqg2ssOAdNAfdl6gtJ585JleZjWgPnVBoUzaDQ3xFBQz1mcCd6oJLp_WWqrGYsO8GZVMkfjWK0EHw1KJgLPTAjcAp_PaIXQqy9qDOoxDSBDymqqTS9Z8j4-BkFSpZF6J9iyxajTUP5OvA',
+        '1-2': 'https://lh3.googleusercontent.com/aida/ALJJyrC9My4MkLvDgtNkJbwTa7mTvWMML46JpXbVMWfS90q4Q_rE6nG9XB-4HzkCeAp9470RwRHTQ_E2zSRputSLVolY3BV3UtHpTar_7U6kF1c7wNaC86IGd_p2ci2cF61syzbxepAn6U98UFYwqQU7iw8pKkthV0CqPvfYIh4WiAr23yFxRX-zfqjnDBlwXVR6uDZefdXxeb_e-7op8vAb3UPYcWOGqbONM0MetTmvQs1erA_Y-I9EGW-E2Wc',
+        '1-3': 'https://lh3.googleusercontent.com/aida/ALJJyrDkDMJyos_k7IABgMslSXqNWks6lnALgO8JZZT4dGs3RHPyBqeyBaXMri41oRXLZCRl5WGd-MyfxrvlQJ-hyTZRCo3b5fe7uU23kymQfFs-GbZjL2oDlxf7nvrFTteFKvrxwR674aNAsshig7ZmI1viFWMvCtWVS4qJXmZ_wIJ7zPS6YGymGJmU69mOJoSZv1kAxL3E0eVGh3h6o6cMchfoh2_GJ8yuYvbDqks6Lf3nr0mIyBlVh85VpQ',
+        '1-4': 'https://lh3.googleusercontent.com/aida/ALJJyrAQn3hHX8y2kfifuOQJ_NbfHJ4RfOH5GL-lWaPJlxb43h6iFgROmM2znER83c1aNe6SixdDV_cJkS6frmOtmcgNWkEcMIgF9rJcx5C8xOpn0hi28vlBNSjsT96mwTb-w8a4naruJUrjqErb44Eaw9A2P1MpvKGzkckMOUwRC1HnenOk85W4tVO45SL2e_4YxLWEfqIORUS2Iq5HNYHq4AbmetnrLheaHANVcdx_C-Jt1X0wXDOJDVLuV98',
+        '1-5': 'https://lh3.googleusercontent.com/aida/ALJJyrBAlRnEBbBaw8gYtQYNyXiVR8_xzA1z2qpiCPzCRwjC-3fBy_oswmYcbRPHH28LKFl_iLmQDltARSFpXCQ11dDjMswTPINviSoT13VQFo0sSkPiewl7jEpqarr-_jNjVNKmIepnLBBO6NqMOvKdLs9eP4ZEc_hSwOOxbsVbMSAR7pRBrdnlFXX25vaCMzPjYl13kwB1cvuWqC_T4rUZ60xDfsfPXpzuw0NpsWOi5le_2vsHsHqfBEzE6QU',
+        '2-1': 'https://lh3.googleusercontent.com/aida/ALJJyrCiKUu9obidYgWjQgPNJjHwXIUfnjqQIvkrwHKnxlVV5pX6MrS5ppemCwoKml6PsTF2y4f4DO94mYztY5SPOZ4JzEj3gJLJILexALaa1YQFExaAEL5loAvZtYuZdIIAQDTCjj9q1FQtdB0gH1XAG4AJTz6lKHP9d9tuOZxlLa6fLxSF55rYyAadluT3sEaAhxQnzgp28ESWoSz393Y2xVtRAcyK-5sYc1igDi6vg-DVKYBL40eW0ALo9ro',
+        '2-2': 'https://lh3.googleusercontent.com/aida/ALJJyrB9Ph-f7Lj6pazdE5QraVToN6yYa_UzDbCVh0q1HO1h_WVUhgiqXfClQezFAojEb46ee6TvR5zXMFv-NmZw5MTMnxocuBtWmeO5IU6jeUiFx9-cOmYhO39Jho0MnNWhMXm1uF801bfjFtfa4XHXiFZk-a4j9gnXqYzyASJzIZ75qSdrVuthD73W-LczICepUoM5wHii-l7c9i3B9znO4POG5uOv5dRwgAnCbv5-nwUL_JXEs6U3DY6tx7w',
+        '2-3': 'https://lh3.googleusercontent.com/aida/ALJJyrBDxWSSdQvr2LFdUokBX47sgMl00h-ZhkuCvP_Zd4-vQ-HNFNn0O7XyleWfMzwa4342a8eDZlrJzUddMOC3hVHcDM_otD_4d5vuz_8EA0B6MolTgCSNuMOvj1RfWqO9RvZ5C6jk77tj0FVLkjcz5uXUz3r8UXwX7J141B7Gio21mXG62GNx-toy4eUrY8XYQ9GjJQYl8SnjnHdm6CpiMw3xZazcA-zk8DtLNxCK2ml0PNrI7EnnieXlaGs',
+        '2-4': 'https://lh3.googleusercontent.com/aida/ALJJyrDi4GAupj5pbmWskfmkEMj1K6hXTinRyI6kaC7u7PYraJ26i3PuNuHtgYtorcEiz4QBm3EgRZRglNrV0ZZNSA1gEEyj-uAcgdQsUMV-Pu_5HIEvsMS3-E2WYujcDhBQa-4BmzqDVr-yHu9pMqj9fHmOj5pegg0Vk_iiIL_t8SY3aBbyCEAF2n3fj6d5ylnxlFl6dILlLmyDxG9n592vw6CzS6GK8dt5gFoPxnDyzyzczkWSJSLC9x6nAt4',
+        '2-5': 'https://lh3.googleusercontent.com/aida/ALJJyrAoRF-HR0L4NRl7chPppQpW3ElJaDFYHBD1kX_XshUaJi3oK0Azfa_Grz3eTCngrob1ocqh9-k7ClXp4SIPZ6YHNAQpaGtrvBgTh0aq4hLGO1sCT2iHETrzFze5x3UJxBD-9gdZ_4IRMiW13VaxJhAw96d7S2dlf4fjfi2Kdp6ZV3aOkdcWSl_HMSRFGOy06usQE5-oPPDXwhC-bE9u-_2iRha3SlReZWOQfTqSm1T60Wt3rCzaNKjMyg',
+        '3-1': 'https://lh3.googleusercontent.com/aida/ALJJyrDY9VBt2-GNJlI4W0egASPFcyIphg2Ku3nG62erjtajtiYGcrEd56du1Dkyp7ngzVXFg6Hk1KPheV72aaFjynZP7mnRloQEFSSZ1kyda83UnU5DD0oEMbmKGQqQVsEMDH2p8H0hA2pKf8apGKF2Pdo4bEQoi58__wLMZpzmLxovOgRphPANi6BuV0ShU20fcNih8NRvpQMe69rE2rPcCwj9pQ3xrrctyCWylmxtlHk-pSF5dVRwJMQYc1Y',
+        '3-2': 'https://lh3.googleusercontent.com/aida/ALJJyrBEAs5eHzJoRpOFFPKzpFzJNfTcHkv6xqHvLJqq2wvN5KVIEB9T11Gt63pyMClYggI1UuoKYgMb4MO-qsl97wfLVv1f9Q7kZqp6UZcRJ5S1eSZZ_xBHAMTO9MaMBIZ5qptHSr8IYrhxxVj1vEI0T3l8DvKHx5nvrtGkDPfnBUOLfqO5dyCTb2b7nE4S2FMLt2lcPIWL7N-6EgOI7FEvoj8iP19a7HFMv2t6txAagwyz0VVcXlL8s4o1huU',
+        '3-3': 'https://lh3.googleusercontent.com/aida/ALJJyrBOG6dC4KH1dXezeJmMFOz4e0uePnSqjTlQA1T757waz9Vd7yI9rW8HLefOIf8tJYAdYuTeDr_GQLSvnz_BtaERMpaLBwvPnacC2XPqL1tFgRbXuRB0DKx4d4Wvb7mCuSUmySdgwZD_1-9v3KglXsWyaEGA3_XPybocKfsX9HkEkepeg9XWS6SNe9ddKM2UQHPOSUFs6DqCYqkGwrNDEYmEvgeixbh4G6Dizfh-nQoBnBxtRqmJOO4GmH0',
+        '3-4': 'https://lh3.googleusercontent.com/aida/ALJJyrBZN_1bB_oaBbBmxhk-oWcpaWtM3KpEIMfl5vZ3djX626vdlH1yBP4VZsbj6syMpTl1lwGaMgYQtAuf8nJRb5FgE-uf3qFUyfJT43NJAm6Z7hZ5wYYmnR-GJ459ihWwbASU8M4OEAso0yygz0Qc0EkVI9QjbIyrY7sYAAHemaG6frG0ea_UW4Za_gLrUS0J-vYpe6WhFh7jI7b8OMe9ZPSiqpawzPQeRk3OjlHpTyi35VeS4Tjg1Ajj2AU',
+        '3-5': 'https://lh3.googleusercontent.com/aida/ALJJyrA6tZ8_9aHzDqBGuLX08XEmbASkgOJrSXah4FpFw_W2lOgrdvyoEWN_T8RaX93T16DMvKz71scjGiuDzYMvq2Fgh4SWDnaBFOdptoYMVnROlg2uun0Bim-OoyvdX1Tb3wDO9RZQjUJPhCOI2sY1AyVBmpKhI7Da7Skh5Lxgp63mGuBKkw4bm4wd5Kp9wnOhBEUuqUGmI0xdGWqqhD9ZWqqupgMf6R4V9xZJE4869m_1BFyNx5Ele_xmdAk'
+      };
+      const animalImgs = {};
+      Object.entries(ANIMAL_FILES).forEach(([code, src]) => {
+        const img = new Image();
+        img.src = src;
+        animalImgs[code] = img;
+      });
+
+      const mundo4Atlas = new Image();
+      mundo4Atlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDNNh_q2NTrJAoXBthuE96DXepJUkOYPxUEP-6l-QKrvGFa-IackO3oKBiCiMJSeeFMkYqA7FVp15BCeStkKl0i0Psg2nKbjicw4q8yZ1q9tYm613FmfbSd7IzkNc5VnK0e4Tt3KXAh7LOt-Z43OAesC6xIOM5HG0D7GCiWeIQZhTMdf04b4ECP6FKyzdt052jEOfB6Oblp3Auh4U94CxjLv3jBAKG2Y96TwcQLDIwVMmko9By_szj4Cw4S9f2ih5Lo';
+      const mundo5Atlas = new Image();
+      mundo5Atlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrCiUKNjGgyc2fxu0URKKh0NOyj7CthjYPYT7zjW-WFq3glMLLbgVekNE5XpSAAz4Qn8RQ7JUwM5jpAxwEdY8SNZ-wMDqgeAhSpt7V4V73mUagnmsrXEi3ZvbNAbKeVkI3EBaFBomWO_BxyZ6aX69puaPA_q-aWi1LZarG9pyq7eDAhRbDiksjoRgxzwX-6bMM7T2-WOqjrYWdC0hkQimzZTSkNNITVoCnH59G5SptLI3KGH95RPRPFlqaK8ActrWISMepU';
+      const ATLAS_RECTS = {
+        '4-1': { img: mundo4Atlas, x: 12, y: 12, w: 132, h: 95 },
+        '4-2': { img: mundo4Atlas, x: 149, y: 20, w: 142, h: 86 },
+        '4-3': { img: mundo4Atlas, x: 300, y: 10, w: 109, h: 89 },
+        '4-4': { img: mundo4Atlas, x: 726, y: 16, w: 91, h: 91 },
+        '4-5': { img: mundo4Atlas, x: 8, y: 126, w: 129, h: 88 },
+        '5-1': { img: mundo5Atlas, x: 13, y: 37, w: 209, h: 141 },
+        '5-2': { img: mundo5Atlas, x: 237, y: 20, w: 218, h: 161 },
+        '5-3': { img: mundo5Atlas, x: 686, y: 14, w: 104, h: 175 },
+        '5-4': { img: mundo5Atlas, x: 840, y: 17, w: 218, h: 172 },
+        '5-5': { img: mundo5Atlas, x: 13, y: 225, w: 397, h: 190 }
+      };
+
+      const WORLDS = [
+        {
+          id: 1, name: 'Floresta', icon: 'park', color: '#88D982',
+          animals: [
+            { code: '1-1', name: 'Tucano', challenge: 'Subir nas árvores' },
+            { code: '1-2', name: 'Macaco', challenge: 'Atravessar o rio' },
+            { code: '1-3', name: 'Onça-pintada', challenge: 'Empurrar troncos' },
+            { code: '1-4', name: 'Preguiça', challenge: 'Escalar árvores gigantes' },
+            { code: '1-5', name: 'Arara', challenge: 'Chefe: Javali Alfa' }
+          ]
+        },
+        {
+          id: 2, name: 'Deserto', icon: 'wb_sunny', color: '#FCD34D',
+          animals: [
+            { code: '2-1', name: 'Camelo', challenge: 'Atravessar dunas' },
+            { code: '2-2', name: 'Escorpião', challenge: 'Explorar cavernas' },
+            { code: '2-3', name: 'Lagarto', challenge: 'Areia movediça' },
+            { code: '2-4', name: 'Suricato', challenge: 'Encontrar túneis' },
+            { code: '2-5', name: 'Raposa-do-deserto', challenge: 'Chefe: Escorpião Gigante' }
+          ]
+        },
+        {
+          id: 3, name: 'Montanhas', icon: 'landscape', color: '#93C5FD',
+          animals: [
+            { code: '3-1', name: 'Águia', challenge: 'Escalar penhascos' },
+            { code: '3-2', name: 'Cabra-montês', challenge: 'Saltar sobre abismos' },
+            { code: '3-3', name: 'Carneiro', challenge: 'Resistir aos ventos' },
+            { code: '3-4', name: 'Puma', challenge: 'Explorar cavernas' },
+            { code: '3-5', name: 'Condor', challenge: 'Chefe: Águia Gigante' }
+          ]
+        },
+        {
+          id: 4, name: 'Neve', icon: 'ac_unit', color: '#E0F2FE',
+          animals: [
+            { code: '4-1', name: 'Urso-polar', challenge: 'Lagos congelados' },
+            { code: '4-2', name: 'Raposa-do-ártico', challenge: 'Escapar de avalanches' },
+            { code: '4-3', name: 'Lobo', challenge: 'Cavernas de gelo' },
+            { code: '4-4', name: 'Foca', challenge: 'Águas geladas' },
+            { code: '4-5', name: 'Pinguim', challenge: 'Chefe: Urso Territorial' }
+          ]
+        },
+        {
+          id: 5, name: 'Fundo do Mar', icon: 'water', color: '#67E8F9',
+          animals: [
+            { code: '5-1', name: 'Tartaruga-marinha', challenge: 'Aprender a mergulhar' },
+            { code: '5-2', name: 'Golfinho', challenge: 'Atravessar correntes' },
+            { code: '5-3', name: 'Cavalo-marinho', challenge: 'Explorar corais' },
+            { code: '5-4', name: 'Polvo', challenge: 'Puzzles submersos' },
+            { code: '5-5', name: 'Baleia', challenge: 'Chefe: Tubarão Gigante' }
+          ]
+        }
+      ];
+
+      // Start with 1-1 Tucano rescued as the initial milestone
+      const rescued = new Set(['1-1']);
+      let activeWorldIdx = 0;
+      let soundEnabled = true;
+      let tick = 0;
+
+      let audioCtx = null;
+      function chime(freq = 660) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.14);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.14);
+        } catch (e) {}
+      }
+
+      function syncUI() {
+        document.getElementById('arkCountText').textContent = `${rescued.size}/25`;
+
+        const tabsEl = document.getElementById('worldFilterTabs');
+        tabsEl.innerHTML = '';
+        WORLDS.forEach((w, idx) => {
+          const count = w.animals.filter(a => rescued.has(a.code)).length;
+          const isActive = idx === activeWorldIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md font-body text-label-sm transition-colors duration-state-change ${
+            isActive
+              ? 'bg-light-secondary text-light-on-secondary border-2 border-gold'
+              : 'bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant hover:bg-light-primary-container'
+          }`;
+          btn.innerHTML = `<span class="material-symbols-outlined text-body-md">${w.icon}</span><span>${w.id}. ${w.name} (${count}/5)</span>`;
+          btn.addEventListener('click', () => {
+            activeWorldIdx = idx;
+            chime(520);
+            syncUI();
+          });
+          tabsEl.appendChild(btn);
+        });
+
+        const gridEl = document.getElementById('animalsGrid');
+        gridEl.innerHTML = '';
+        const w = WORLDS[activeWorldIdx];
+        w.animals.forEach((a) => {
+          const isRescued = rescued.has(a.code);
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `h-full flex flex-col justify-between text-left p-gutter-sm rounded-md border-2 transition-colors duration-state-change ${
+            isRescued
+              ? 'bg-dark-surface-container-high border-gold text-dark-on-surface'
+              : 'bg-dark-surface-container-lowest border-dark-outline-variant text-dark-on-surface-variant hover:border-dark-outline'
+          }`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-gutter-xs mb-gutter-xs">
+              <span class="font-body text-label-sm px-gutter-xs py-gutter-xs rounded-sm bg-dark-surface-container text-gold tabular-nums">${a.code}</span>
+              <span class="font-body text-label-sm ${isRescued ? 'text-light-secondary-container' : 'text-dark-on-surface-variant'}">${isRescued ? 'Na Arca ✓' : 'A Resgatar'}</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <canvas data-animal="${a.code}" width="38" height="34" class="sprite-thumb w-10 h-9 shrink-0 rounded-sm bg-dark-surface-container/60 p-0.5 ${isRescued ? '' : 'opacity-45 grayscale'}"></canvas>
+              <div class="min-w-0">
+                <h3 class="font-headline text-title-md ${isRescued ? 'text-gold' : 'text-dark-on-surface'} truncate">${a.name}</h3>
+                <p class="font-body text-label-sm text-dark-on-surface-variant truncate">${a.challenge}</p>
+              </div>
+            </div>
+          `;
+          const thumbCanvas = card.querySelector('canvas[data-animal]');
+          const directImg = animalImgs[a.code];
+          const atlasRect = ATLAS_RECTS[a.code];
+          if (directImg) {
+            if (directImg.complete && directImg.naturalWidth > 0) drawThumbFit(thumbCanvas, directImg, null);
+            else directImg.addEventListener('load', () => drawThumbFit(thumbCanvas, directImg, null), { once: true });
+          } else if (atlasRect) {
+            if (atlasRect.img.complete && atlasRect.img.naturalWidth > 0) drawThumbFit(thumbCanvas, atlasRect.img, atlasRect);
+            else atlasRect.img.addEventListener('load', () => drawThumbFit(thumbCanvas, atlasRect.img, atlasRect), { once: true });
+          }
+          card.addEventListener('click', () => {
+            if (rescued.has(a.code)) {
+              rescued.delete(a.code);
+              chime(360);
+              document.getElementById('arkToastText').textContent = `${a.name} (${a.code}) removido da pré-visualização da Arca.`;
+            } else {
+              rescued.add(a.code);
+              chime(780);
+              document.getElementById('arkToastText').textContent = `${a.name} (${a.code}) embarcou na Arca! (${rescued.size}/25)`;
+            }
+            saveRescuedProgress();
+            syncUI();
+          });
+          gridEl.appendChild(card);
+        });
+      }
+
+      function saveRescuedProgress() {
+        try {
+          const prev = JSON.parse(localStorage.getItem('noe_progress') || '{}');
+          localStorage.setItem('noe_progress', JSON.stringify({
+            ...prev,
+            completed: Array.from(rescued)
+          }));
+        } catch (e) {}
+      }
+
+      function pxRect(x, y, w, h, c) {
+        ctx.fillStyle = c;
+        ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      }
+
+      function drawArkScene() {
+        tick++;
+        // Warm golden-hour sky
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, '#0C4A6E');
+        sky.addColorStop(0.65, '#38BDF8');
+        sky.addColorStop(1, '#FDE68A');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // Rainbow covenant arc in the background sky
+        const rainbowColors = ['rgba(239,68,68,0.22)', 'rgba(245,158,11,0.22)', 'rgba(252,211,77,0.22)', 'rgba(34,197,94,0.22)', 'rgba(56,189,248,0.22)'];
+        rainbowColors.forEach((col, i) => {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.arc(W / 2, 410, 310 - i * 8, Math.PI, 0);
+          ctx.stroke();
+        });
+
+        // Distant shoreline & water
+        pxRect(0, 370, W, 50, '#14532D');
+        pxRect(0, 410, W, 130, '#0369A1');
+
+        // Wooden dock & stone checkpoint altar on the left shore
+        pxRect(24, 396, 130, 14, '#6A3210');
+        pxRect(36, 410, 12, 34, '#3E1A02');
+        pxRect(126, 410, 12, 34, '#3E1A02');
+        if (collectiblesReady) {
+          const altarRect = rescued.size >= 5 ? COLLECTIBLE_RECTS.altar_on : COLLECTIBLE_RECTS.altar_off;
+          ctx.drawImage(collectiblesAtlas, altarRect.x, altarRect.y, altarRect.w, altarRect.h, 52, 304, 52, 96);
+          const scrollRect = COLLECTIBLE_RECTS.scroll;
+          ctx.drawImage(collectiblesAtlas, scrollRect.x, scrollRect.y, scrollRect.w, scrollRect.h, 112, 362, 30, 30);
+        }
+
+        // Gentle Ark bob
+        const bob = Math.sin(tick * 0.04) * 3;
+        const arkY = 345 + bob;
+
+        // Great Pixel-Art Ark Sprite (from collectibles_arca_transparent.png)
+        if (collectiblesReady) {
+          const arkRect = COLLECTIBLE_RECTS.ark;
+          ctx.drawImage(collectiblesAtlas, arkRect.x, arkRect.y, arkRect.w, arkRect.h, 175, 112 + bob, 610, 370);
+        } else {
+          pxRect(180, arkY, 600, 72, '#5F2803');
+          pxRect(220, arkY - 120, 520, 120, '#7C3E18');
+        }
+
+        // Noah standing proudly on the Ark deck
+        if (noahReady) {
+          const frame = 8 + (Math.floor(tick * 0.06) % 2);
+          const sx = (frame % 8) * 72;
+          const sy = Math.floor(frame / 8) * 72;
+          ctx.drawImage(noahAtlas, sx, sy, 72, 72, 238, 250 + bob, 64, 64);
+        }
+
+        // Draw rescued animals on the Ark deck!
+        const allRescued = [];
+        WORLDS.forEach((w) => {
+          w.animals.forEach((a) => {
+            if (rescued.has(a.code)) allRescued.push({ ...a, color: w.color });
+          });
+        });
+
+        allRescued.forEach((a, idx) => {
+          const row = Math.floor(idx / 12);
+          const col = idx % 12;
+          const ax = 315 + col * 36;
+          const ay = (row === 0 ? 276 : 210) + bob + Math.sin(tick * 0.08 + idx) * 2;
+
+          const directImg = animalImgs[a.code];
+          const atlasRect = ATLAS_RECTS[a.code];
+          if (directImg && directImg.complete && directImg.naturalWidth > 0) {
+            ctx.drawImage(directImg, ax - 18, ay - 6, 36, 32);
+          } else if (atlasRect && atlasRect.img.complete && atlasRect.img.naturalWidth > 0) {
+            ctx.drawImage(atlasRect.img, atlasRect.x, atlasRect.y, atlasRect.w, atlasRect.h, ax - 18, ay - 6, 36, 32);
+          } else {
+            pxRect(ax - 12, ay, 24, 22, a.color);
+          }
+        });
+
+        // Animated water waves in front of hull
+        for (let x = 20; x < W; x += 64) {
+          const waveX = x + Math.sin(tick * 0.05 + x * 0.03) * 8;
+          pxRect(waveX, 456, 38, 5, '#38BDF8');
+          pxRect(waveX + 16, 486, 42, 5, '#7DD3FC');
+        }
+
+        requestAnimationFrame(drawArkScene);
+      }
+
+      document.getElementById('btnFillDemo').addEventListener('click', () => {
+        const w = WORLDS[activeWorldIdx];
+        w.animals.forEach(a => rescued.add(a.code));
+        chime(880);
+        document.getElementById('arkToastText').textContent = `Todos os 5 animais de ${w.name} embarcaram na Arca! (${rescued.size}/25)`;
+        saveRescuedProgress();
+        syncUI();
+      });
+
+      document.getElementById('btnSound').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('soundIcon').textContent = soundEnabled ? 'volume_up' : 'volume_off';
+      });
+
+      const helpModal = document.getElementById('helpModal');
+      document.getElementById('btnHelp').addEventListener('click', () => helpModal.showModal());
+      document.getElementById('btnCloseHelp').addEventListener('click', () => helpModal.close());
+      document.getElementById('btnOkHelp').addEventListener('click', () => helpModal.close());
+
+      const journalModal = document.getElementById('journalModal');
+      function updateJournal() {
+        let stars = 0;
+        let scrolls = 0;
+        let leaves = 0;
+        try {
+          const raw = localStorage.getItem('noe_progress');
+          const p = JSON.parse(raw || '{}');
+          if (raw !== null && Array.isArray(p.completed)) {
+            rescued.clear();
+            p.completed.forEach(c => rescued.add(c));
+          }
+          const stats = (p.stageStats && typeof p.stageStats === 'object') ? { ...p.stageStats } : {};
+          if (p.stars11 && !stats['1-1']) {
+            stats['1-1'] = { stars: p.stars11, scrolls: p.stars11 >= 2 ? 3 : 0, leaf: p.stars11 >= 3 ? 1 : 0 };
+          }
+          rescued.forEach(code => {
+            const st = stats[code];
+            if (st) {
+              stars += st.stars || 0;
+              scrolls += st.scrolls || 0;
+              leaves += st.leaf || 0;
+            } else {
+              stars += 1;
+            }
+          });
+        } catch (e) {}
+        const worldsDone = WORLDS.filter(w => w.animals.every(a => rescued.has(a.code))).length;
+        document.getElementById('jAnimals').textContent = `${rescued.size}/25`;
+        document.getElementById('jScrolls').textContent = `${scrolls}/75`;
+        document.getElementById('jLeaves').textContent = `${leaves}/25`;
+        document.getElementById('jStars').textContent = `${stars}/75`;
+        document.getElementById('jWorlds').textContent = `${worldsDone}/5`;
+      }
+      document.getElementById('btnJournal').addEventListener('click', () => {
+        updateJournal();
+        journalModal.showModal();
+      });
+      document.getElementById('btnCloseJournal').addEventListener('click', () => journalModal.close());
+      document.getElementById('btnOkJournal').addEventListener('click', () => journalModal.close());
+
+      updateJournal();
+      syncUI();
+      requestAnimationFrame(drawArkScene);
+    })();
+  </script>
+
+
+</body></html>

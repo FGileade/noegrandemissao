@@ -1,0 +1,1748 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noé: A Grande Missão — Mundo 2: O Deserto (2-1 a 2-5 Jogável)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97706',
+        'gold': '#FCD34D',
+        'light-primary': '#5F2803',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7C3E18',
+        'light-on-primary-container': '#FFAE83',
+        'light-secondary': '#1B6D24',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A0F399',
+        'light-on-secondary-container': '#217128',
+        'light-tertiary': '#003A67',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00518D',
+        'light-on-tertiary-container': '#96C4FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FAFF',
+        'light-on-background': '#0C1D27',
+        'light-surface': '#F5FAFF',
+        'light-surface-dim': '#CBDCEA',
+        'light-surface-bright': '#F5FAFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAF5FF',
+        'light-surface-container': '#DEF0FE',
+        'light-surface-container-high': '#D9EBF9',
+        'light-surface-container-highest': '#D3E5F3',
+        'light-on-surface': '#0C1D27',
+        'light-surface-variant': '#F6DED3',
+        'light-on-surface-variant': '#53433C',
+        'light-outline': '#86736A',
+        'light-outline-variant': '#D9C2B7',
+        'light-inverse-surface': '#22323D',
+        'light-inverse-on-surface': '#E4F3FF',
+        'light-inverse-primary': '#FFB68F',
+        'dark-primary': '#FFB68F',
+        'dark-on-primary': '#542100',
+        'dark-primary-container': '#7C3E18',
+        'dark-on-primary-container': '#FFAE83',
+        'dark-secondary': '#88D982',
+        'dark-on-secondary': '#003909',
+        'dark-secondary-container': '#005B14',
+        'dark-on-secondary-container': '#81D27C',
+        'dark-tertiary': '#A0C9FF',
+        'dark-on-tertiary': '#00325A',
+        'dark-tertiary-container': '#00518D',
+        'dark-on-tertiary-container': '#96C4FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#04151F',
+        'dark-on-background': '#D3E5F3',
+        'dark-surface': '#04151F',
+        'dark-surface-dim': '#04151F',
+        'dark-surface-bright': '#2B3B46',
+        'dark-surface-container-lowest': '#011019',
+        'dark-surface-container-low': '#0C1D27',
+        'dark-surface-container': '#10212B',
+        'dark-surface-container-high': '#1B2C36',
+        'dark-surface-container-highest': '#263741',
+        'dark-on-surface': '#D3E5F3',
+        'dark-surface-variant': '#53433C',
+        'dark-on-surface-variant': '#D9C2B7',
+        'dark-outline': '#A18D83',
+        'dark-outline-variant': '#53433C',
+        'dark-inverse-surface': '#D3E5F3',
+        'dark-inverse-on-surface': '#22323D',
+        'dark-inverse-primary': '#8F4D26',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    canvas#gameCanvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .wood-plaque {
+      background: linear-gradient(180deg, #8F4D26 0%, #6A3210 100%);
+      box-shadow: inset 0 2px 0 rgba(255, 219, 170, 0.3), 0 4px 0 #251105;
+    }
+    .touch-btn {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-between p-gutter-sm md:p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Game Shell & Status Header -->
+  <header class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-xs">
+    <!-- Left Wood Plaque: Stage Title -->
+    <div class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
+      <span class="material-symbols-outlined text-gold" aria-hidden="true">wb_sunny</span>
+      <h1 id="stageHeaderTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-gold tracking-wide">
+        FASE 2-1 — O CAMELO E O OÁSIS
+      </h1>
+    </div>
+
+    <!-- Center/Right: Hearts + Rescue Progress + Collectibles + HUD Controls -->
+    <div class="flex flex-wrap items-center gap-gutter-sm">
+      <!-- 3 Hearts Health Plaque -->
+      <div class="wood-plaque flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest" aria-label="Vida de Noé">
+        <div class="flex items-center gap-gutter-xs px-gutter-xs py-0.5 bg-dark-surface-container-lowest/75 rounded-sm border border-dark-outline-variant">
+          <span id="heart-1" class="material-symbols-outlined text-light-error" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          <span id="heart-2" class="material-symbols-outlined text-light-error" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+          <span id="heart-3" class="material-symbols-outlined text-light-error" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+        </div>
+      </div>
+
+      <!-- Rescue Tracker Plaque -->
+      <div class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
+        <span class="material-symbols-outlined text-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pets</span>
+        <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-primary">MUNDO 2</span>
+        <span id="rescueBadge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-full tabular-nums">
+          <span id="rescueCountText" data-design-text-token="label-sm" class="font-body text-label-sm">0/5</span>
+        </span>
+      </div>
+
+      <!-- Live Collectibles + Stage Status -->
+      <div class="hidden md:flex items-center gap-gutter-sm bg-dark-surface-container px-gutter-sm py-gutter-xs rounded-md border border-dark-outline-variant tabular-nums">
+        <span id="chip-animal" data-design-text-token="label-sm" class="font-body text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant">Camelo</span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-gold">Grãos <span id="wheatCountText">0/20</span></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface">Perg. <span id="scrollCountText">0/3</span></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-secondary">Folha <span id="leafCountText">0/1</span></span>
+      </div>
+
+      <!-- HUD Action Buttons -->
+      <div class="flex items-center gap-gutter-xs">
+        <a href="../mapa-mundos/MapaDeMundos.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Voltar ao Mapa de Mundos" title="Mapa de Mundos" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined">map</span>
+        </a>
+        <a href="../mundo-2-mapas/MapasMundo2.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Mapas do Mundo 2" title="Mapas do Mundo 2" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-gold border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined" data-original-icon="blueprint">circle</span>
+        </a>
+        <button id="btnToggleTouch" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar controles na tela" title="Controles na tela" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined">touch_app</span>
+        </button>
+        <button id="btnSound" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar som" title="Som" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+          <span id="soundIcon" class="material-symbols-outlined">volume_up</span>
+        </button>
+        <button id="btnHelp" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ver controles e objetivos" title="Controles" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined">sports_esports</span>
+        </button>
+        <button id="btnRestart" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Reiniciar fase" title="Reiniciar" class="inline-flex items-center justify-center w-10 h-10 bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-md shadow-sm hover:bg-dark-surface-container-high active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+          <span class="material-symbols-outlined">refresh</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stage Selector Strip (2-1 to 2-5) -->
+  <nav aria-label="Fases do Mundo 2" class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-gutter-xs mb-gutter-xs">
+    <div id="stageTabs" class="flex flex-wrap items-center gap-gutter-xs">
+      <!-- Populated by JS -->
+    </div>
+    <div class="hidden sm:flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs bg-dark-surface-container rounded-md border border-dark-outline-variant">
+      <span id="stageMechanicBadge" data-design-text-token="label-sm" class="font-body text-label-sm text-gold">
+        Dunas, areia movediça e recipiente de água
+      </span>
+    </div>
+  </nav>
+
+  <!-- Main 16:9 Playable Game Viewport -->
+  <main class="w-full max-w-6xl flex flex-col items-center gap-gutter-sm flex-1 justify-center">
+    <div class="relative w-full aspect-video bg-dark-surface-container-lowest rounded-lg border-4 border-light-primary-container shadow-2xl overflow-hidden">
+      <canvas id="gameCanvas" width="960" height="540" class="w-full h-full block"></canvas>
+
+      <!-- Live Objective Banner (top-center inside canvas) -->
+      <div id="toastBanner" class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 px-gutter-md py-gutter-xs bg-dark-surface-container/90 border-2 border-gold rounded-full shadow-lg transition-opacity duration-surface-enter">
+        <span id="toastText" data-design-text-token="label-lg" class="font-body text-label-lg text-gold">
+          Colete o recipiente de água no platô e leve até o Camelo!
+        </span>
+      </div>
+
+      <!-- Optional Floating Touch Overlay -->
+      <div id="floatingTouch" class="hidden pointer-events-none absolute inset-x-0 bottom-3 px-gutter-md flex items-end justify-between">
+        <div class="pointer-events-auto flex items-center gap-gutter-sm">
+          <button type="button" data-key="left" aria-label="Esquerda" class="touch-btn w-14 h-14 rounded-full bg-dark-surface-container/80 border-2 border-gold text-dark-on-surface flex items-center justify-center active:scale-95">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <button type="button" data-key="right" aria-label="Direita" class="touch-btn w-14 h-14 rounded-full bg-dark-surface-container/80 border-2 border-gold text-dark-on-surface flex items-center justify-center active:scale-95">
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+        <div class="pointer-events-auto flex items-center gap-gutter-sm">
+          <button type="button" data-key="action" aria-label="Usar cajado" class="touch-btn w-14 h-14 rounded-full bg-light-primary/85 border-2 border-gold text-light-on-primary flex items-center justify-center active:scale-95">
+            <span class="material-symbols-outlined">auto_fix_high</span>
+          </button>
+          <button type="button" data-key="up" aria-label="Saltar" class="touch-btn w-14 h-14 rounded-full bg-light-secondary/85 border-2 border-gold text-light-on-secondary flex items-center justify-center active:scale-95">
+            <span class="material-symbols-outlined">arrow_upward</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Adaptive Bar: Character Guide + Interactive Controls -->
+    <section aria-label="Controles e Guia da Fase" class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm items-center bg-dark-surface-container p-gutter-sm rounded-lg border-2 border-light-primary-container">
+      <div class="lg:col-span-5 flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-gold" aria-hidden="true">explore</span>
+          <p id="sectionGuide" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">
+            <strong class="text-gold">Fase 2-1:</strong> Salte sobre a areia movediça, pegue a água no alto e resgate o <strong>Camelo</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col items-start lg:items-end gap-gutter-xs px-gutter-sm">
+        <div class="flex flex-wrap lg:flex-nowrap items-center gap-gutter-xs">
+          <button type="button" data-key="left" aria-label="Mover para esquerda" class="touch-btn w-10 h-10 rounded-md bg-dark-surface-container-high border-2 border-dark-outline text-dark-on-surface flex items-center justify-center hover:bg-light-primary-container active:translate-y-0.5">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button type="button" data-key="down" aria-label="Agachar" class="touch-btn w-10 h-10 rounded-md bg-dark-surface-container-high border-2 border-dark-outline text-dark-on-surface flex items-center justify-center hover:bg-light-primary-container active:translate-y-0.5">
+            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+          </button>
+          <button type="button" data-key="right" aria-label="Mover para direita" class="touch-btn w-10 h-10 rounded-md bg-dark-surface-container-high border-2 border-dark-outline text-dark-on-surface flex items-center justify-center hover:bg-light-primary-container active:translate-y-0.5">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+          <button type="button" data-key="action" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="touch-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm h-10 bg-light-primary text-light-on-primary border-2 border-dark-surface-container-lowest rounded-md shadow-md active:translate-y-0.5">
+            <span class="material-symbols-outlined" aria-hidden="true">auto_fix_high</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Cajado</span>
+          </button>
+          <button type="button" data-key="stone" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="touch-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm h-10 bg-dark-surface-container-high text-gold border-2 border-gold rounded-md shadow-md active:translate-y-0.5">
+            <span class="material-symbols-outlined" aria-hidden="true">circle</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Pedra</span>
+          </button>
+          <button type="button" data-key="dodge" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="touch-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm h-10 bg-dark-surface-container-high text-dark-on-surface border-2 border-dark-outline rounded-md shadow-md active:translate-y-0.5">
+            <span class="material-symbols-outlined" aria-hidden="true">shield</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Esquiva</span>
+          </button>
+          <button type="button" data-key="up" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="touch-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md h-10 bg-light-secondary text-light-on-secondary border-2 border-dark-surface-container-lowest rounded-md shadow-md active:translate-y-0.5">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Saltar</span>
+          </button>
+        </div>
+        <span id="inputHint" data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant">
+          A/D Mover | Espaço Saltar | E Cajado | Q Pedra | Shift Esquiva | 1-5 Fases
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Victory / Next Stage Modal -->
+  <dialog id="victoryModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="victory-title" aria-describedby="victory-desc victory-body" class="p-gutter-lg bg-dark-surface-container text-dark-on-surface border-2 border-gold rounded-lg shadow-2xl max-w-md w-full backdrop:bg-dark-surface-container-lowest/80">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 id="victory-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-gold">MISSÃO CUMPRIDA!</h2>
+        <p id="victory-desc" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Fase 2-1 concluída.</p>
+      </div>
+      <button id="btnCloseVictory" type="button" aria-label="Fechar janela" class="p-gutter-xs rounded-md text-dark-on-surface hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+
+    <div id="victory-body" class="mb-gutter-lg flex flex-col gap-gutter-sm">
+      <div id="victoryStars" class="flex items-center justify-center gap-gutter-xs text-headline-lg text-gold" aria-label="Avaliação em estrelas">
+        ⭐⭐⭐
+      </div>
+      <div id="victorySummary" class="p-gutter-sm bg-dark-surface-container-high rounded-md border border-dark-outline-variant grid grid-cols-2 gap-gutter-xs font-body text-label-sm tabular-nums">
+        <span>Animal: <strong id="sumAnimal" class="text-dark-secondary">Resgatado</strong></span>
+        <span>Grãos: <strong id="sumWheat" class="text-gold">0/20</strong></span>
+        <span>Pergaminhos: <strong id="sumScrolls" class="text-gold">0/3</strong></span>
+        <span>Folha: <strong id="sumLeaf" class="text-dark-secondary">0/1</strong></span>
+      </div>
+      <div class="p-gutter-md bg-dark-surface-container-high rounded-md border border-light-primary-container">
+        <p id="victoryVerse" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">
+          “O deserto e a terra seca se alegrarão; o ermo exultará e florescerá.”
+        </p>
+        <span id="victoryVerseRef" data-design-text-token="label-sm" class="font-body text-label-sm text-gold mt-gutter-xs block">Isaías 35:1</span>
+      </div>
+      <p id="victoryNextText" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+        Próxima fase desbloqueada!
+      </p>
+    </div>
+
+    <footer class="flex flex-wrap items-center justify-end gap-gutter-sm">
+      <button id="btnPlayAgain" type="button" class="px-gutter-md py-gutter-sm bg-dark-surface-container-high text-dark-on-surface rounded-md border border-dark-outline-variant hover:bg-dark-surface-bright">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Repetir</span>
+      </button>
+      <a href="../arca-hub/TelaDaArca.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm bg-dark-surface-container-high text-gold rounded-md border border-gold hover:bg-dark-surface-bright">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Ver Arca</span>
+      </a>
+      <button id="btnNextStageModal" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary border-2 border-dark-surface-container-lowest rounded-md shadow-md hover:bg-light-primary-container active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+        <span id="btnNextStageLabel" data-design-text-token="label-lg" class="font-body text-label-lg">Próxima Fase</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- Controls & Mission Help Modal -->
+  <dialog id="helpModal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="help-title" aria-describedby="help-body" class="p-gutter-lg bg-dark-surface-container text-dark-on-surface border-2 border-light-primary-container rounded-lg shadow-2xl max-w-md w-full backdrop:bg-dark-surface-container-lowest/80">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <h2 id="help-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-gold">Como Jogar — Mundo 2</h2>
+      <button id="btnCloseHelp" type="button" aria-label="Fechar ajuda" class="p-gutter-xs rounded-md text-dark-on-surface hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </header>
+    <div id="help-body" class="flex flex-col gap-gutter-sm mb-gutter-lg">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">
+        <strong>Objetivo:</strong> Complete as 5 fases do Deserto (2-1 a 2-5), resolvendo cada desafio sem ferir os animais, e leve todos para a Arca.
+      </p>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">
+        <strong>Controles:</strong> A / D ou Setas para andar, Espaço / W para saltar, E para Cajado (ativar mecanismos, lamparinas, interruptores e resgatar), Q para Pedra, Shift para Esquiva.
+      </p>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface">
+        <strong>Troca Rápida:</strong> Clique nas abas 2-1 a 2-5 no topo ou pressione as teclas 1 a 5.
+      </p>
+    </div>
+    <footer class="flex justify-end">
+      <button id="btnOkHelp" type="button" class="px-gutter-lg py-gutter-sm bg-light-secondary text-light-on-secondary rounded-md border-2 border-dark-surface-container-lowest">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">Voltar ao Jogo</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script data-stitch-original-script="922487b0edf210a7===../../images/sprites/noah_atlas.png|||7f84e0c145aceda8===../../images/sprites/noah_actions_transparent.png|||d156555dfad27cbb===../../images/sprites/collectibles_arca_transparent.png|||50d0de630168f554===../../images/sprites/oponentes_mundo2_transparent.png|||b3711b3864f26a2a===../../uploads/w2_f1_camelo-c2e79c.png|||30a08c5e506e2e36===../../uploads/w2_f1_elemento_02-aa9484.png|||9f3b8668312b1893===../../uploads/w2_f1_elemento_03-a27f19.png|||1bdc40bbd925de5a===../../uploads/w2_f1_elemento_04-16bbde.png|||4673ef32d3355484===../../uploads/w2_f1_elemento_05-8bde17.png|||04d7426e8e3e3fcc===../../uploads/w2_f1_elemento_06-758952.png|||a35a4ceb62cfee19===../../uploads/w2_f2_escorpiao-a18848.png|||845cdf45b32da60a===../../uploads/w2_f2_elemento_02-938138.png|||0e616ffa5345911a===../../uploads/w2_f2_elemento_03-3fcff3.png|||07d634151aaf4608===../../uploads/w2_f2_elemento_04-62a6b4.png|||595d128c00ffe0fe===../../uploads/w2_f2_elemento_05-ccaf2a.png|||e0507982e3936572===../../uploads/w2_f2_elemento_06-7de7ac.png|||3f77b5d36efe8a1d===../../uploads/w2_f3_lagarto-9e4440.png|||cd5cda43e7775366===../../uploads/w2_f3_elemento_02-efd9f4.png|||deb04da8a062f672===../../uploads/w2_f3_elemento_03-46f883.png|||999f29a76d395a58===../../uploads/w2_f3_elemento_04-b8ae90.png|||dfe0e2b4682c29d9===../../uploads/w2_f3_elemento_05-76bdf1.png|||24f1df55e1874078===../../uploads/w2_f3_elemento_06-d28411.png|||97e5f69763730293===../../uploads/w2_f4_suricato-e652d3.png|||f3cf9328cc732656===../../uploads/w2_f4_elemento_02-719bdb.png|||7640a87287aeff9d===../../uploads/w2_f4_elemento_03-959c07.png|||a6b5c9d6521a13da===../../uploads/w2_f4_elemento_04-acc422.png|||583c637ca63cfe29===../../uploads/w2_f4_elemento_05-80880f.png|||d534a3ff25e9aed5===../../uploads/w2_f4_elemento_06-7094dc.png|||43cbeae7ae9d4ac2===../../uploads/w2_f5_raposa-6485dc.png|||a45f00e5d7a078fc===../../uploads/w2_f5_elemento_02-59365a.png|||b74fba6e3032fc9a===../../uploads/w2_f5_elemento_03-6af7d5.png|||f8994a0a2b447987===../../uploads/w2_f5_elemento_04-e80c3a.png|||4ac3aa7b8fb57f0a===../../uploads/w2_f5_elemento_05-bee549.png|||8fb97fe23f8dbeb6===../../uploads/w2_f5_elemento_06-012e72.png">
+    (function () {
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 960;
+      const H = 540;
+      const WORLD_W = 1680;
+      const GROUND_Y = 430;
+
+      // Standardized 24-frame Noah Technical Atlas (72x72 cells)
+      const noahAtlas = new Image();
+      noahAtlas.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBElq7VzunHdi3LbHE2qOZt8v5rRBmF4OuVYrJt10SmiwsNSZxDyy63VSw_8lU1-QNzoTyl8BlTbeANTnrhioxQAAN02HaQDXB1GwQwWHvPBa6ChzFAvOeOQ7Wp20PPX_EyzaBZ2Y4D2uvOjVRSHqX3aUDlrERswlJkMq9Rv_QY7HxkqPnUhmE7aiArB41z3pXZKklxIoBaSyNQD-iMUyI4YezGJcTHctumvXuO7NiClj5s-A';
+      let noahAtlasReady = false;
+      noahAtlas.onload = () => { noahAtlasReady = true; };
+
+      const NOAH_ATLAS = {
+        cell: 72,
+        cols: 8,
+        animations: {
+          walk:   { frames: [0,1,2,3,4,5,6,7], fps: 12 },
+          idle:   { frames: [8,9],             fps: 3 },
+          crouch: { frames: [10],              fps: 1 },
+          jump:   { frames: [11],              fps: 1 },
+          apex:   { frames: [12,13],           fps: 6 },
+          fall:   { frames: [14],              fps: 1 },
+          land:   { frames: [15],              fps: 1 },
+          climb:  { frames: [16,17,18,19],     fps: 8 },
+          push:   { frames: [20,21,22,23],     fps: 10 }
+        }
+      };
+
+      const noahActionsImg = new Image();
+      let noahActionsReady = false;
+      noahActionsImg.onload = () => { noahActionsReady = true; };
+      noahActionsImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBl_Hh4PBK9fu0lTTHkh38WtyFUK3RMjkrAUo4iIYyPvsZ6AAWambBukPSHZpGgAw1_cLkPM_bzS5_qtKox0tReGEStcEzPoQ4B1WhdyG4uOAC5_UM7dg7fmdHHWtbX6djvLLccheLeGJRiR6twWRl19TcjdeS7OesbGU9Thie-uOVhYeWu52dnjwGETlRnXHpiBKjQCbFGCG-JuOnfY-vE2l5zTfJeuYOK3gRgCXNA1vxJYEM7vZ3ZGDAOvcxvrMfwEg';
+      const NOAH_ACTION_FRAMES = {
+        staff: { x: 20,  y: 56, w: 272, h: 201 },
+        dash:  { x: 565, y: 64, w: 227, h: 193 }
+      };
+
+      const collectiblesImg = new Image();
+      let collectiblesReady = false;
+      collectiblesImg.onload = () => { collectiblesReady = true; };
+      collectiblesImg.src = 'https://lh3.googleusercontent.com/aida/ALJJyrDeaDhBQrKYLONztCue3TZgBXAJH8lEFnSiKTp78nvCiE7_9JMwQYK_ipm-xUuXExwpvTbPsYubSkj176xvfN4sBxF2cWmZwqsAGiOnjuBxPFnS-F-HCs1HENnHffJAD__ux1KGvXeIOMj-ta4FxzoEAXse-qLRUPBa87v12fpv97SL0xQ1CwwaweSYE_7m3Hiee46v8jFtv2BbD1eL7LSwVxHXlvHSDbjKbPOhNX4s6wksQ34ngt0KBxVL5c7zodxkS2pilw9R';
+      const COLLECTIBLES_ATLAS = {
+        grain:     { x: 15,  y: 25,  w: 221, h: 232 },
+        scroll:    { x: 266, y: 25,  w: 231, h: 232 },
+        leaf:      { x: 557, y: 51,  w: 165, h: 201 },
+        altar_off: { x: 51,  y: 511, w: 154, h: 293 },
+        altar_on:  { x: 302, y: 511, w: 164, h: 293 }
+      };
+      function drawCollectible2(key, dx, dy, dw, dh) {
+        if (!collectiblesReady) return false;
+        const fr = COLLECTIBLES_ATLAS[key];
+        if (!fr) return false;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(collectiblesImg, fr.x, fr.y, fr.w, fr.h, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
+        ctx.restore();
+        return true;
+      }
+
+      const opSheet2 = new Image();
+      let opSheet2Ready = false;
+      opSheet2.onload = () => { opSheet2Ready = true; };
+      opSheet2.src = 'https://lh3.googleusercontent.com/aida/ALJJyrBY_bqCN3eiuu-aT7WseGr84UUYMVTY944Mz3s1uxnfcUFdrbPvHU3Qc_GeIF953AiQv-LfTEvQEl72lPwgiR0ApJaI0J8gZNIUktQ9cNHAq8Lb8wXEt8tlpaOLZYr_1mtby-d9F4J93Y1PBPJqiTEJ-or_XBBYz_JLz9VTMOVWXZsGQLJ9adYc3MNoFELRUnJ7qThajWf_dGBQ5PaiEAv87lbJxFXXKHwzsZCOXRvx6skop8dAyKUruitUqkL_tUsZl6BDitU';
+      const OP_ATLAS_2 = {
+        besouro:{idle:{x:50,y:68,w:146,h:85},move:{x:296,y:68,w:160,h:85},attack:{x:564,y:43,w:151,h:100},stunned:{x:826,y:57,w:139,h:96}},
+        besouro_resistente:{idle:{x:39,y:213,w:173,h:111},move:{x:291,y:206,w:182,h:121},attack:{x:541,y:206,w:200,h:123},stunned:{x:806,y:196,w:180,h:133}},
+        escorpiao:{idle:{x:29,y:359,w:200,h:144},move:{x:279,y:357,w:208,h:149},attack:{x:539,y:349,w:209,h:157},stunned:{x:811,y:389,w:161,h:116}},
+        cobra:{idle:{x:57,y:533,w:133,h:134},move:{x:275,y:551,w:213,h:131},attack:{x:541,y:545,w:187,h:137},stunned:{x:820,y:541,w:147,h:126}},
+        ave_territorial:{idle:{x:57,y:699,w:135,h:154},move:{x:282,y:682,w:173,h:171},attack:{x:541,y:682,w:178,h:171},stunned:{x:810,y:691,w:169,h:137}},
+        chefe_escorpiao_gigante:{idle:{x:18,y:853,w:229,h:171},move:{x:274,y:853,w:231,h:171},attack:{x:528,y:853,w:236,h:171},stunned:{x:787,y:869,w:226,h:155}}
+      };
+      function drawOpSheet2(key, state, dx, dy, dw, dh, flipX = false) {
+        if (!opSheet2Ready) return false;
+        const entry = OP_ATLAS_2[key];
+        const b = entry && (entry[state] || entry.idle);
+        if (!b) return false;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        if (flipX) {
+          ctx.translate(Math.round(dx + dw), Math.round(dy));
+          ctx.scale(-1, 1);
+          ctx.drawImage(opSheet2, b.x, b.y, b.w, b.h, 0, 0, Math.round(dw), Math.round(dh));
+        } else {
+          ctx.drawImage(opSheet2, b.x, b.y, b.w, b.h, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
+        }
+        ctx.restore();
+        return true;
+      }
+
+      // All 30 Mundo 2 Individual HD Pixel Art Sprites
+      const W2_SPRITE_PATHS = {
+        f1_camelo:  'https://lh3.googleusercontent.com/aida/ALJJyrCiKUu9obidYgWjQgPNJjHwXIUfnjqQIvkrwHKnxlVV5pX6MrS5ppemCwoKml6PsTF2y4f4DO94mYztY5SPOZ4JzEj3gJLJILexALaa1YQFExaAEL5loAvZtYuZdIIAQDTCjj9q1FQtdB0gH1XAG4AJTz6lKHP9d9tuOZxlLa6fLxSF55rYyAadluT3sEaAhxQnzgp28ESWoSz393Y2xVtRAcyK-5sYc1igDi6vg-DVKYBL40eW0ALo9ro',
+        f1_el02:    'https://lh3.googleusercontent.com/aida/ALJJyrAtzahfcWA_LOCmEJviIoMGwQblWQO1mbiajeHrZ0asrpO5-DaVVDkggyvIR_0VI-MiRkekcc5y_LNQ-XshF0LxRbBbPuF_4Viz0CSXSpgyBWS_Vc1X2vEM75T4X0r3Rs2gNBRvjibr1Im_PAUeTEFCqosRZY7P6NcbhrFBGmzGO6gR5L5FWMB3pdRdZ0btYiaCcBsEruEcCDrNXup1YCedusyCMfwVRZLKrSTC8jXq3isy1dRPkE8yBP0', // Besouro
+        f1_el03:    'https://lh3.googleusercontent.com/aida/ALJJyrDIenKM5-CM2phnXv808v_34j7FDt1yQsAFUpLxUOO4OBvedVsXk7Ud_QOxDQAHDMCzy4HndUcEZO0dX6uczaZACejxmQCEbWCW3xx2wqwxFKzAMPxkjE5fBOMfnPrPiIEmAL0sBq8UkTO81-RwlT7_zx_G9HBl4OEIy5U9QtwB1JmYzid-YQ44tiZaLmwILlr9DABjffXyOBkQ2WFO1lX1wx-t9UBbEweE3JkkfBEs0KelgVIkylUwcNU', // Escorpiao
+        f1_el04:    'https://lh3.googleusercontent.com/aida/ALJJyrD7cS7ttX0BLuMUIcnqAk4H-nKyyGQxwNJarfosGDcijxs9Hr8kqXmQBx1y_9gf2rAReAy8T1fzJLaeMYQSPYnybCtOeuajE_etvUOG6RFULEEfGW-3Z7gY8YpfVVn-ZRM6NlAOjWEZDBBCjwgxcromMqzewPWUVaVX3VT6Lp5fOHSulTqKG394_NtBj20l2v6I7kTR091P2UzY8M-NOLRmzuZB8_AHcOvp846omri27gbwynD6lxl9kyU', // Chão/Plataforma areia
+        f1_el05:    'https://lh3.googleusercontent.com/aida/ALJJyrCnvXRndfmkHJ7jnGXbu_BISUQ5tIqMPcS6QITZLY6qo9xrr1q8rqZcEo7iWjZhaH-B9zW4jGfTrb09e-I-Ni4V1J-kRf2CTHDdmpRtMq7fTpjS51hD8Pn942bkF-HImaLTIEm-J-8cLSc84oZAxVUBcrv8jpoYuhtvkvgD4Iopq784u6pZ4FBEZYPPXnp7xoANF-Ro6RxEgDfeG3oc7ElodGrEcKcfbVW56ViGBHMTmQOwn40h81fuYI8', // Areia movediça
+        f1_el06:    'https://lh3.googleusercontent.com/aida/ALJJyrDAENmx0JaSW5vTHQ_pf8J2KeHQ6meOOas8JItYgFqeGOvcA17erhRPD0Mv0Rr4NEHB0I6JA4QOP800Szf-xGzPs1XHEVHyEepiOKYZTmmWRWRC22RIvKlBr3vyN9ON6uQ0ctQUjwN5eirT5YAAE3BDRQjWnSfU8WdTdnqmvRZMz3QdOzKflb4gAAsU22uROLv1roxgN7Gvi-py9vbgEZSPMOnOFsKQKiYLM_2XFPZfyydpp871OLKtFLo', // Recipiente de água
+        f2_escorp:  'https://lh3.googleusercontent.com/aida/ALJJyrB9Ph-f7Lj6pazdE5QraVToN6yYa_UzDbCVh0q1HO1h_WVUhgiqXfClQezFAojEb46ee6TvR5zXMFv-NmZw5MTMnxocuBtWmeO5IU6jeUiFx9-cOmYhO39Jho0MnNWhMXm1uF801bfjFtfa4XHXiFZk-a4j9gnXqYzyASJzIZ75qSdrVuthD73W-LczICepUoM5wHii-l7c9i3B9znO4POG5uOv5dRwgAnCbv5-nwUL_JXEs6U3DY6tx7w',
+        f2_el02:    'https://lh3.googleusercontent.com/aida/ALJJyrBOLwog6ba3AmMH5vb2ZtjYWKmj0KLAgnIcdoMzWHkRpZlWiA_gRHx448LQEmxDEV-guAhM4LEM2g1ArGx3THeuxj5kzr0FhO7PnJ9npuAA3RxdqPpwPu1mV_KGbWMe_A-zpehCQvajmehGSq_DrkIyjPdQqv8ZeJelMjXw2_vYGbs6DmOoVKTeLvFQM_5opMsXZXAft0fX52PpdPPt1Zo02DHrXFIBL13Q0ZK-j8opzZL3PwpVToT1Hg8', // Cobra
+        f2_el03:    'https://lh3.googleusercontent.com/aida/ALJJyrDv9_MMWP9A7Xm5RfB2a55UL7uSpDUhHtAJWgL40I2k7ouRx2Ut62Yl2Lwqz5li6Dx_-qUbhXLq01TYb3Ebkj03KUg2iag8TGMNfivYJpEZFEUKO9mCiy2TJBCVrp1SVrE5gf35h80VBzeVG0KbhJxZPJGGWB6Yxhj-XkWJtmepNwprZ6aIrdFI3-PMO-7VoNyYw8GxhgJ2zr4xiCgYr5uX0b1dFPnDNvXihjvOSVPR-OkrWOFabkgnTFI', // Besouro teto
+        f2_el04:    'https://lh3.googleusercontent.com/aida/ALJJyrDnxC5HSvb4AD55GzRSRbycSO4ocNgYJkq4ZKuHKH_c8rlMPga1ubm1Y72h4HY5Us1RQX-tCQNdzMhV_SW8e4jwXQKpQys_qcXtAmnR-PQO92NrLttntUCl1KWUyNB4uLIFTrwhIceukgnm1xYgINE7S57Pt_fXJC9NoGblWt1WNLpk0F3T7lRucVKns0UdOv9-RyN26g72i2HEaQsTjLZhLoXaHBiZ4gdQtx3W6LwEvHNHArCKMej7zA', // Plataforma pedra/caverna
+        f2_el05:    'https://lh3.googleusercontent.com/aida/ALJJyrCWGOpmLkt5M-T3YIPthxYD6oHTpxjzwWG7eohXNEzCViZmk8vDcRiWui78jXoovORy4Iosvks5c0fwS_gSYqr35pZJqPt5eIJjMeIoLRWZO9Z8KqXi7hvriWvIBb-bUAx4KVI9YOzcotXhpH47-T0leNAkM2xfKHsWI65XB55C014Pn3bXsiTGf9pLruRkDINzCvQqgjfjN6MyVRIkY5faQh71gPk9uUeulSFQ2eX0m1cKDQs5iGTMDrs', // Rocha empurrável
+        f2_el06:    'https://lh3.googleusercontent.com/aida/ALJJyrB6IoNod6vu-iiVAPN-IgX15mfqegjorPeCQsoS2q6HmpHbnz0lEhbp5R34oM7UKoEipF65AWjn0e55_nfSIj-ZSjiCCUEF8eQpIrsvWWAB4xgX1n46zdeEK861WX5bVJ9bxpuYdow99T_KGqn8iZ6_6iONGp_xvcdkUppUmgFyaqV768O6gePo9pdOfWHM3Ocyw35dguc34iFD4J9JduygVce_N1iakHTA0Uo_K63c83QKcevSJ5o_4uA', // Lamparina
+        f3_lagarto: 'https://lh3.googleusercontent.com/aida/ALJJyrBDxWSSdQvr2LFdUokBX47sgMl00h-ZhkuCvP_Zd4-vQ-HNFNn0O7XyleWfMzwa4342a8eDZlrJzUddMOC3hVHcDM_otD_4d5vuz_8EA0B6MolTgCSNuMOvj1RfWqO9RvZ5C6jk77tj0FVLkjcz5uXUz3r8UXwX7J141B7Gio21mXG62GNx-toy4eUrY8XYQ9GjJQYl8SnjnHdm6CpiMw3xZazcA-zk8DtLNxCK2ml0PNrI7EnnieXlaGs',
+        f3_el02:    'https://lh3.googleusercontent.com/aida/ALJJyrAQatsSAJQOOaBXYbefMZrWbW7VIdwhxHNv48OemFyGoeOsuShsvGUWM587-pyWuGtHp39VvLY9XTUGb_Q47n3m262E_ybBy6iM8bEEr5WKKo7y0o3cVTWr0GZifFmbi0MA9su48H1G_tjK3fC1qfq5fNFMiZUXBcpX88DlSU4PyZtWDRQY0VJQ0DvcOylygkxN8XJiNODNldGwRhq8xWr6RY2RxVNocyecyxU_gfvtNsrBg8-ZGAtnCw', // Besouro resistente
+        f3_el03:    'https://lh3.googleusercontent.com/aida/ALJJyrDN2lQrxH3cd7KdCAmZwgde3UfbtEHVknI4xyR2MD6slvdokpMKtU-I8_yoXapkAFLxuyl63D-F_NGhNcrwTV0j9baHLdOJuEvZKEGlu-NJ-gkDHC3LP5ztOv9Mpa9SMLeHe5PhWtZpjRH6ep4oITieqqgOFfFjfi-Q_b2Jgl0TzoAxsQYGzf148o7R3JSxd2lS9LQTGRtIF80eDIb4pFxrxOsd6Ixm4yjIkstBnEOiS1HyqQKdqItEA-w', // Pilar ruína
+        f3_el04:    'https://lh3.googleusercontent.com/aida/ALJJyrBuyFN86vx2RQetP22JAWIuQ5kD6aHLopOTEODzXF0KmqzygVrXBW94tAhxLKuziZG5-R5eWVdh4I7rEdIUf2vDdOWF-NHTO4MhUNngbfMx9wlEcr30ASJ74tUYHNIFADedm9v4KdYGuPHmRKPOEsuy6MuC6Gl6-NYTPlnF6bTNLHHlsIHTTz8wXlOdWRH4HV_RleWxeB4XncLM9q-Drq3yRgy4UMd8pkNdOoouCxrqdNRFElmki9PKOwI', // Plataforma que afunda
+        f3_el05:    'https://lh3.googleusercontent.com/aida/ALJJyrBHkMky3JzXz-43vA0UNEQO2TKQcyOnd9cbIycbJqPMqkmXFANnPEza0UL0ORw5RcyPA8wyRp7a4QYXjtGE5ASRfqbS2j0d_J6sImFBcwOm-fxlkuotuppZYeeHtNbqe2g5YvwQ2hPWLJKM5qQiYA-JoHU2TUmA2wEtIaxeACfKQYEKUbE-6zXi3I5BkG_A5S29Gd-sKkFY9QStKC6exUXLrz5-mBuG2c9ysbo9z7agdcK1Pto', // Bloco móvel
+        f3_el06:    'https://lh3.googleusercontent.com/aida/ALJJyrBsA7srXkhqHr_cDvbIqpha6ZVc1qK0wkmzoshOi1CkHKychaPmOKOkgaFXY-zeVS-NXCamVRCKNFMu1wSjHhrBUobgirTQHkCw61XuWbsI3Q4XwZay4axyuLDzlCsQS6B8UGbQAGwcjv9ydAY5dBxKtKVMd18YKLuO7gq5tFETRKB_uKPMvtg1feNvFTn9dJsqWZQAuFXg-lRho7opnxgGnx1R4RBcx-MJ0b1Sx9ndVbWmhQiClDLHEg', // Mecanismo ruína
+        f4_suricato:'https://lh3.googleusercontent.com/aida/ALJJyrDi4GAupj5pbmWskfmkEMj1K6hXTinRyI6kaC7u7PYraJ26i3PuNuHtgYtorcEiz4QBm3EgRZRglNrV0ZZNSA1gEEyj-uAcgdQsUMV-Pu_5HIEvsMS3-E2WYujcDhBQa-4BmzqDVr-yHu9pMqj9fHmOj5pegg0Vk_iiIL_t8SY3aBbyCEAF2n3fj6d5ylnxlFl6dILlLmyDxG9n592vw6CzS6GK8dt5gFoPxnDyzyzczkWSJSLC9x6nAt4',
+        f4_el02:    'https://lh3.googleusercontent.com/aida/ALJJyrC1b1lpc_dFnXqhVRRDDvoSRKF5J1EAYnEpOkwG18ue0iw7JV2XMFr0yPAzJyQYQqXKg0CnEcufq47PwMwnYdz7X8oCOZ2yZ0yGaj89mq6rmyN6dJsHUEhe-KkF584EpUCbPvkyJDFBLrKMONPOLp92uECYmdxdZED3TGpWcOgfA5qDSefpgJeizEr8HZiugKHRG1W3Oywpymny32lII9LLq7NEfExxTJxJsRNH7pZODDTffRkaBOIdaio', // Ave territorial
+        f4_el03:    'https://lh3.googleusercontent.com/aida/ALJJyrDlVLHkYhgDt-fG0OK5jyVNPJpK27AAfKxmW615F2hoREf39OX6yYOUxlD80RiqyOwaMe3twtDgIRr28DR8aRqMpW7l8gCeIq1gTbFr90uJ6hQdN3xKqqQuOPkxa65yWI4IFkLrXoMO85HxLId3eepjNO1_2JjiaHQs2TFib4L9LMQYe039T28g7FTm_pmCWhts_2F61c2xsGlz5ZZgi4cHc5iRwWTq5kUNcq17OLWEil8-L_8qVpyjm7s', // Plataforma cânion
+        f4_el04:    'https://lh3.googleusercontent.com/aida/ALJJyrBQbdovQLoi-Bu4UjwUd8MtoW3CI6bzViyA5nQGpV5dRdhenBfubXquVZxfmD8IChttBIO8hmeo85SOxJnUKEVOlu7K_rjGtAxayrLY_UCGphwR-DhE3-MNYxI5Nc0H9E-H-kQBmQHF5nuIK1W0bOyR1MW_82toSssrS1i-4uzvm9NYGtdtXGHYYmJY1bztHovqDycQhW4fJ4PvfM6PMNltdwShjH_2HxhJxPlapR30gqJhALJ8kSyCmKY', // Bloco túnel
+        f4_el05:    'https://lh3.googleusercontent.com/aida/ALJJyrBbBnDimf7xyuDt3HKkt2tDpMS2myTWdjYYk1TjUTytetXhcrjaQ8zUDkSfblpDQ9tFS5OF8ADBT0Wc-7WugwXAlhNgvRokka_PKIpjnHWhSUEIltSrH3YNpoWgQGu0FXD4Cvzvu06qPF7Z7qxV82QbHjkx1001swCgsUmsuK26h3NwZvVKG_61-BG_iiNvDyaVoAzuRbMnBxpnNcwPL7_k_QTArnfQddsxp6RQNdxfnxJwMoxpmG2kbRc', // Interruptor
+        f4_el06:    'https://lh3.googleusercontent.com/aida/ALJJyrBSQOk-V1KI6mNQ1Urn36C8UC_buQgAN5vGzxE1VrRV8q9XazPs9gcsEwmWMGxuSTqiobrCQ-pM0s-kRqX6vrewXgYGMtGYt--lbBhppiSBeqlz6lL16vJz9uQwt3iKjNno43flu-7NBBKQj_zAyljh2zGajUuGXbUZ1pF1IdGC5rOyoP07_2JZEBi_epobf_PPQfzyNdd9G5iJGuC88b2kzyDr-fqov9Cvg4YBvEZkX7Mpxs5iXlo4l0s', // Porta/barreira
+        f5_raposa:  'https://lh3.googleusercontent.com/aida/ALJJyrAoRF-HR0L4NRl7chPppQpW3ElJaDFYHBD1kX_XshUaJi3oK0Azfa_Grz3eTCngrob1ocqh9-k7ClXp4SIPZ6YHNAQpaGtrvBgTh0aq4hLGO1sCT2iHETrzFze5x3UJxBD-9gdZ_4IRMiW13VaxJhAw96d7S2dlf4fjfi2Kdp6ZV3aOkdcWSl_HMSRFGOy06usQE5-oPPDXwhC-bE9u-_2iRha3SlReZWOQfTqSm1T60Wt3rCzaNKjMyg',
+        f5_el02:    'https://lh3.googleusercontent.com/aida/ALJJyrB23XHhSCh4IFkyJlVK1lFbvBqpuQ0nBRbM5wPaHeBP-8l3UMaXj4_Aw9RtfsBsauChFUlcRGt76ZJXP7-W3CfYnvNV7Tsv0lewcW0C_xwX9wpc7cmDl9eOminTNzpeQ-jXVdPAoayofTavyGrmEX9-cMoiqTh6t1PokOeXYCeqGJtJK-y3ToIFwj9ZMFQUtavyvc9V3uT5gO5yopeHeLJmf9GCVXVo0ZYNqxEUxamNvLV66I-F2ZCfi2M', // Escorpião Gigante (Chefe)
+        f5_el03:    'https://lh3.googleusercontent.com/aida/ALJJyrCWTPAJynGfaubbOtB3lFznauQDXkCii0KeUlwptmr2CtFHYZUnaYRJKU_ALxxd-BAI0uwAn2lf1H9Bya8VXVZrBfM6BSUbbVNTgSaPN5tx39mc9TvgAS2auo8ILPCwWn2xJRRNF_tgzO2syUZml02WfYaPUngbgqd6ZIA3bBX8Vhs_KdBHrkFUryebx7_smsI2BVYYt3mFF4eH1g_1WrPFAcUdrNdMQwSdkbT2ayV3qptjW_DSEi3Hmho', // Plataforma deserto profundo
+        f5_el04:    'https://lh3.googleusercontent.com/aida/ALJJyrD-6PjX--su0YGJK7AEXt9GyTlQbvgGt_-dCDDr90ietym4OjU0PXH8GFtbi0qh5jNYsB-2akjQJ9bkjaW4V1gjKVxKOLyqs3R5iyes4nyOQxEd3aoRMvfWHOBrKCgkD3y9WWJO3WTBRRd9jMok38yMcq6cJPpC9Me4_sF3cB06Xs6E6YvIRy1AUDCFSaOlNnjePAk6ajHBDU1XvYkQ2Sq2TTZ2E5E8dXDp0lNC2ztVScpVr59f4kR4zco', // Rocha arena
+        f5_el05:    'https://lh3.googleusercontent.com/aida/ALJJyrBSP9DQ1AszsAl9T1_7Fa3udeA7sKd_ZeB01D1zGRiL7jCU-s1qy80IEGpJobD8AVa4YuCG5QZBwsJpYnNyLQLGtW5kno1M3phcaUOrg7d7-4AjoyeFlQtkhvrZ-0mbi3GrREBf_C288BM-KhnbswX4zNi5VqxrWP3f45GnxDnw03bNaDzmNBcGB_QXhpvaOgRBTXJfNLTSWaOtwA4vtAslrZPj5Dyreh6_Mmo_DcOIpGBOe25kWflmFCo', // Mecanismo barreira
+        f5_el06:    'https://lh3.googleusercontent.com/aida/ALJJyrDPKdlGNXxiVf0_1thEwFwzkcnZBwkVtULYNMcNA32FXilbmdVh0A44Zniqm67rtnMcf0QvUMs2HYsPSODrDO37rxZ5SJOQRqyxezWTvOpce_c0NUMwzzT9B6t9txCcGbsajIkkBAELGtzcVT6MvkPebWvsu9oSdlVgCMVyviwp9iAK_JqfhZMPusJGrSDUyZe32FB5n7FExVgVkbxZdTgtDKKmvcf5tPKfk6n3FywNgoaIKD1mzKwmwR0'  // Portal da Arca
+      };
+
+      const w2Sprites = {};
+      Object.entries(W2_SPRITE_PATHS).forEach(([key, src]) => {
+        const img = new Image();
+        const entry = { img, ready: false };
+        img.onload = () => { entry.ready = true; };
+        img.src = src;
+        w2Sprites[key] = entry;
+      });
+
+      function drawW2Sprite(key, dx, dy, dw, dh, flipX = false) {
+        const entry = w2Sprites[key];
+        if (!entry || !entry.ready) return false;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        if (flipX) {
+          ctx.translate(Math.round(dx + dw), Math.round(dy));
+          ctx.scale(-1, 1);
+          ctx.drawImage(entry.img, 0, 0, Math.round(dw), Math.round(dh));
+        } else {
+          ctx.drawImage(entry.img, Math.round(dx), Math.round(dy), Math.round(dw), Math.round(dh));
+        }
+        ctx.restore();
+        return true;
+      }
+
+      // Audio (Web Audio API)
+      let soundEnabled = true;
+      let audioCtx = null;
+      function playTone(freq, duration, type, gainVal) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type || 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(gainVal || 0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+      function sfxJump() { playTone(380, 0.12, 'square', 0.05); setTimeout(() => playTone(520, 0.1, 'square', 0.04), 50); }
+      function sfxStaff() { playTone(260, 0.09, 'triangle', 0.07); setTimeout(() => playTone(440, 0.12, 'triangle', 0.06), 45); }
+      function sfxRescue() { playTone(523, 0.12, 'triangle', 0.09); setTimeout(() => playTone(659, 0.12, 'triangle', 0.09), 90); setTimeout(() => playTone(784, 0.22, 'triangle', 0.1), 180); }
+      function sfxVictory() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.24, 'triangle', 0.1), i * 110)); }
+      function sfxHurt() { playTone(150, 0.16, 'sawtooth', 0.08); setTimeout(() => playTone(110, 0.18, 'sawtooth', 0.07), 70); }
+      function sfxStun() { playTone(600, 0.08, 'triangle', 0.06); }
+
+      // 5 Playable Stages of Mundo 2 (2-1 to 2-5)
+      const STAGES = [
+        {
+          id: '2-1',
+          code: 'FASE 2-1',
+          headerTitle: 'FASE 2-1 — O CAMELO E O OÁSIS',
+          animalId: 'camelo',
+          animalLabel: 'Camelo',
+          animalSprite: 'f1_camelo',
+          mechanic: 'Dunas, areia movediça e recipiente de água',
+          guide: '<strong class="text-gold">Fase 2-1:</strong> Salte pelas pedras sobre a areia movediça, pegue a <strong>Água</strong> no platô alto e leve até o <strong>Camelo</strong>.',
+          verse: '“O deserto e a terra seca se alegrarão; o ermo exultará e florescerá.”',
+          verseRef: 'Isaías 35:1',
+          nextLabel: 'Fase 2-2: Escorpião',
+          theme: { skyTop: '#D97706', skyMid: '#FBBF24', skyBot: '#FEF3C7', hill1: '#B45309', hill2: '#92400E', ground: '#92400E', groundDark: '#5F2803', top: '#F59E0B', platSprite: 'f1_el04', hazardColor: '#B45309' },
+          wind: 0,
+          darkness: false,
+          requireWater: true,
+          hazards: [{ x: 380, y: GROUND_Y + 2, w: 230, h: 108, kind: 'quicksand', sprite: 'f1_el05' }],
+          groundSegments: [
+            { x: 0, w: 380 },
+            { x: 610, w: 1070 }
+          ],
+          platforms: [
+            { x: 210, y: 355, w: 94, h: 20, kind: 'sand', sprite: 'f1_el04' },
+            { x: 412, y: 396, w: 66, h: 18, kind: 'sand', sprite: 'f1_el04' },
+            { x: 512, y: 382, w: 66, h: 18, kind: 'sand', sprite: 'f1_el04' },
+            { x: 685, y: 344, w: 104, h: 20, kind: 'sand', sprite: 'f1_el04' },
+            { x: 825, y: 274, w: 112, h: 20, kind: 'sand', sprite: 'f1_el04' },
+            { x: 965, y: 210, w: 116, h: 20, kind: 'sand', sprite: 'f1_el04' }
+          ],
+          opponents: [
+            { kind: 'beetle', sprite: 'f1_el02', ai: 'patrol', x: 240, y: GROUND_Y - 28, w: 38, h: 28, minX: 180, maxX: 350, vx: 1.1, stunTimer: 0 },
+            { kind: 'scorpion', sprite: 'f1_el03', ai: 'patrol', x: 740, y: GROUND_Y - 30, w: 40, h: 30, minX: 660, maxX: 910, vx: 1.25, stunTimer: 0 },
+            { kind: 'beetle', sprite: 'f1_el02', ai: 'patrol', x: 1040, y: GROUND_Y - 28, w: 38, h: 28, minX: 960, maxX: 1160, vx: 1.2, stunTimer: 0 }
+          ],
+          puzzles: [
+            { kind: 'water', sprite: 'f1_el06', x: 1005, y: 168, w: 36, h: 38, done: false }
+          ],
+          checkpoints: [
+            { x: 635, y: GROUND_Y - 56, w: 30, h: 56, reached: false },
+            { x: 1150, y: GROUND_Y - 56, w: 30, h: 56, reached: false }
+          ],
+          animalPos: { x: 1235, y: GROUND_Y - 52, w: 58, h: 52 },
+          arkPos: { x: 1410, y: GROUND_Y - 116, w: 116, h: 116 },
+          scrolls: [
+            { id: 1, x: 245, y: 325, w: 18, h: 20, collected: false },
+            { id: 2, x: 865, y: 244, w: 18, h: 20, collected: false },
+            { id: 3, x: 1190, y: GROUND_Y - 28, w: 18, h: 20, collected: false }
+          ],
+          leaf: { x: 435, y: 364, w: 20, h: 20, collected: false }
+        },
+        {
+          id: '2-2',
+          code: 'FASE 2-2',
+          headerTitle: 'FASE 2-2 — O ESCORPIÃO NA CAVERNA',
+          animalId: 'escorpiao',
+          animalLabel: 'Escorpião',
+          animalSprite: 'f2_escorp',
+          mechanic: 'Caverna escura, lamparinas, rocha empurrável e plataformas que cedem',
+          guide: '<strong class="text-gold">Fase 2-2:</strong> Acenda as <strong>Lamparinas (E)</strong> na caverna, empurre a <strong>Rocha</strong> para liberar a passagem e resgate o <strong>Escorpião</strong>.',
+          verse: '“A luz resplandece nas trevas, e as trevas não prevaleceram contra ela.”',
+          verseRef: 'João 1:5',
+          nextLabel: 'Fase 2-3: Lagarto',
+          theme: { skyTop: '#0F172A', skyMid: '#1E293B', skyBot: '#334155', hill1: '#1E293B', hill2: '#0F172A', ground: '#475569', groundDark: '#1E293B', top: '#64748B', platSprite: 'f2_el04', hazardColor: '#020617' },
+          wind: 0,
+          darkness: true,
+          hazards: [{ x: 460, y: GROUND_Y + 4, w: 190, h: 106, kind: 'pit', sprite: null }],
+          groundSegments: [
+            { x: 0, w: 460 },
+            { x: 650, w: 1030 }
+          ],
+          platforms: [
+            { x: 190, y: 355, w: 94, h: 20, kind: 'stone', sprite: 'f2_el04' },
+            { x: 325, y: 310, w: 90, h: 20, kind: 'crumble', sprite: 'f2_el04', timer: 0, fallen: false },
+            { x: 485, y: 375, w: 72, h: 18, kind: 'crumble', sprite: 'f2_el04', timer: 0, fallen: false },
+            { x: 575, y: 340, w: 72, h: 18, kind: 'stone', sprite: 'f2_el04' },
+            { x: 840, y: 330, w: 108, h: 20, kind: 'stone', sprite: 'f2_el04' }
+          ],
+          opponents: [
+            { kind: 'snake', sprite: 'f2_el02', ai: 'patrol', x: 260, y: GROUND_Y - 30, w: 42, h: 30, minX: 210, maxX: 430, vx: 1.3, stunTimer: 0 },
+            { kind: 'ceilingBeetle', sprite: 'f2_el03', ai: 'bob', x: 530, y: 240, baseY: 240, w: 38, h: 32, amp: 28, phase: 0.5, stunTimer: 0 },
+            { kind: 'snake', sprite: 'f2_el02', ai: 'patrol', x: 760, y: GROUND_Y - 30, w: 42, h: 30, minX: 700, maxX: 920, vx: 1.35, stunTimer: 0 }
+          ],
+          puzzles: [
+            { kind: 'lantern', sprite: 'f2_el06', x: 225, y: 312, w: 32, h: 42, done: false },
+            { kind: 'lantern', sprite: 'f2_el06', x: 880, y: 286, w: 32, h: 42, done: false },
+            { kind: 'pushRock', sprite: 'f2_el05', x: 960, y: GROUND_Y - 48, w: 48, h: 48, minX: 930, maxX: 1120, done: false },
+            { kind: 'rockGate', sprite: 'f2_el04', x: 1090, y: GROUND_Y - 82, w: 28, h: 82, done: false }
+          ],
+          checkpoints: [
+            { x: 675, y: GROUND_Y - 56, w: 30, h: 56, reached: false }
+          ],
+          animalPos: { x: 1210, y: GROUND_Y - 48, w: 50, h: 48 },
+          arkPos: { x: 1410, y: GROUND_Y - 116, w: 116, h: 116 },
+          scrolls: [
+            { id: 1, x: 360, y: 280, w: 18, h: 20, collected: false },
+            { id: 2, x: 600, y: 310, w: 18, h: 20, collected: false },
+            { id: 3, x: 1150, y: GROUND_Y - 28, w: 18, h: 20, collected: false }
+          ],
+          leaf: { x: 885, y: 256, w: 20, h: 20, collected: false }
+        },
+        {
+          id: '2-3',
+          code: 'FASE 2-3',
+          headerTitle: 'FASE 2-3 — O LAGARTO DAS DUNAS',
+          animalId: 'lagarto',
+          animalLabel: 'Lagarto',
+          animalSprite: 'f3_lagarto',
+          mechanic: 'Tempestade de areia, plataformas que afundam e mecanismo das ruínas',
+          guide: '<strong class="text-gold">Fase 2-3:</strong> Enfrente o vento da tempestade, ative o <strong>Mecanismo (E)</strong> nas ruínas para mover o bloco e resgate o <strong>Lagarto</strong>.',
+          verse: '“O Senhor é o meu refúgio e a minha fortaleza, o meu Deus, em quem confio.”',
+          verseRef: 'Salmos 91:2',
+          nextLabel: 'Fase 2-4: Suricato',
+          theme: { skyTop: '#B45309', skyMid: '#F59E0B', skyBot: '#FDE68A', hill1: '#92400E', hill2: '#78350F', ground: '#78350F', groundDark: '#451A03', top: '#D97706', platSprite: 'f3_el04', hazardColor: '#9A3412' },
+          wind: -0.42,
+          darkness: false,
+          hazards: [{ x: 400, y: GROUND_Y + 2, w: 270, h: 108, kind: 'quicksand', sprite: 'f1_el05' }],
+          groundSegments: [
+            { x: 0, w: 400 },
+            { x: 670, w: 1010 }
+          ],
+          platforms: [
+            { x: 200, y: 350, w: 88, h: 20, kind: 'sand', sprite: 'f3_el03' },
+            { x: 430, y: 386, w: 68, h: 18, kind: 'crumble', sprite: 'f3_el04', timer: 0, fallen: false },
+            { x: 545, y: 366, w: 68, h: 18, kind: 'crumble', sprite: 'f3_el04', timer: 0, fallen: false },
+            { x: 760, y: 330, w: 96, h: 20, kind: 'moving', sprite: 'f3_el05', minX: 730, maxX: 900, vx: 1.2 },
+            { x: 960, y: 270, w: 102, h: 20, kind: 'sand', sprite: 'f3_el03' }
+          ],
+          opponents: [
+            { kind: 'armoredBeetle', sprite: 'f3_el02', ai: 'patrol', x: 240, y: GROUND_Y - 30, w: 42, h: 30, minX: 180, maxX: 365, vx: 1.25, stunTimer: 0 },
+            { kind: 'scorpion', sprite: 'f1_el03', ai: 'patrol', x: 820, y: GROUND_Y - 30, w: 40, h: 30, minX: 720, maxX: 980, vx: 1.3, stunTimer: 0 }
+          ],
+          puzzles: [
+            { kind: 'mechanism', sprite: 'f3_el06', x: 1000, y: 224, w: 36, h: 44, done: false },
+            { kind: 'ruinGate', sprite: 'f3_el03', x: 1120, y: GROUND_Y - 84, w: 28, h: 84, done: false }
+          ],
+          checkpoints: [
+            { x: 695, y: GROUND_Y - 56, w: 30, h: 56, reached: false }
+          ],
+          animalPos: { x: 1220, y: GROUND_Y - 46, w: 56, h: 46 },
+          arkPos: { x: 1410, y: GROUND_Y - 116, w: 116, h: 116 },
+          scrolls: [
+            { id: 1, x: 235, y: 320, w: 18, h: 20, collected: false },
+            { id: 2, x: 570, y: 336, w: 18, h: 20, collected: false },
+            { id: 3, x: 1050, y: GROUND_Y - 28, w: 18, h: 20, collected: false }
+          ],
+          leaf: { x: 965, y: 238, w: 20, h: 20, collected: false }
+        },
+        {
+          id: '2-4',
+          code: 'FASE 2-4',
+          headerTitle: 'FASE 2-4 — O SURICATO DOS TÚNEIS',
+          animalId: 'suricato',
+          animalLabel: 'Suricato',
+          animalSprite: 'f4_suricato',
+          mechanic: 'Cânions, aves territoriais e 3 interruptores dos túneis',
+          guide: '<strong class="text-gold">Fase 2-4:</strong> Acione os <strong>3 Interruptores (E)</strong> pelo cânion e túneis para abrir a porta da câmara do <strong>Suricato</strong>.',
+          verse: '“Ensina-me o teu caminho, Senhor, e guia-me por vereda plana.”',
+          verseRef: 'Salmos 27:11',
+          nextLabel: 'Fase 2-5: Chefe & Raposa',
+          theme: { skyTop: '#7C2D12', skyMid: '#EA580C', skyBot: '#FDBA74', hill1: '#9A3412', hill2: '#57534E', ground: '#57534E', groundDark: '#292524', top: '#C2410C', platSprite: 'f4_el03', hazardColor: '#44403C' },
+          wind: 0,
+          darkness: false,
+          hazards: [{ x: 430, y: GROUND_Y + 4, w: 160, h: 106, kind: 'pit', sprite: null }],
+          groundSegments: [
+            { x: 0, w: 430 },
+            { x: 590, w: 1090 }
+          ],
+          platforms: [
+            { x: 165, y: 348, w: 92, h: 20, kind: 'stone', sprite: 'f4_el03' },
+            { x: 300, y: 280, w: 94, h: 20, kind: 'stone', sprite: 'f4_el04' },
+            { x: 465, y: 350, w: 88, h: 20, kind: 'moving', sprite: 'f4_el04', minX: 445, maxX: 550, vx: 1.1 },
+            { x: 690, y: 332, w: 96, h: 20, kind: 'stone', sprite: 'f4_el03' },
+            { x: 830, y: 256, w: 104, h: 20, kind: 'stone', sprite: 'f4_el04' },
+            { x: 990, y: 326, w: 96, h: 20, kind: 'stone', sprite: 'f4_el03' }
+          ],
+          opponents: [
+            { kind: 'bird', sprite: 'f4_el02', ai: 'bob', x: 250, y: 215, baseY: 215, w: 46, h: 34, amp: 32, phase: 0, stunTimer: 0 },
+            { kind: 'snake', sprite: 'f2_el02', ai: 'patrol', x: 730, y: GROUND_Y - 30, w: 42, h: 30, minX: 660, maxX: 900, vx: 1.35, stunTimer: 0 },
+            { kind: 'bird', sprite: 'f4_el02', ai: 'bob', x: 940, y: 195, baseY: 195, w: 46, h: 34, amp: 26, phase: 1.6, stunTimer: 0 }
+          ],
+          puzzles: [
+            { kind: 'switch', sprite: 'f4_el05', x: 332, y: 238, w: 32, h: 40, done: false },
+            { kind: 'switch', sprite: 'f4_el05', x: 866, y: 214, w: 32, h: 40, done: false },
+            { kind: 'switch', sprite: 'f4_el05', x: 1022, y: 284, w: 32, h: 40, done: false },
+            { kind: 'tunnelGate', sprite: 'f4_el06', x: 1130, y: GROUND_Y - 86, w: 30, h: 86, done: false }
+          ],
+          checkpoints: [
+            { x: 615, y: GROUND_Y - 56, w: 30, h: 56, reached: false }
+          ],
+          animalPos: { x: 1230, y: GROUND_Y - 50, w: 44, h: 50 },
+          arkPos: { x: 1410, y: GROUND_Y - 116, w: 116, h: 116 },
+          scrolls: [
+            { id: 1, x: 195, y: 318, w: 18, h: 20, collected: false },
+            { id: 2, x: 725, y: 302, w: 18, h: 20, collected: false },
+            { id: 3, x: 1175, y: GROUND_Y - 28, w: 18, h: 20, collected: false }
+          ],
+          leaf: { x: 880, y: 182, w: 20, h: 20, collected: false }
+        },
+        {
+          id: '2-5',
+          code: 'FASE 2-5',
+          headerTitle: 'FASE 2-5 — A RAPOSA E O ESCORPIÃO GIGANTE',
+          animalId: 'raposa',
+          animalLabel: 'Raposa',
+          animalSprite: 'f5_raposa',
+          mechanic: 'Arena do Chefe Escorpião Gigante (barreira segura) + Raposa',
+          guide: '<strong class="text-gold">Fase 2-5 (Chefe):</strong> Desvie do <strong>Escorpião Gigante</strong>, ative os <strong>2 Mecanismos de Barreira (E/Q)</strong> sem feri-lo e resgate a <strong>Raposa</strong>!',
+          verse: '“Combati o bom combate, completei a carreira, guardei a fé.”',
+          verseRef: '2 Timóteo 4:7',
+          nextLabel: 'Concluir Mundo 2',
+          theme: { skyTop: '#451A03', skyMid: '#92400E', skyBot: '#D97706', hill1: '#78350F', hill2: '#451A03', ground: '#5F2803', groundDark: '#2D1202', top: '#B45309', platSprite: 'f5_el03', hazardColor: '#9A3412' },
+          wind: -0.35,
+          darkness: false,
+          hazards: [{ x: 320, y: GROUND_Y + 2, w: 170, h: 108, kind: 'quicksand', sprite: 'f1_el05' }],
+          groundSegments: [
+            { x: 0, w: 320 },
+            { x: 490, w: 1190 }
+          ],
+          platforms: [
+            { x: 170, y: 350, w: 86, h: 20, kind: 'sand', sprite: 'f5_el03' },
+            { x: 375, y: 380, w: 68, h: 18, kind: 'crumble', sprite: 'f5_el03', timer: 0, fallen: false },
+            { x: 600, y: 330, w: 96, h: 20, kind: 'stone', sprite: 'f5_el04' },
+            { x: 760, y: 270, w: 102, h: 20, kind: 'stone', sprite: 'f5_el04' },
+            { x: 925, y: 330, w: 96, h: 20, kind: 'stone', sprite: 'f5_el04' }
+          ],
+          opponents: [
+            { kind: 'armoredBeetle', sprite: 'f3_el02', ai: 'patrol', x: 200, y: GROUND_Y - 30, w: 42, h: 30, minX: 150, maxX: 295, vx: 1.25, stunTimer: 0 },
+            { kind: 'bossScorpion', sprite: 'f5_el02', ai: 'boss', x: 760, y: GROUND_Y - 76, w: 92, h: 76, minX: 600, maxX: 1020, vx: 1.75, stunTimer: 0 }
+          ],
+          puzzles: [
+            { kind: 'barrierSwitch', sprite: 'f5_el05', x: 632, y: 286, w: 34, h: 42, done: false },
+            { kind: 'barrierSwitch', sprite: 'f5_el05', x: 956, y: 286, w: 34, h: 42, done: false },
+            { kind: 'bossBarrier', sprite: 'f5_el04', x: 1095, y: GROUND_Y - 90, w: 32, h: 90, done: false }
+          ],
+          checkpoints: [
+            { x: 525, y: GROUND_Y - 56, w: 30, h: 56, reached: false }
+          ],
+          animalPos: { x: 1215, y: GROUND_Y - 48, w: 56, h: 48 },
+          arkPos: { x: 1410, y: GROUND_Y - 116, w: 116, h: 116 },
+          scrolls: [
+            { id: 1, x: 205, y: 320, w: 18, h: 20, collected: false },
+            { id: 2, x: 800, y: 240, w: 18, h: 20, collected: false },
+            { id: 3, x: 1150, y: GROUND_Y - 28, w: 18, h: 20, collected: false }
+          ],
+          leaf: { x: 800, y: 205, w: 20, h: 20, collected: false }
+        }
+      ];
+
+      let currentStageIdx = 0;
+      let rescuedInWorld2 = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem('noe_progress') || '{}');
+        (saved.rescued || []).forEach(id => {
+          if (['camelo', 'escorpiao', 'lagarto', 'suricato', 'raposa'].includes(id)) rescuedInWorld2.add(id);
+        });
+      } catch (e) {}
+
+      // Input state
+      const keys = { left: false, right: false, up: false, down: false, action: false, stone: false, dodge: false };
+      let jumpPressedLastFrame = false;
+      let actionPressedLastFrame = false;
+      let stonePressedLastFrame = false;
+      let dodgePressedLastFrame = false;
+
+      window.addEventListener('keydown', (e) => {
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space', ' '].includes(e.key)) e.preventDefault();
+        const k = e.key.toLowerCase();
+        if (k === 'arrowleft' || k === 'a') keys.left = true;
+        if (k === 'arrowright' || k === 'd') keys.right = true;
+        if (k === 'arrowup' || k === 'w' || e.key === ' ') keys.up = true;
+        if (k === 'arrowdown' || k === 's') keys.down = true;
+        if (k === 'e' || k === 'f' || k === 'enter') keys.action = true;
+        if (k === 'q') keys.stone = true;
+        if (e.key === 'Shift') keys.dodge = true;
+        if (k === 'r') loadStage(currentStageIdx);
+        if (['1', '2', '3', '4', '5'].includes(k)) loadStage(Number(k) - 1);
+      });
+      window.addEventListener('keyup', (e) => {
+        const k = e.key.toLowerCase();
+        if (k === 'arrowleft' || k === 'a') keys.left = false;
+        if (k === 'arrowright' || k === 'd') keys.right = false;
+        if (k === 'arrowup' || k === 'w' || e.key === ' ') keys.up = false;
+        if (k === 'arrowdown' || k === 's') keys.down = false;
+        if (k === 'e' || k === 'f' || k === 'enter') keys.action = false;
+        if (k === 'q') keys.stone = false;
+        if (e.key === 'Shift') keys.dodge = false;
+      });
+
+      document.querySelectorAll('[data-key]').forEach((btn) => {
+        const keyName = btn.getAttribute('data-key');
+        const setOn = (e) => { e.preventDefault(); keys[keyName] = true; };
+        const setOff = (e) => { e.preventDefault(); keys[keyName] = false; };
+        btn.addEventListener('pointerdown', setOn);
+        btn.addEventListener('pointerup', setOff);
+        btn.addEventListener('pointerleave', setOff);
+        btn.addEventListener('pointercancel', setOff);
+      });
+
+      // Active level state
+      let st = null;
+      let platforms = [];
+      let opponents = [];
+      let puzzles = [];
+      let checkpoints = [];
+      let wheatItems = [];
+      let scrollItems = [];
+      let creationLeaf = null;
+      let animal = null;
+      let arkGate = null;
+      let hasWater = false;
+      let bossContained = false;
+      let stones = [];
+      let particles = [];
+      let toastTimer = 240;
+      let victoryShown = false;
+      let finaleTimer = 0;
+      let timeTick = 0;
+      let camX = 0;
+
+      let noah = {
+        x: 56, y: GROUND_Y - 60, w: 34, h: 60,
+        vx: 0, vy: 0, dir: 1,
+        onGround: false, walkFrame: 0,
+        staffTimer: 0, landTimer: 0, isPushing: false,
+        hearts: 3, invulnTimer: 0, dodgeTimer: 0, stoneCooldown: 0,
+        lastSafeX: 56, lastSafeY: GROUND_Y - 60
+      };
+
+      const toastBanner = document.getElementById('toastBanner');
+      const toastText = document.getElementById('toastText');
+      const rescueCountText = document.getElementById('rescueCountText');
+      const wheatCountText = document.getElementById('wheatCountText');
+      const scrollCountText = document.getElementById('scrollCountText');
+      const leafCountText = document.getElementById('leafCountText');
+      const sectionGuide = document.getElementById('sectionGuide');
+      const stageTabs = document.getElementById('stageTabs');
+      const victoryModal = document.getElementById('victoryModal');
+      const helpModal = document.getElementById('helpModal');
+
+      function showToast(msg, duration = 200) {
+        toastText.textContent = msg;
+        toastBanner.style.opacity = '1';
+        toastTimer = duration;
+      }
+
+      function renderTabs() {
+        stageTabs.innerHTML = '';
+        STAGES.forEach((s, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = idx === currentStageIdx;
+          const done = rescuedInWorld2.has(s.animalId);
+          btn.className = active
+            ? 'px-gutter-md py-gutter-xs rounded-md font-body text-label-lg bg-light-primary text-gold border-2 border-gold shadow-md'
+            : 'px-gutter-md py-gutter-xs rounded-md font-body text-label-lg bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-surface-container-high';
+          btn.textContent = `${s.id} • ${s.animalLabel}${done ? ' ✓' : ''}`;
+          btn.addEventListener('click', () => loadStage(idx));
+          stageTabs.appendChild(btn);
+        });
+      }
+
+      function updateHeartsHUD() {
+        for (let i = 1; i <= 3; i++) {
+          const el = document.getElementById('heart-' + i);
+          if (!el) continue;
+          if (i <= noah.hearts) {
+            el.className = 'material-symbols-outlined text-light-error';
+            el.style.fontVariationSettings = "'FILL' 1";
+          } else {
+            el.className = 'material-symbols-outlined text-dark-outline';
+            el.style.fontVariationSettings = "'FILL' 0";
+          }
+        }
+      }
+
+      function updateHUD() {
+        rescueCountText.textContent = rescuedInWorld2.size + '/5';
+        wheatCountText.textContent = wheatItems.filter(w => w.collected).length + '/' + wheatItems.length;
+        scrollCountText.textContent = scrollItems.filter(s => s.collected).length + '/3';
+        leafCountText.textContent = (creationLeaf.collected ? 1 : 0) + '/1';
+        const chip = document.getElementById('chip-animal');
+        if (animal.rescued) {
+          chip.className = 'font-body text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-light-secondary text-light-on-secondary border border-gold';
+          chip.textContent = st.animalLabel + ' ✓';
+        } else {
+          chip.className = 'font-body text-label-sm px-gutter-sm py-gutter-xs rounded-sm bg-dark-surface-container-high text-dark-on-surface-variant';
+          chip.textContent = st.animalLabel;
+        }
+        updateHeartsHUD();
+      }
+
+      function buildWheat20() {
+        const list = [];
+        for (let i = 0; i < 6; i++) list.push({ x: 120 + i * 32, y: GROUND_Y - 24, w: 12, h: 14, collected: false });
+        for (let i = 0; i < 5; i++) list.push({ x: 420 + i * 38, y: 345 - Math.sin((i / 4) * Math.PI) * 26, w: 12, h: 14, collected: false });
+        for (let i = 0; i < 5; i++) list.push({ x: 720 + i * 34, y: GROUND_Y - 24, w: 12, h: 14, collected: false });
+        for (let i = 0; i < 4; i++) list.push({ x: 1180 + i * 38, y: GROUND_Y - 24, w: 12, h: 14, collected: false });
+        return list;
+      }
+
+      function loadStage(idx) {
+        currentStageIdx = (idx + STAGES.length) % STAGES.length;
+        st = STAGES[currentStageIdx];
+        document.getElementById('stageHeaderTitle').textContent = st.headerTitle;
+        document.getElementById('stageMechanicBadge').textContent = st.mechanic;
+        sectionGuide.innerHTML = st.guide;
+
+        noah = { x: 56, y: GROUND_Y - 60, w: 34, h: 60, vx: 0, vy: 0, dir: 1, onGround: false, walkFrame: 0, staffTimer: 0, landTimer: 0, isPushing: false, hearts: 3, invulnTimer: 0, dodgeTimer: 0, stoneCooldown: 0, lastSafeX: 56, lastSafeY: GROUND_Y - 60 };
+        camX = 0;
+        hasWater = false;
+        bossContained = false;
+        victoryShown = false;
+        finaleTimer = 0;
+        stones = [];
+        particles = [];
+        if (victoryModal.open) victoryModal.close();
+
+        platforms = st.platforms.map(p => ({ ...p }));
+        opponents = st.opponents.map(o => ({ ...o }));
+        puzzles = st.puzzles.map(pz => ({ ...pz }));
+        checkpoints = st.checkpoints.map(cp => ({ ...cp }));
+        scrollItems = st.scrolls.map(sc => ({ ...sc }));
+        creationLeaf = { ...st.leaf };
+        wheatItems = buildWheat20();
+        animal = { id: st.animalId, label: st.animalLabel, sprite: st.animalSprite, ...st.animalPos, rescued: false };
+        arkGate = { ...st.arkPos };
+
+        renderTabs();
+        updateHUD();
+        showToast(`${st.code}: ${st.animalLabel} — Use E para interagir e resgatar!`, 220);
+      }
+
+      function spawnSparkles(cx, cy, color, count = 12) {
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count;
+          particles.push({ x: cx, y: cy, vx: Math.cos(ang) * (1.2 + Math.random() * 2.2), vy: Math.sin(ang) * (1.2 + Math.random() * 2.2) - 1, life: 28 + Math.random() * 14, color: color || '#FCD34D' });
+        }
+      }
+
+      function spawnDust(cx, cy) {
+        particles.push({ x: cx + (Math.random() - 0.5) * 10, y: cy, vx: (Math.random() - 0.5) * 1.4, vy: -0.6 - Math.random() * 0.8, life: 18, color: '#FDE68A' });
+      }
+
+      function aabb(a, b) {
+        return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+      }
+
+      function damageNoah(reason) {
+        if (noah.invulnTimer > 0 || noah.dodgeTimer > 0 || victoryShown) return;
+        noah.hearts = Math.max(0, noah.hearts - 1);
+        noah.invulnTimer = 90;
+        sfxHurt();
+        spawnSparkles(noah.x + noah.w / 2, noah.y + noah.h / 2, '#BA1A1A', 10);
+        updateHeartsHUD();
+        if (noah.hearts <= 0) {
+          noah.hearts = 3;
+          noah.x = noah.lastSafeX;
+          noah.y = noah.lastSafeY;
+          noah.vx = 0;
+          noah.vy = 0;
+          updateHeartsHUD();
+          showToast('Sem corações! Noé retornou ao último checkpoint.', 200);
+        } else {
+          showToast(reason || 'Cuidado! Use Cajado (E), Pedra (Q) ou Esquiva (Shift).', 150);
+        }
+      }
+
+      function checkPuzzleTriggers(px, py, radius) {
+        for (const pz of puzzles) {
+          if (pz.done) continue;
+          const dist = Math.hypot((pz.x + pz.w / 2) - px, (pz.y + pz.h / 2) - py);
+          if (dist > radius) continue;
+          if (pz.kind === 'water') {
+            pz.done = true;
+            hasWater = true;
+            sfxRescue();
+            spawnSparkles(pz.x + pz.w / 2, pz.y + pz.h / 2, '#38BDF8', 16);
+            showToast('Água coletada! Leve até o Camelo no oásis.', 200);
+          } else if (pz.kind === 'lantern') {
+            pz.done = true;
+            sfxStun();
+            spawnSparkles(pz.x + pz.w / 2, pz.y + pz.h / 2, '#FCD34D', 14);
+            showToast('Lamparina acesa! A caverna ficou mais clara.', 150);
+          } else if (pz.kind === 'mechanism') {
+            pz.done = true;
+            const gate = puzzles.find(g => g.kind === 'ruinGate');
+            if (gate) gate.done = true;
+            sfxRescue();
+            spawnSparkles(pz.x + pz.w / 2, pz.y + pz.h / 2, '#FCD34D', 16);
+            showToast('Mecanismo das ruínas ativado! Passagem aberta.', 180);
+          } else if (pz.kind === 'switch') {
+            pz.done = true;
+            sfxStun();
+            spawnSparkles(pz.x + pz.w / 2, pz.y + pz.h / 2, '#88D982', 14);
+            const activeCount = puzzles.filter(s => s.kind === 'switch' && s.done).length;
+            if (activeCount >= 3) {
+              const gate = puzzles.find(g => g.kind === 'tunnelGate');
+              if (gate) gate.done = true;
+              sfxRescue();
+              showToast('3/3 Interruptores ativados! Porta dos túneis aberta!', 200);
+            } else {
+              showToast(`Interruptor ativado (${activeCount}/3)!`, 140);
+            }
+          } else if (pz.kind === 'barrierSwitch') {
+            pz.done = true;
+            sfxStun();
+            spawnSparkles(pz.x + pz.w / 2, pz.y + pz.h / 2, '#FCD34D', 16);
+            const activeCount = puzzles.filter(s => s.kind === 'barrierSwitch' && s.done).length;
+            if (activeCount >= 2) {
+              bossContained = true;
+              const gate = puzzles.find(g => g.kind === 'bossBarrier');
+              if (gate) gate.done = true;
+              const boss = opponents.find(o => o.ai === 'boss');
+              if (boss) boss.stunTimer = 99999;
+              sfxRescue();
+              showToast('Barreira segura erguida! O Escorpião Gigante foi contido sem ferimentos!', 240);
+            } else {
+              showToast(`Mecanismo da barreira (${activeCount}/2)! Ative o outro lado.`, 160);
+            }
+          }
+        }
+      }
+
+      function update() {
+        timeTick += 0.06;
+        if (toastTimer > 0) {
+          toastTimer--;
+          if (toastTimer === 0) toastBanner.style.opacity = '0';
+        }
+
+        const jumpJustPressed = keys.up && !jumpPressedLastFrame;
+        const actionJustPressed = keys.action && !actionPressedLastFrame;
+        const stoneJustPressed = keys.stone && !stonePressedLastFrame;
+        const dodgeJustPressed = keys.dodge && !dodgePressedLastFrame;
+        jumpPressedLastFrame = keys.up;
+        actionPressedLastFrame = keys.action;
+        stonePressedLastFrame = keys.stone;
+        dodgePressedLastFrame = keys.dodge;
+
+        if (noah.invulnTimer > 0) noah.invulnTimer--;
+        if (noah.dodgeTimer > 0) noah.dodgeTimer--;
+        if (noah.stoneCooldown > 0) noah.stoneCooldown--;
+
+        if (victoryShown) {
+          finaleTimer++;
+          if (noah.x < 1520) {
+            noah.x += 1.6;
+            noah.dir = 1;
+            noah.walkFrame += 0.2;
+          }
+          if (finaleTimer === 70 && !victoryModal.open) victoryModal.showModal();
+          return;
+        }
+
+        // Moving platforms & crumbling platforms
+        for (const p of platforms) {
+          if (p.kind === 'moving') {
+            p.x += p.vx;
+            if (p.x <= p.minX || p.x >= p.maxX) p.vx *= -1;
+          } else if (p.kind === 'crumble' && p.timer > 0) {
+            p.timer--;
+            if (p.timer === 0) {
+              p.fallen = true;
+              setTimeout(() => { p.fallen = false; }, 2200);
+            }
+          }
+        }
+
+        // Staff (E)
+        if (actionJustPressed && noah.staffTimer <= 0) {
+          noah.staffTimer = 18;
+          sfxStaff();
+          const tipX = noah.dir === 1 ? noah.x + noah.w + 16 : noah.x - 16;
+          spawnSparkles(tipX, noah.y + 28, '#FCD34D', 8);
+
+          for (const op of opponents) {
+            if (op.kind === 'armoredBeetle' || op.ai === 'boss') continue;
+            if (Math.hypot((op.x + op.w / 2) - tipX, (op.y + op.h / 2) - (noah.y + 30)) < 60) {
+              op.stunTimer = 150;
+              sfxStun();
+              spawnSparkles(op.x + op.w / 2, op.y + op.h / 2, '#88D982', 10);
+            }
+          }
+
+          checkPuzzleTriggers(noah.x + noah.w / 2, noah.y + noah.h / 2, 72);
+
+          // Animal rescue check
+          if (!animal.rescued && Math.hypot((animal.x + animal.w / 2) - (noah.x + noah.w / 2), (animal.y + animal.h / 2) - (noah.y + noah.h / 2)) < 70) {
+            if (st.requireWater && !hasWater) {
+              showToast('O Camelo precisa de água! Pegue o recipiente no platô alto.', 180);
+            } else {
+              animal.rescued = true;
+              rescuedInWorld2.add(animal.id);
+              sfxRescue();
+              spawnSparkles(animal.x + animal.w / 2, animal.y + animal.h / 2, '#FCD34D', 20);
+              renderTabs();
+              updateHUD();
+              showToast(`${animal.label} resgatado! Siga para o Portal da Arca!`, 260);
+            }
+          }
+        }
+        if (noah.staffTimer > 0) noah.staffTimer--;
+
+        // Throw Stone (Q)
+        if (stoneJustPressed && noah.stoneCooldown <= 0) {
+          noah.stoneCooldown = 26;
+          sfxJump();
+          stones.push({ x: noah.x + (noah.dir === 1 ? noah.w : 0), y: noah.y + 24, w: 10, h: 10, vx: noah.dir * 6.5, vy: -2.6, life: 70 });
+        }
+
+        // Dodge (Shift)
+        if (dodgeJustPressed && noah.dodgeTimer <= 0) {
+          noah.dodgeTimer = 16;
+          spawnDust(noah.x + noah.w / 2, noah.y + noah.h);
+        }
+
+        // Horizontal movement + Desert Wind
+        const inQuicksand = st.hazards.some(h => h.kind === 'quicksand' && noah.x + noah.w > h.x && noah.x < h.x + h.w && noah.y + noah.h >= GROUND_Y - 4);
+        const speed = noah.dodgeTimer > 0 ? 6.4 : (inQuicksand ? 1.8 : 3.7);
+        if (noah.dodgeTimer > 0) {
+          noah.vx = noah.dir * speed;
+        } else if (keys.left) {
+          noah.vx = -speed; noah.dir = -1; noah.walkFrame += 0.25;
+        } else if (keys.right) {
+          noah.vx = speed; noah.dir = 1; noah.walkFrame += 0.25;
+        } else {
+          noah.vx = 0;
+        }
+
+        if (st.wind !== 0 && noah.dodgeTimer <= 0) {
+          noah.vx += st.wind;
+        }
+
+        // Jump & gravity
+        if (jumpJustPressed && noah.onGround) {
+          noah.vy = inQuicksand ? -8.4 : -10.8;
+          noah.onGround = false;
+          sfxJump();
+          spawnDust(noah.x + noah.w / 2, noah.y + noah.h);
+        }
+        noah.vy += 0.52;
+        if (noah.vy > 11) noah.vy = 11;
+
+        noah.x += noah.vx;
+        if (noah.x < 8) noah.x = 8;
+        if (noah.x + noah.w > WORLD_W - 220) noah.x = WORLD_W - 220 - noah.w;
+
+        // Pushable rock & locked gates
+        noah.isPushing = false;
+        for (const pz of puzzles) {
+          if (pz.kind === 'pushRock' && aabb(noah, pz) && noah.y + noah.h > pz.y + 8) {
+            noah.isPushing = true;
+            if (noah.vx > 0) {
+              pz.x = Math.min(pz.maxX, pz.x + noah.vx * 0.8);
+              noah.x = pz.x - noah.w;
+            } else if (noah.vx < 0) {
+              pz.x = Math.max(pz.minX, pz.x + noah.vx * 0.8);
+              noah.x = pz.x + pz.w;
+            }
+            if (pz.x >= 1020 && !pz.done) {
+              pz.done = true;
+              const gate = puzzles.find(g => g.kind === 'rockGate');
+              if (gate) gate.done = true;
+              sfxRescue();
+              showToast('Rocha posicionada! Passagem da caverna liberada!', 180);
+            }
+          }
+          if ((pz.kind === 'rockGate' || pz.kind === 'ruinGate' || pz.kind === 'tunnelGate' || pz.kind === 'bossBarrier') && !pz.done && aabb(noah, pz)) {
+            if (noah.vx > 0) noah.x = pz.x - noah.w;
+            else if (noah.vx < 0) noah.x = pz.x + pz.w;
+            if (toastTimer <= 0) showToast('Passagem bloqueada! Resolva o mecanismo antes.', 130);
+          }
+        }
+
+        // Move Y & resolve platforms + ground segments
+        const wasInAir = !noah.onGround;
+        const fallSpeed = noah.vy;
+        noah.y += noah.vy;
+        noah.onGround = false;
+        if (noah.landTimer > 0) noah.landTimer--;
+
+        const colliders = [
+          ...st.groundSegments.map(g => ({ x: g.x, y: GROUND_Y, w: g.w, h: 110, kind: 'ground' })),
+          ...platforms.filter(p => !p.fallen)
+        ];
+        for (const p of colliders) {
+          if (aabb(noah, p) && noah.vy >= 0 && noah.y + noah.h - noah.vy <= p.y + 14) {
+            noah.y = p.y - noah.h;
+            noah.vy = 0;
+            noah.onGround = true;
+            if (p.kind === 'ground') {
+              noah.lastSafeX = Math.max(p.x + 12, Math.min(p.x + p.w - noah.w - 12, noah.x));
+              noah.lastSafeY = p.y - noah.h;
+            }
+            if (p.kind === 'crumble' && p.timer === 0) {
+              p.timer = 34;
+            }
+            if (wasInAir && fallSpeed > 2.2) {
+              noah.landTimer = 8;
+              spawnDust(noah.x + noah.w / 2, noah.y + noah.h);
+            }
+          }
+        }
+
+        // Pit / quicksand sink reset
+        if (noah.y > H - 28) {
+          noah.x = noah.lastSafeX;
+          noah.y = noah.lastSafeY;
+          noah.vy = 0;
+          damageNoah('Cuidado com o abismo! Você voltou ao último ponto seguro.');
+        }
+
+        // Checkpoints
+        for (const cp of checkpoints) {
+          if (!cp.reached && aabb(noah, cp)) {
+            cp.reached = true;
+            noah.lastSafeX = cp.x;
+            noah.lastSafeY = GROUND_Y - noah.h;
+            sfxRescue();
+            spawnSparkles(cp.x + cp.w / 2, cp.y + 10, '#88D982', 14);
+            showToast('Checkpoint ativado!', 140);
+          }
+        }
+
+        // Thrown stones
+        for (let i = stones.length - 1; i >= 0; i--) {
+          const s = stones[i];
+          s.x += s.vx; s.y += s.vy; s.vy += 0.25; s.life--;
+          let hit = false;
+          checkPuzzleTriggers(s.x, s.y, 26);
+          for (const op of opponents) {
+            if (aabb(s, op)) {
+              if (op.ai !== 'boss') op.stunTimer = 180;
+              sfxStun();
+              spawnSparkles(op.x + op.w / 2, op.y + op.h / 2, '#FCD34D', 10);
+              hit = true;
+              break;
+            }
+          }
+          if (hit || s.life <= 0 || s.y > GROUND_Y) stones.splice(i, 1);
+        }
+
+        // Opponents AI
+        for (const op of opponents) {
+          if (op.stunTimer > 0) {
+            op.stunTimer--;
+            continue;
+          }
+          if (op.ai === 'patrol' || op.ai === 'boss') {
+            op.x += op.vx;
+            if (op.x <= op.minX || op.x + op.w >= op.maxX) op.vx *= -1;
+          } else if (op.ai === 'bob') {
+            op.y = op.baseY + Math.sin(timeTick * 1.1 + op.phase) * op.amp;
+          }
+          if (aabb(noah, op)) {
+            damageNoah(op.ai === 'boss' ? 'Escorpião Gigante! Desvie e ative os 2 mecanismos de barreira!' : 'Desvie ou afaste o oponente com Pedra (Q) / Esquiva (Shift).');
+          }
+        }
+
+        // Collectibles
+        for (const w of wheatItems) {
+          if (!w.collected && aabb(noah, w)) {
+            w.collected = true;
+            playTone(720, 0.06, 'sine', 0.04);
+            spawnSparkles(w.x + 6, w.y + 6, '#FCD34D', 5);
+            updateHUD();
+          }
+        }
+        for (const sc of scrollItems) {
+          if (!sc.collected && aabb(noah, sc)) {
+            sc.collected = true;
+            sfxRescue();
+            spawnSparkles(sc.x + 9, sc.y + 10, '#FCD34D', 14);
+            updateHUD();
+            showToast(`Pergaminho ${scrollItems.filter(x => x.collected).length}/3 encontrado!`, 150);
+          }
+        }
+        if (!creationLeaf.collected && aabb(noah, creationLeaf)) {
+          creationLeaf.collected = true;
+          sfxRescue();
+          spawnSparkles(creationLeaf.x + 10, creationLeaf.y + 10, '#88D982', 16);
+          updateHUD();
+          showToast('Folha da Criação encontrada!', 160);
+        }
+
+        // Auto-collect water on touch in 2-1
+        for (const pz of puzzles) {
+          if (pz.kind === 'water' && !pz.done && aabb(noah, pz)) {
+            checkPuzzleTriggers(noah.x + noah.w / 2, noah.y + noah.h / 2, 72);
+          }
+        }
+
+        if (!animal.rescued && aabb(noah, animal) && toastTimer <= 0) {
+          showToast(`Pressione E (Cajado) para resgatar ${animal.label}!`, 120);
+        }
+
+        // Ark Gate Victory
+        if (aabb(noah, arkGate)) {
+          if (animal.rescued) {
+            victoryShown = true;
+            sfxVictory();
+            const wheatCount = wheatItems.filter(w => w.collected).length;
+            const scrollCount = scrollItems.filter(s => s.collected).length;
+            const leafCount = creationLeaf.collected ? 1 : 0;
+            const stars = (scrollCount === 3 && leafCount === 1) ? 3 : (scrollCount >= 2 ? 2 : 1);
+            document.getElementById('victory-desc').textContent = `${st.code} — ${st.animalLabel} resgatado!`;
+            document.getElementById('victoryStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+            document.getElementById('sumAnimal').textContent = st.animalLabel + ' ✓';
+            document.getElementById('sumWheat').textContent = wheatCount + '/' + wheatItems.length;
+            document.getElementById('sumScrolls').textContent = scrollCount + '/3';
+            document.getElementById('sumLeaf').textContent = leafCount + '/1';
+            document.getElementById('victoryVerse').textContent = st.verse;
+            document.getElementById('victoryVerseRef').textContent = st.verseRef;
+            document.getElementById('victoryNextText').textContent = currentStageIdx < STAGES.length - 1
+              ? `Próxima fase desbloqueada: ${st.nextLabel}.`
+              : 'Todos os 5 animais do Deserto foram resgatados! Mundo 3 — As Montanhas desbloqueado!';
+            document.getElementById('btnNextStageLabel').textContent = currentStageIdx < STAGES.length - 1 ? st.nextLabel : 'Ir para Mapa';
+
+            try {
+              const prev = JSON.parse(localStorage.getItem('noe_progress') || '{}');
+              const completed = Array.from(new Set([...(prev.completed || []), st.id]));
+              const nextId = currentStageIdx < STAGES.length - 1 ? STAGES[currentStageIdx + 1].id : '3-1';
+              const unlocked = Array.from(new Set([...(prev.unlocked || ['1-1', '2-1']), st.id, nextId]));
+              const rescued = Array.from(new Set([...(prev.rescued || []), st.animalId]));
+              localStorage.setItem('noe_progress', JSON.stringify({ ...prev, completed, unlocked, rescued }));
+            } catch (e) {}
+          } else if (toastTimer <= 0) {
+            showToast(`Resgate ${animal.label} antes de entrar no Portal da Arca!`, 150);
+          }
+        }
+
+        const targetCam = Math.max(0, Math.min(WORLD_W - W, noah.x - W * 0.36));
+        camX += (targetCam - camX) * 0.12;
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const pt = particles[i];
+          pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.08; pt.life--;
+          if (pt.life <= 0) particles.splice(i, 1);
+        }
+      }
+
+      function pxRect(x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      }
+
+      function drawBackground() {
+        const th = st.theme;
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, th.skyTop);
+        sky.addColorStop(0.55, th.skyMid);
+        sky.addColorStop(1, th.skyBot);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // Sun / Moon disc
+        ctx.fillStyle = st.darkness ? 'rgba(226,232,240,0.18)' : 'rgba(254,240,138,0.45)';
+        ctx.beginPath();
+        ctx.arc(760 - camX * 0.05, 92, 46, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Layer 1 (0.2x Parallax): Distant dunes / cavern arches
+        ctx.save();
+        ctx.translate(-Math.round(camX * 0.2), 0);
+        ctx.fillStyle = th.hill1;
+        for (let x = -80; x < 1600; x += 220) {
+          ctx.beginPath();
+          ctx.moveTo(x, GROUND_Y);
+          ctx.lineTo(x + 110, 210);
+          ctx.lineTo(x + 240, GROUND_Y);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Layer 2 (0.45x Parallax): Mid-ground dunes & ruins
+        ctx.save();
+        ctx.translate(-Math.round(camX * 0.45), 0);
+        ctx.fillStyle = th.hill2;
+        for (let x = 20; x < 1680; x += 260) {
+          ctx.beginPath();
+          ctx.moveTo(x, GROUND_Y);
+          ctx.lineTo(x + 130, 275);
+          ctx.lineTo(x + 270, GROUND_Y);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Wind sand streaks if stage has wind
+        if (st.wind !== 0) {
+          ctx.fillStyle = 'rgba(254, 243, 199, 0.35)';
+          for (let i = 0; i < 16; i++) {
+            const wx = ((i * 110 - timeTick * 48) % W + W) % W;
+            const wy = 70 + (i * 37) % 330;
+            pxRect(wx, wy, 28, 2, 'rgba(254, 243, 199, 0.38)');
+          }
+        }
+      }
+
+      function drawGroundAndHazards() {
+        const th = st.theme;
+        for (const g of st.groundSegments) {
+          pxRect(g.x, GROUND_Y, g.w, 110, th.ground);
+          pxRect(g.x, GROUND_Y + 34, g.w, 76, th.groundDark);
+          pxRect(g.x, GROUND_Y, g.w, 10, th.top);
+          for (let sx = g.x + 18; sx < g.x + g.w - 20; sx += 52) {
+            pxRect(sx, GROUND_Y + 46, 12, 5, th.top);
+            pxRect(sx + 20, GROUND_Y + 68, 10, 4, th.ground);
+          }
+        }
+        for (const h of st.hazards) {
+          pxRect(h.x, h.y, h.w, h.h, th.hazardColor);
+          if (h.kind === 'quicksand' && h.sprite) {
+            for (let qx = h.x; qx < h.x + h.w; qx += 76) {
+              const dw = Math.min(76, h.x + h.w - qx);
+              drawW2Sprite(h.sprite, qx, h.y - 6, dw, 36, false);
+            }
+          }
+        }
+      }
+
+      function drawPlatforms() {
+        for (const p of platforms) {
+          if (p.fallen) continue;
+          const shake = (p.kind === 'crumble' && p.timer > 0) ? Math.sin(timeTick * 12) * 2 : 0;
+          if (!drawW2Sprite(p.sprite, p.x - 4 + shake, p.y - 6, p.w + 8, 34, false)) {
+            pxRect(p.x + shake, p.y, p.w, p.h, st.theme.top);
+          }
+        }
+      }
+
+      function drawPuzzlesAndProps() {
+        // Checkpoints
+        for (const cp of checkpoints) {
+          const cx = Math.round(cp.x);
+          const cy = Math.round(cp.y);
+          if (!drawCollectible2(cp.reached ? 'altar_on' : 'altar_off', cx - 6, cy - 10, 42, 68)) {
+            pxRect(cx + 4, cy + 32, 22, 24, '#64748B');
+            pxRect(cx + 9, cy + 14, 12, 18, '#334155');
+            pxRect(cx + 11, cy + 18, 8, 8, cp.reached ? '#FCD34D' : '#94A3B8');
+          }
+        }
+
+        // Puzzles
+        for (const pz of puzzles) {
+          if (pz.kind === 'water' && pz.done) continue;
+          if ((pz.kind === 'rockGate' || pz.kind === 'ruinGate' || pz.kind === 'tunnelGate' || pz.kind === 'bossBarrier') && pz.done) continue;
+          if (!drawW2Sprite(pz.sprite, pz.x, pz.y, pz.w, pz.h, false)) {
+            pxRect(pz.x, pz.y, pz.w, pz.h, pz.done ? '#88D982' : '#D97706');
+          }
+          if ((pz.kind === 'lantern' || pz.kind === 'mechanism' || pz.kind === 'switch' || pz.kind === 'barrierSwitch') && pz.done) {
+            ctx.fillStyle = 'rgba(252, 211, 77, 0.25)';
+            ctx.beginPath();
+            ctx.arc(pz.x + pz.w / 2, pz.y + pz.h / 2, 26, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Wheat
+        for (const w of wheatItems) {
+          if (w.collected) continue;
+          const wy = Math.round(w.y + Math.sin(timeTick * 1.6 + w.x * 0.05) * 2);
+          if (!drawCollectible2('grain', w.x - 4, wy - 4, 20, 20)) {
+            pxRect(w.x + 4, wy, 4, 12, '#D97706');
+            pxRect(w.x + 2, wy + 2, 8, 6, '#FCD34D');
+          }
+        }
+
+        // Scrolls
+        for (const sc of scrollItems) {
+          if (sc.collected) continue;
+          const sy = Math.round(sc.y + Math.sin(timeTick * 1.4 + sc.id) * 2.5);
+          if (!drawCollectible2('scroll', sc.x - 4, sy - 4, 26, 26)) {
+            pxRect(sc.x + 2, sy, 14, 20, '#FEF3C7');
+            pxRect(sc.x, sy + 2, 18, 4, '#B45309');
+            pxRect(sc.x, sy + 15, 18, 4, '#B45309');
+          }
+        }
+
+        // Creation Leaf
+        if (!creationLeaf.collected) {
+          const ly = Math.round(creationLeaf.y + Math.sin(timeTick * 1.8) * 3);
+          if (!drawCollectible2('leaf', creationLeaf.x - 4, ly - 4, 26, 28)) {
+            pxRect(creationLeaf.x + 4, ly + 2, 12, 12, '#1B6D24');
+            pxRect(creationLeaf.x + 6, ly + 4, 8, 8, '#88D982');
+          }
+        }
+
+        // Ark Portal
+        if (animal.rescued) {
+          const pulse = 0.28 + Math.sin(timeTick * 2.5) * 0.14;
+          ctx.fillStyle = `rgba(252, 211, 77, ${pulse})`;
+          ctx.fillRect(arkGate.x + 16, arkGate.y + 18, arkGate.w - 32, arkGate.h - 18);
+        }
+        drawW2Sprite('f5_el06', arkGate.x, arkGate.y, arkGate.w, arkGate.h, false);
+      }
+
+      function drawOpponentsAndAnimal() {
+        const w2OpMap = {
+          beetle: 'besouro',
+          ceilingBeetle: 'besouro',
+          armoredBeetle: 'besouro_resistente',
+          scorpion: 'escorpiao',
+          snake: 'cobra',
+          bird: 'ave_territorial',
+          bossScorpion: 'chefe_escorpiao_gigante'
+        };
+        for (const op of opponents) {
+          const bob = op.ai === 'boss' ? Math.sin(timeTick * 1.5) * 2 : 0;
+          const sheetKey = w2OpMap[op.kind] || 'besouro';
+          const opState = op.stunTimer > 0 || (op.ai === 'boss' && bossContained)
+            ? 'stunned'
+            : (op.ai === 'boss' && Math.abs(op.vx) > 1.8 ? 'attack' : (Math.floor(timeTick * 2.4) % 2 === 0 ? 'idle' : 'move'));
+          if (!drawOpSheet2(sheetKey, opState, op.x, op.y + bob, op.w, op.h, op.vx < 0)) {
+            drawW2Sprite(op.sprite, op.x, op.y + bob, op.w, op.h, op.vx < 0);
+          }
+          if (op.stunTimer > 0) {
+            const starOff = Math.sin(timeTick * 2.5) * 6;
+            pxRect(op.x + 8 + starOff, op.y - 8, 5, 5, '#FCD34D');
+            pxRect(op.x + 18 - starOff, op.y - 8, 5, 5, '#FCD34D');
+          }
+        }
+
+        if (!animal.rescued) {
+          const by = Math.round(animal.y + Math.sin(timeTick) * 2);
+          drawW2Sprite(animal.sprite, animal.x, by, animal.w, animal.h, false);
+          if (Math.hypot((animal.x + animal.w / 2) - (noah.x + noah.w / 2), (animal.y + animal.h / 2) - (noah.y + noah.h / 2)) < 75) {
+            pxRect(animal.x + 14, by - 22, 22, 18, '#5F2803');
+            ctx.fillStyle = '#FCD34D';
+            ctx.font = 'bold 12px "Sometype Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('E', animal.x + 25, by - 9);
+            ctx.textAlign = 'left';
+          }
+        } else if (victoryShown) {
+          drawW2Sprite(animal.sprite, noah.x - 58, GROUND_Y - animal.h, animal.w * 0.9, animal.h * 0.9, false);
+        }
+      }
+
+      function drawNoah() {
+        const isJumping = !noah.onGround && noah.vy < -2;
+        const isApex = !noah.onGround && noah.vy >= -2 && noah.vy <= 1.5;
+        const isFalling = !noah.onGround && noah.vy > 1.5;
+        const isWalking = noah.onGround && Math.abs(noah.vx) > 0.25;
+        const staffActive = noah.staffTimer > 0 || noah.isPushing;
+
+        let animName = 'idle';
+        if (staffActive) animName = 'push';
+        else if (isJumping) animName = 'jump';
+        else if (isApex) animName = 'apex';
+        else if (isFalling) animName = 'fall';
+        else if (noah.landTimer > 0) animName = 'land';
+        else if (isWalking) animName = 'walk';
+
+        const anim = NOAH_ATLAS.animations[animName];
+        const sec = timeTick / 3.6;
+        const frameIndex = anim.frames[Math.floor(sec * anim.fps) % anim.frames.length];
+
+        if (noahActionsReady && (noah.staffTimer > 0 || noah.dodgeTimer > 0)) {
+          const fr = noah.staffTimer > 0 ? NOAH_ACTION_FRAMES.staff : NOAH_ACTION_FRAMES.dash;
+          const dh = 66;
+          const dw = Math.round((fr.w / fr.h) * dh);
+          const dx = Math.round(noah.x + noah.w / 2 - dw / 2);
+          const dy = Math.round(noah.y + noah.h - dh);
+          ctx.save();
+          ctx.imageSmoothingEnabled = false;
+          if (noah.invulnTimer > 0 && Math.floor(noah.invulnTimer / 5) % 2 === 0) ctx.globalAlpha = 0.4;
+          else if (noah.dodgeTimer > 0) ctx.globalAlpha = 0.78;
+          if (noah.dir === -1) {
+            ctx.translate(dx + dw, dy);
+            ctx.scale(-1, 1);
+            ctx.drawImage(noahActionsImg, fr.x, fr.y, fr.w, fr.h, 0, 0, dw, dh);
+          } else {
+            ctx.drawImage(noahActionsImg, fr.x, fr.y, fr.w, fr.h, dx, dy, dw, dh);
+          }
+          ctx.restore();
+          return;
+        }
+
+        if (!noahAtlasReady) {
+          pxRect(noah.x + 6, noah.y + 10, 22, 48, '#1E73BE');
+          return;
+        }
+        const cell = NOAH_ATLAS.cell;
+        const sx = (frameIndex % NOAH_ATLAS.cols) * cell;
+        const sy = Math.floor(frameIndex / NOAH_ATLAS.cols) * cell;
+        const dw = Math.round(cell * 0.96);
+        const dh = Math.round(cell * 0.96);
+        const dx = Math.round(noah.x + noah.w / 2 - dw / 2);
+        const dy = Math.round(noah.y + noah.h - dh);
+
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        if (noah.invulnTimer > 0 && Math.floor(noah.invulnTimer / 5) % 2 === 0) ctx.globalAlpha = 0.4;
+        else if (noah.dodgeTimer > 0) ctx.globalAlpha = 0.72;
+        if (noah.dir === -1) {
+          ctx.translate(dx + dw, dy);
+          ctx.scale(-1, 1);
+          ctx.drawImage(noahAtlas, sx, sy, cell, cell, 0, 0, dw, dh);
+        } else {
+          ctx.drawImage(noahAtlas, sx, sy, cell, cell, dx, dy, dw, dh);
+        }
+        ctx.restore();
+
+        if (noah.staffTimer > 0) {
+          const progress = 1 - noah.staffTimer / 18;
+          const cx = Math.round(noah.x + noah.w / 2 + noah.dir * 14);
+          const cy = Math.round(noah.y + 30);
+          const startAng = noah.dir === 1 ? -1.1 + progress * 1.4 : Math.PI + 1.1 - progress * 1.4;
+          const endAng = startAng + noah.dir * 0.9;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(252, 211, 77, 0.85)';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 26, Math.min(startAng, endAng), Math.max(startAng, endAng));
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      function loop() {
+        update();
+        drawBackground();
+
+        ctx.save();
+        ctx.translate(-Math.round(camX), 0);
+        drawGroundAndHazards();
+        drawPlatforms();
+        drawPuzzlesAndProps();
+        drawOpponentsAndAnimal();
+        drawNoah();
+
+        for (const s of stones) {
+          pxRect(s.x, s.y, s.w, s.h, '#94A3B8');
+          pxRect(s.x + 2, s.y + 2, 4, 4, '#E2E8F0');
+        }
+        for (const pt of particles) {
+          ctx.fillStyle = pt.color;
+          ctx.fillRect(Math.round(pt.x), Math.round(pt.y), 5, 5);
+        }
+        ctx.restore();
+
+        // Cave darkness vignette in 2-2 (lightens as lanterns are lit)
+        if (st.darkness) {
+          const litCount = puzzles.filter(p => p.kind === 'lantern' && p.done).length;
+          const alpha = Math.max(0.12, 0.45 - litCount * 0.16);
+          ctx.fillStyle = `rgba(2, 6, 23, ${alpha})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        requestAnimationFrame(loop);
+      }
+
+      document.getElementById('btnRestart').addEventListener('click', () => loadStage(currentStageIdx));
+      document.getElementById('btnPlayAgain').addEventListener('click', () => loadStage(currentStageIdx));
+      document.getElementById('btnCloseVictory').addEventListener('click', () => victoryModal.close());
+      document.getElementById('btnNextStageModal').addEventListener('click', () => {
+        if (currentStageIdx < STAGES.length - 1) {
+          loadStage(currentStageIdx + 1);
+        } else {
+          victoryModal.close();
+        }
+      });
+      document.getElementById('btnHelp').addEventListener('click', () => helpModal.showModal());
+      document.getElementById('btnCloseHelp').addEventListener('click', () => helpModal.close());
+      document.getElementById('btnOkHelp').addEventListener('click', () => helpModal.close());
+
+      document.getElementById('btnSound').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('soundIcon').textContent = soundEnabled ? 'volume_up' : 'volume_off';
+      });
+
+      const floatingTouch = document.getElementById('floatingTouch');
+      document.getElementById('btnToggleTouch').addEventListener('click', () => {
+        floatingTouch.classList.toggle('hidden');
+      });
+
+      loadStage(2);
+      requestAnimationFrame(loop);
+    })();
+  </script>
+
+
+</body></html>
