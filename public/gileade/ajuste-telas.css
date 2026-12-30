@@ -1,0 +1,328 @@
+/* Ajusta as telas do jogo (feitas no Stitch) à moldura 16:9 da casca.
+   Era um texto dentro de shell.html; agora as medidas crescem com a tela (--u), para ler bem em Full HD e 4K. */
+:root { --u: max(1px, calc(100vw / 820)); }
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  background: #04151f !important;
+}
+body > header {
+  position: fixed !important;
+  top: calc(4 * var(--u)) !important;
+  left: calc(6 * var(--u)) !important;
+  right: calc(6 * var(--u)) !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  z-index: 20 !important;
+  pointer-events: none !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: calc(4 * var(--u)) !important;
+  transform: none !important;
+}
+body > header > div:first-child {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  height: calc(28 * var(--u)) !important;
+  padding: calc(2 * var(--u)) calc(7 * var(--u)) !important;
+  gap: calc(4 * var(--u)) !important;
+  border-width: 1px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  flex-wrap: nowrap !important;
+}
+body > header > div:first-child .material-symbols-outlined {
+  font-size: calc(15 * var(--u)) !important;
+  flex-shrink: 0 !important;
+}
+body > header > div:first-child h1 {
+  font-size: calc(11 * var(--u)) !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  margin: 0 !important;
+}
+body > header > div:last-child {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: calc(3 * var(--u)) !important;
+}
+body > header > div:last-child .wood-plaque {
+  height: calc(28 * var(--u)) !important;
+  padding: calc(2 * var(--u)) calc(6 * var(--u)) !important;
+  gap: calc(3 * var(--u)) !important;
+  border-width: 1px !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+}
+body > header > div:last-child .wood-plaque .material-symbols-outlined {
+  font-size: calc(15 * var(--u)) !important;
+  line-height: 1 !important;
+}
+body > header > div:last-child .wood-plaque [data-design-text-token="label-lg"] {
+  font-size: calc(10 * var(--u)) !important;
+  line-height: 1 !important;
+}
+body > header [data-component-variant="badge"],
+body > header [data-component-type="badge"] {
+  padding: calc(1 * var(--u)) calc(5 * var(--u)) !important;
+  border-width: 1px !important;
+  line-height: 1.1 !important;
+}
+body > header [data-component-type="badge"] span {
+  font-size: calc(10 * var(--u)) !important;
+  line-height: 1 !important;
+}
+body > header [data-component-variant="icon"] {
+  width: calc(26 * var(--u)) !important;
+  height: calc(26 * var(--u)) !important;
+  min-width: calc(26 * var(--u)) !important;
+  min-height: calc(26 * var(--u)) !important;
+  padding: 0 !important;
+  border-width: 1px !important;
+  border-radius: calc(6 * var(--u)) !important;
+  flex-shrink: 0 !important;
+}
+body > header [data-component-variant="icon"] .material-symbols-outlined {
+  font-size: calc(15 * var(--u)) !important;
+  line-height: 1 !important;
+}
+body > header #btnToggleTouch {
+  display: none !important;
+}
+body > header > div:last-child > div:has([id^="chip-"]) {
+  display: none !important;
+}
+@media (max-width: 720px) {
+  body > header > div:last-child .wood-plaque [data-design-text-token="label-lg"] {
+    display: none !important;
+  }
+  body > header #btnHelp {
+    display: none !important;
+  }
+}
+body > header button,
+body > header a {
+  pointer-events: auto !important;
+}
+body > main {
+  position: fixed !important;
+  inset: 0 !important;
+  max-width: none !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+}
+body > main > div.aspect-video,
+body > main > div:has(canvas) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  aspect-ratio: auto !important;
+  background: #04151f !important;
+}
+canvas#mapCanvas,
+canvas#arkCanvas,
+canvas#gameCanvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  object-fit: contain !important;
+  z-index: 0 !important;
+  background: #04151f !important;
+}
+#toastBanner {
+  z-index: 15 !important;
+  top: auto !important;
+  bottom: calc(8 * var(--u)) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  transform-origin: bottom center !important;
+  max-width: 92vw !important;
+  padding: calc(3 * var(--u)) calc(12 * var(--u)) !important;
+  border-width: 1.5px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#toastBanner #toastText {
+  font-size: calc(11 * var(--u)) !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+/* Hide duplicate on-canvas touch buttons & stage switcher bar inside the Xbox shell */
+#floatingTouch,
+body > main > nav[aria-label^="Fases"] {
+  display: none !important;
+}
+/* Keep world switcher strip compact and non-blocking on larger frames */
+nav[aria-label="Mundos"] {
+  top: calc(42 * var(--u)) !important;
+  left: calc(6 * var(--u)) !important;
+  right: calc(6 * var(--u)) !important;
+  z-index: 15 !important;
+  pointer-events: none !important;
+}
+nav[aria-label="Mundos"] button,
+nav[aria-label="Mundos"] a {
+  pointer-events: auto !important;
+}
+/* Compact floating bottom stage bar on Mapa de Mundos */
+section[aria-label="Detalhes da Fase Selecionada"] {
+  position: fixed !important;
+  bottom: calc(4 * var(--u)) !important;
+  left: calc(6 * var(--u)) !important;
+  right: calc(6 * var(--u)) !important;
+  z-index: 25 !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: calc(6 * var(--u)) !important;
+  padding: calc(4 * var(--u)) calc(8 * var(--u)) !important;
+  border-width: 1px !important;
+  background: rgba(16, 33, 43, 0.9) !important;
+}
+section[aria-label="Detalhes da Fase Selecionada"] p#selectedDesc,
+section[aria-label="Detalhes da Fase Selecionada"] #selectedIconBox,
+section[aria-label="Detalhes da Fase Selecionada"] #selectedStatusBadge {
+  display: none !important;
+}
+section[aria-label="Detalhes da Fase Selecionada"] > div:first-child {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+section[aria-label="Detalhes da Fase Selecionada"] > div:last-child {
+  flex: 0 0 auto !important;
+}
+section[aria-label="Detalhes da Fase Selecionada"] > div > div {
+  min-width: 0 !important;
+}
+section[aria-label="Detalhes da Fase Selecionada"] h2#selectedTitle {
+  font-size: calc(12 * var(--u)) !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+section[aria-label="Detalhes da Fase Selecionada"] > div {
+  padding: 0 !important;
+  flex-wrap: nowrap !important;
+}
+section[aria-label="Detalhes da Fase Selecionada"] button,
+section[aria-label="Detalhes da Fase Selecionada"] a {
+  padding: calc(4 * var(--u)) calc(8 * var(--u)) !important;
+  min-height: calc(28 * var(--u)) !important;
+  height: calc(28 * var(--u)) !important;
+  font-size: calc(11 * var(--u)) !important;
+  white-space: nowrap !important;
+}
+section[aria-label="Detalhes da Fase Selecionada"] button {
+  width: calc(28 * var(--u)) !important;
+  padding: 0 !important;
+}
+/* Hide duplicate keyboard control bars across all 5 worlds inside Xbox shell */
+body > main > section:not([aria-label="Detalhes da Fase Selecionada"]):not([aria-label="Animais por Mundo"]) {
+  display: none !important;
+}
+/* Keep Ark Hub world bar compact at bottom */
+section[aria-label="Animais por Mundo"] {
+  position: fixed !important;
+  bottom: calc(4 * var(--u)) !important;
+  left: calc(6 * var(--u)) !important;
+  right: calc(6 * var(--u)) !important;
+  z-index: 25 !important;
+  padding: calc(4 * var(--u)) calc(6 * var(--u)) !important;
+  max-height: 36vh !important;
+  overflow-y: auto !important;
+  background: rgba(16, 33, 43, 0.9) !important;
+  border-width: 1px !important;
+}
+dialog {
+  z-index: 50 !important;
+  max-height: calc(92vh / var(--z, 1)) !important;
+  overflow-y: auto !important;
+}
+
+/* Aparência de jogo, não de site: na fase, mapa, arca, som e reinício ficam na Pausa. */
+body:has(#gameCanvas) > header a,
+body:has(#gameCanvas) .hud a.hud-btn,
+#btnSound, #btnHelp, #btnRestart, #btnToggleTouch { display: none !important; }
+/* As telas usam unidades fixas do Tailwind nas janelas: aqui elas acompanham a moldura. */
+div#victoryModal > div { font-size: calc(14 * var(--u)) !important; }
+.hud .plaque { font-size: calc(12 * var(--u)) !important; }
+#toastBanner { font-size: calc(11 * var(--u)) !important; line-height: 1.2 !important; }
+body > header [data-design-text-token="label-sm"] { font-size: calc(10 * var(--u)) !important; }
+
+/* Mundos 3, 4 e 5: a barra do alto tem mais contadores e o aviso fica em outra caixa. Tudo na mesma medida das outras. */
+body:has(#gameCanvas) > header > div:last-child > :is(#heartsContainer, .wood-plaque, div:has(> #grainsCount)) {
+  height: calc(28 * var(--u)) !important;
+  padding: calc(2 * var(--u)) calc(6 * var(--u)) !important;
+  gap: calc(5 * var(--u)) !important;
+  border-width: 1px !important;
+  flex: 0 0 auto !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+}
+body:has(#gameCanvas) > header > div:last-child > div .material-symbols-outlined { font-size: calc(15 * var(--u)) !important; line-height: 1 !important; }
+body:has(#gameCanvas) #heartsContainer { gap: calc(2 * var(--u)) !important; }
+#grainsCount, #scrollsCount, #leafCount { font-size: calc(9.5 * var(--u)) !important; line-height: 1 !important; }
+#animalTargetLabel, body:has(#gameCanvas) > header .wood-plaque > .text-label-sm:has(+ #worldProgressBadge) { display: none !important; }
+div:has(> #toastBanner):not(:has(canvas)) { position: static !important; transform: none !important; translate: none !important; }
+#toastBanner, #gameToast {
+  position: fixed !important;
+  z-index: 15 !important;
+  top: auto !important;
+  bottom: calc(8 * var(--u)) !important;
+  left: 50% !important;
+  translate: none !important;
+  transform: translateX(-50%) !important;
+  width: max-content !important;
+  max-width: 94vw !important;
+  padding: calc(3 * var(--u)) calc(12 * var(--u)) !important;
+  border-width: 1.5px !important;
+  border-radius: calc(14 * var(--u)) !important;
+  font-size: calc(11 * var(--u)) !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+}
+#toastBanner, #toastBanner #toastText, #gameToast #toastText { white-space: normal !important; font-size: max(11px, calc(11 * var(--u))) !important; line-height: 1.25 !important; }
+
+/* Janelas de vitória e da Arca: botões com altura de dedo, barra de rolagem escura e letras na medida da moldura */
+:is(dialog, #victoryModal, #winOverlay) :is(button, a[href]) { min-height: calc(44px / var(--z, 1)) !important; align-items: center !important; }
+section[aria-label="Animais por Mundo"], dialog { scrollbar-width: thin; scrollbar-color: #8fb3c9 #10212b; }
+section[aria-label="Animais por Mundo"] button, section[aria-label="Animais por Mundo"] a { padding: calc(3 * var(--u)) calc(7 * var(--u)) !important; }
+section[aria-label="Animais por Mundo"] :is(button, a, button span, a span):not(.material-symbols-outlined) { font-size: calc(9.5 * var(--u)) !important; line-height: 1.25 !important; }
+#worldTabs { gap: calc(3 * var(--u)) !important; padding: calc(2 * var(--u)) !important; }
+#worldTabs button { padding: calc(3 * var(--u)) calc(6 * var(--u)) !important; min-height: 0 !important; }
+#worldTabs button span { font-size: calc(9 * var(--u)) !important; line-height: 1.2 !important; }
+section[aria-label="Detalhes da Fase Selecionada"] a span { font-size: calc(11 * var(--u)) !important; line-height: 1.1 !important; }
+/* A janela de vitória cabe na moldura (o tamanho é medido em game_core.js) e os botões ficam sempre à vista */
+dialog > footer { position: sticky; bottom: 0; z-index: 2; background: #10212b; }
+/* Moldura de celular: a janela usa a largura toda, com os botões numa linha só */
+@media (max-height: 420px) {
+  dialog#victoryModal { max-width: calc(94vw / var(--z, 1)) !important; padding: 12px 18px 0 !important; }
+  dialog#victoryModal > header { margin-bottom: 4px !important; }
+  dialog#victoryModal > footer { flex-wrap: nowrap !important; padding: 8px 0 10px !important; }
+  dialog#victoryModal > div > p:last-child { display: none !important; }
+}

@@ -143,11 +143,16 @@ Aplicam-se integralmente a **Noé: A Grande Missão**:
 - **Slug do jogo:** `noe-a-grande-missao`
 - **O que vai no save:** `completed` (códigos das fases concluídas), `stageStats` (estrelas, grãos, fragmentos, folhas por fase), último mundo/fase visitado e data/hora do slot (3 slots quando logado; nada persistido em modo convidado).
 - **Repositório e endereço:** `https://github.com/FGileade/noegrandemissao`
+- **Casca:** `public/gileade/` (menus, carcaça, vibração, regras e a biblioteca comum dos jogos) e o início de `public/game_core.js` (pausa, quadros, nitidez, dicas e progresso das fases). Teste automático: `bun run test`. Bancada de tamanhos e controle simulado: `/bancada`, que não existe em produção.
+- **Login e save:** conta única da Gileade Games (PKCE S256, `public/gileade/sso.js`), ligada só no endereço oficial `noeagrandemissao.vercel.app`; em qualquer outro endereço há uma conta de teste, só na aba. Save em `jogadores/{uid}/jogos/noe-a-grande-missao/slots/{main|2|3}` (texto JSON, até 20 mil caracteres), enviado 1,5 s depois de cada mudança, na pausa, ao esconder a página e quando a internet volta. Convidado não grava nada. O progresso antigo do aparelho (`noe_progress`) vai para um slot vazio no primeiro login.
+- **Para o login funcionar no ar, nesta ordem:** regra do save publicada no gileadegameshub, jogo cadastrado no portal, documento `jogos/noe-a-grande-missao` no Firestore e, por último, o jogo publicado.
+- **Biblioteca do Firebase:** `public/gileade/vendor/firebase-13.5.1.js`, baixada só quando a conta é usada. Refazer: `npx esbuild scripts/firebase-entrada.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=public/gileade/vendor/firebase-<versão>.js`, com o pacote `firebase` instalado.
+- **Volta de versão:** commit `9af1b69`.
 - **Custos previstos:** R$ 0,00 (artes próprias + áudio Web Audio API + hospedagem gratuita/local).
 
 ### B10. Etapas
 
-1. **Etapa 1 (Em andamento / implementada nesta base):** Casca Xbox Gileade Games, Gamepad API real, vibração dupla (controle + celular), fluxo Intro/Login/Convidado/3 Slots/Pausa/Configurações 4 abas, PWA e todas as 25 fases carregando 100% localmente.
+1. **Etapa 1 (pronta na prévia, 30/12/2026):** casca no padrão (entrada, menus de jogo, 3 slots, pausa que para a fase, Configurações em 4 abas, carcaça completa ou compacta), Gamepad API, vibração no controle e no celular, 60 quadros por segundo em qualquer tela, imagem nítida em Full HD e 4K, PWA e as 25 fases. O login real está escrito e testado em simulação.
 2. **Etapa 2:** Aprovação da sensação de jogo (controles, física e vibração em PC e celular real).
 3. **Etapa 3:** Arte definitiva da primeira fase (`1-1`) em resolução `3840x2160` exportada para `1920x1080` e `1280x720`, e aprovação do estilo.
 4. **Etapa 4:** Revisão e polimento das fases restantes, uma por vez.
@@ -158,30 +163,39 @@ Aplicam-se integralmente a **Noé: A Grande Missão**:
 
 ## Parte C. Conferência antes de publicar
 
+Conferido em 30/12/2026 na prévia, com Chrome de computador. Tamanhos de celular e tablet foram simulados; controle e vibração também. Itens em aberto precisam de aparelho real, de conta real ou da aprovação do Gileade.
+
 ### Imagem
-- [x] Proporção 16:9 com moldura escura em telas ultralargas e `image-rendering: pixelated; crisp-edges;`
-- [ ] Nítido em `1920x1080` e em tela maior (`2560x1440` / `3840x2160`)
-- [ ] 60 quadros por segundo no PC e fluido em celular real
-- [ ] Nada cortado em celular em pé (`390x844`), deitado (`844x390`) e tablet
+- [x] Proporção 16:9 com laterais escuras e pixels sem borrão
+- [x] Desenho e letras na resolução da tela, até 4K (qualidade Automática, Alta ou Leve)
+- [x] Ritmo do jogo igual em telas de 60, 75, 120 e 144 Hz (teste automático)
+- [ ] 60 quadros por segundo medidos em PC e celular reais
+- [x] Nada cortado em 2560x1440, 1920x1080, 1280x720, 844x390, 390x844 e 1180x820 (simulado)
 
 ### Carcaça e controle
-- [x] Carcaça Xbox (`#101210` / `#107C10`) nas três posições, com multitoque e botões >= 48 px (`A/B/X/Y` >= 56 px)
+- [x] Carcaça (`#101210` / `#107C10`) em pé, deitado e tablet, com multitoque, analógicos, LT, LB, RB e RT; botões de 48 px e A, B, X, Y de 56 px
 - [x] No PC, o jogo abre sem a carcaça (opcional em Configurações)
-- [x] Gamepad API `standard`, deadzone `0,15`, `gamepadconnected`/`gamepaddisconnected` e navegação de menus
-- [ ] Teste completo com controle físico real do título aos créditos, sem mouse nem toque
-- [ ] Conectar esconde a carcaça; desconectar pausa e traz de volta em aparelho de toque real
-- [ ] Jogo completo só com teclado verificado fase a fase
+- [x] Controle `standard`, zona morta ajustável, troca de botões, menus e vitória pelo controle (controle simulado)
+- [x] Conectar esconde a carcaça; desconectar pausa e traz de volta (simulado)
+- [ ] Teste com controle físico, do título aos créditos
+- [ ] Jogo completo só com teclado, fase a fase
 
 ### Vibração
-- [x] Dois caminhos automáticos (`dual-rumble`/`trigger-rumble` + `navigator.vibrate()`) com modos Desligada/Suave/Forte
-- [x] Para na pausa e respeita a opção Desligada; sem erro onde não há suporte
-- [ ] Teste em controle físico real no PC
-- [ ] Teste em celular Android real na carcaça
-- [ ] Confirmação em iPhone real (sem vibração, jogo normal)
+- [x] `dual-rumble`, `trigger-rumble` e `navigator.vibrate()`, com Desligada, Suave e Forte (chamadas conferidas, sem aparelho)
+- [x] Para na pausa; sem erro onde não há suporte
+- [ ] Controle físico no PC
+- [ ] Celular Android na carcaça
+- [ ] iPhone (sem vibração, jogo normal)
 
 ### Plataforma
-- [x] Abertura de 4 s sem som, Login/Convidado, 3 slots com confirmação de sobreposição, Pausa, Configurações 4 abas, botão voltar e PWA base
-- [ ] Login integrado ao backend oficial da conta Gileade Games
-- [ ] Contraste medido (`>= 4,5:1` textos, `>= 3:1` bordas/foco)
+- [x] Abertura de 4 s sem som, Login ou convidado, 3 slots com aviso antes de sobrepor, pausa, Configurações em 4 abas, voltar, Procurar atualizações com versão e data, instalação
+- [x] Login da conta Gileade Games e os 3 slots escritos; testados em simulação, com o Firestore em emulador e a regra proposta
+- [ ] Regra publicada, jogo cadastrado no portal e login com conta real no endereço oficial
+- [ ] Entrada do jogo no portal: capa 600x800, banner 1600x900, imagem de compartilhar 1200x630 e telas
+- [x] Contraste das cores dos menus e da carcaça medido (teste automático: 4,5:1 em textos e 3:1 em bordas)
 - [ ] Créditos e licenças finais de arte e som
 - [ ] Aprovação do Gileade para publicar
+
+### Conteúdo a decidir (Etapa 4)
+- Fases 1-2 a 1-5: os oponentes não tiram corações e faltam os 3 fragmentos e a folha.
+- Mundos 3 a 5: as teclas 1 a 5 pulam de fase; chão ainda com cor lisa em algumas fases.

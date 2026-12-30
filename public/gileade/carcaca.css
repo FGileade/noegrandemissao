@@ -1,0 +1,106 @@
+/* Carcaça no layout Xbox, padrão Gileade Games. Componente separado: não depende do jogo.
+   Cores do padrão: corpo #101210, borda #107C10. Sem logotipo de marca de console. */
+:root {
+  --corpo: #101210;
+  --painel: #171b17;
+  --borda: #107c10;
+  --linha: #6b8a6b;
+  --texto: #f3f6f3;
+  --foco: #fcd34d;
+  --bt: 56px;      /* A, B, X e Y */
+  --dir: 48px;     /* direcional, LB, LT, RB, RT, View e Menu */
+  --analogico: 84px;
+  --lado: 172px;
+}
+.carcaca {
+  position: fixed; inset: 0; display: grid; overflow: hidden; background: var(--corpo);
+  padding: max(4px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+}
+.tela { container-type: size; min-width: 0; min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.moldura {
+  position: relative; aspect-ratio: 16 / 9; width: min(100cqw, 177.777cqh); overflow: hidden;
+  background: #04151f; border: 3px solid #000; outline: 2px solid var(--borda); outline-offset: -1px; border-radius: 8px;
+}
+.moldura iframe { width: 100%; height: 100%; border: 0; display: block; background: #04151f; }
+
+/* Só o jogo: computador e controle físico. As laterais de telas largas ficam com arte escura. */
+.so-jogo { padding: 0; }
+.so-jogo .lado, .so-jogo .barra { display: none; }
+.so-jogo .tela {
+  position: absolute; inset: 0;
+  background: linear-gradient(#04100ce0, #04100ce0), url('/src/assets/images/bg_mundo1_floresta_1798440410985.jpg') center / cover;
+}
+.so-jogo .moldura { border: 0; outline: 0; border-radius: 0; }
+
+/* Celular ou tablet deitado: jogo no centro, controles nas laterais */
+.deitado { grid-template-columns: var(--lado) minmax(0, 1fr) var(--lado); grid-template-rows: var(--dir) minmax(0, 1fr); column-gap: 4px; }
+.deitado .barra { grid-column: 2; grid-row: 1; }
+.deitado .tela { grid-column: 2; grid-row: 2; }
+.deitado .lado { grid-row: 1 / -1; }
+.deitado .esq { grid-column: 1; }
+.deitado .dir { grid-column: 3; }
+
+/* Celular ou tablet em pé: jogo em cima, controles embaixo */
+.em-pe { grid-template-columns: 1fr 1fr; grid-template-rows: min(calc((100vw - 8px) * 0.5625), 58dvh) max(56px, var(--dir)) minmax(0, 1fr); column-gap: 6px; }
+.em-pe .tela { grid-column: 1 / -1; grid-row: 1; }
+.em-pe .barra { grid-column: 1 / -1; grid-row: 2; }
+.em-pe .lado { grid-row: 3; }
+
+.barra { display: flex; align-items: center; justify-content: center; gap: 14px; min-width: 0; }
+.barra img { height: 34px; width: auto; display: block; }
+.lado {
+  display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 4px; min-width: 0; min-height: 0;
+  padding: 4px; background: var(--painel); border: 2px solid var(--borda); border-radius: 18px;
+}
+.gatilhos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+.bt {
+  display: inline-grid; place-items: center; width: var(--dir); height: var(--dir); padding: 0; margin: 0;
+  background: #262c26; color: var(--texto); border: 2px solid var(--linha); border-radius: 10px;
+  font: 700 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; touch-action: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+}
+.gatilhos .bt { width: 100%; }
+.barra .bt { width: auto; min-width: 72px; padding: 0 12px; border-radius: 999px; }
+.bt.apertado { background: #4ade80; color: #06210c; border-color: #fff; transform: scale(.92); }
+
+.cruz { position: relative; width: calc(var(--dir) * 3); height: calc(var(--dir) * 3); touch-action: none; flex: none; }
+.cruz .bt { position: absolute; pointer-events: none; }
+.cruz .cima { left: var(--dir); top: 0; }
+.cruz .baixo { left: var(--dir); bottom: 0; }
+.cruz .esquerda { left: 0; top: var(--dir); }
+.cruz .direita { right: 0; top: var(--dir); }
+
+.losango { position: relative; width: calc(var(--bt) * 2.72); height: calc(var(--bt) * 2.72); flex: none; }
+.losango .bt { position: absolute; width: var(--bt); height: var(--bt); border-radius: 50%; border-width: 3px; font-size: 22px; font-weight: 800; }
+.losango .a { left: 50%; bottom: 0; margin-left: calc(var(--bt) / -2); background: #15803d; border-color: #86efac; color: #fff; }
+.losango .b { right: 0; top: 50%; margin-top: calc(var(--bt) / -2); background: #c02626; border-color: #fecaca; color: #fff; }
+.losango .x { left: 0; top: 50%; margin-top: calc(var(--bt) / -2); background: #1d5fc4; border-color: #bfdbfe; color: #fff; }
+.losango .y { left: 50%; top: 0; margin-left: calc(var(--bt) / -2); background: #eab308; border-color: #fef9c3; color: #1c1400; }
+.losango .bt.apertado { background: #fff; color: #101210; }
+
+.analogico {
+  position: relative; width: var(--analogico); height: var(--analogico); flex: none; border-radius: 50%; touch-action: none;
+  background: #0b0d0b; border: 2px solid var(--linha);
+}
+.analogico i {
+  position: absolute; inset: 20%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #59635a, #2b312b 70%);
+  border: 2px solid #93a893; pointer-events: none;
+}
+.analogico.apertado { border-color: #4ade80; }
+.analogico.apertado i { background: #4ade80; }
+
+/* Compacta (Configurações): sem analógicos e gatilhos, para o jogo ficar maior */
+.compacta .analogico, .compacta .gatilho-t { display: none; }
+.compacta .gatilhos { grid-template-columns: 1fr; }
+
+/* Telas deitadas muito baixas (barra do navegador aberta): guarda os botões e abre mão dos analógicos */
+@media (orientation: landscape) and (max-height: 328px) {
+  .analogico { display: none; }
+  .deitado { grid-template-rows: 48px minmax(0, 1fr); }
+}
+/* Tablet: alvos maiores */
+@media (min-width: 740px) and (min-height: 620px) {
+  :root { --bt: 72px; --dir: 60px; --analogico: 112px; --lado: 220px; }
+  .em-pe .lado { justify-content: center; gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .bt.apertado { transform: none; } }

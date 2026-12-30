@@ -48,6 +48,19 @@ const ROUTES = {
 const app = express();
 app.disable('x-powered-by');
 
+// Versão publicada, para "Procurar atualizações". No build, scripts/gerar-versao.mjs grava public/versao.json.
+app.get('/versao.json', (_req, res) => {
+  const arquivo = path.join(__dirname, 'public', 'versao.json');
+  res.setHeader('Cache-Control', 'no-store');
+  if (fs.existsSync(arquivo)) res.sendFile(arquivo);
+  else res.json({ versao: 'local', data: null, ambiente: 'local' });
+});
+
+// Bancada de teste (tamanhos de tela, toque e controle simulados): nunca em produção.
+if (process.env.VERCEL_ENV !== 'production') {
+  app.get('/bancada', (_req, res) => res.sendFile(path.join(__dirname, 'tools', 'bancada.html')));
+}
+
 app.get('/manifest.webmanifest', (_req, res) => {
   res.type('application/manifest+json');
   res.sendFile(path.join(__dirname, 'public', 'manifest.webmanifest'));
@@ -62,6 +75,13 @@ app.use('/stitch_no_a_grande', express.static(STITCH_DIR));
 app.use('/src/assets/images', express.static(path.join(__dirname, 'src', 'assets', 'images')));
 
 app.get('/', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'shell.html'));
+});
+
+// Ida e volta do login da conta Gileade Games: a mesma casca, que lê o endereço (public/gileade/conta.js)
+app.get(['/sso/iniciar', '/sso/retorno'], (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Referrer-Policy', 'no-referrer');
   res.sendFile(path.join(__dirname, 'public', 'shell.html'));
 });
 
