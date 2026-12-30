@@ -36,7 +36,7 @@ function guardarPrefs() {
 // ------------------------------------------------------------------ estado
 let emJogo = false;     // há uma partida (mapa, arca ou fase) aberta na moldura
 let pausado = true;
-let entrada = matchMedia('(pointer: coarse)').matches ? 'toque' : 'teclado';
+let entrada = controles().length ? 'xbox' : matchMedia('(pointer: coarse)').matches ? 'toque' : 'teclado';
 let toqueVisto = false;
 let progresso = '{}';
 let slot = null;        // slot em uso na conta
@@ -102,6 +102,8 @@ quadro.addEventListener('load', () => {
     else if (e.isTrusted && !e.repeat && e.code === 'KeyM') descer('view');
   }, true);
   w.addEventListener('contextmenu', (e) => e.preventDefault());
+  // No mapa e na Arca o canto de baixo é da barra da tela: o botão de pausa sobe
+  $('#pausaPc').classList.toggle('alto', !naFase());
   if (!pausado) focarJogo();
 });
 function focarJogo() { try { quadro.focus({ preventScroll: true }); noJogo().focus(); } catch { /* ainda carregando */ } }

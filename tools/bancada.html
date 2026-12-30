@@ -9,7 +9,7 @@
 <script>
   // Mostra o jogo em cada tamanho do padrão e simula toque e controle. Só existe fora da produção.
   const f = document.getElementById('f'), area = document.getElementById('area'), o = document.getElementById('o');
-  let toque = false, pad = null, vibras = [];
+  let toque = false, cheiaLigada = false, pad = null, vibras = [];
   const tam = [[1920, 1080], [1280, 720], [844, 390, 1], [390, 844, 1], [1180, 820, 1], [2560, 1440]];
   const botao = (pai, nome, acao) => { const b = document.createElement('button'); b.textContent = nome; b.onclick = () => acao(b); document.getElementById(pai).append(b); return b; };
   function usar(w, h, t) {
@@ -27,6 +27,10 @@
     w.matchMedia = (q) => (q === '(pointer: coarse)' ? { matches: toque, addEventListener() {}, removeEventListener() {} } : mm(q));
     Object.defineProperty(w.navigator, 'getGamepads', { configurable: true, value: () => (pad ? [pad] : []) });
     Object.defineProperty(w.navigator, 'vibrate', { configurable: true, value: (v) => { if (v) { vibras.push('celular ' + v); mostrar(); } return true; } });
+    // Em tela cheia a bancada perderia o tamanho escolhido: só entra com o botão "Tela cheia" ligado
+    const cheia = w.Element.prototype.requestFullscreen;
+    w.Element.prototype.requestFullscreen = function (...a) { return cheiaLigada ? cheia.apply(this, a) : Promise.reject(new TypeError('bancada')); };
+    const erro = w.console.error; w.console.error = (...a) => { o.textContent += ' CONSOLE ' + a.join(' ').slice(0, 120); erro(...a); };
     w.addEventListener('error', (e) => { o.textContent += ' ERRO ' + e.message + ' ' + (e.filename || '').split('/').pop() + ':' + e.lineno; });
     w.addEventListener('unhandledrejection', (e) => { o.textContent += ' PROMESSA ' + e.reason; });
   }
@@ -40,9 +44,14 @@
     if (!pad) return; pad.buttons[i] = { pressed: true, touched: true, value: 1 }; setTimeout(() => { pad && (pad.buttons[i] = { pressed: false, touched: false, value: 0 }); }, 110);
   }));
   botao('c', 'Andar →', (b) => { if (!pad) return; const s = pad.axes[0] ? 0 : 1; pad.axes = [s, 0, 0, 0]; b.className = s ? 'on' : ''; });
+  botao('c', 'Tela cheia', (b) => { cheiaLigada = !cheiaLigada; b.className = cheiaLigada ? 'on' : ''; });
+  // Abre qualquer fase direto, com tudo liberado antes dela (os endereços vêm do próprio mapa)
+  const fase = document.createElement('select'); todas(25).forEach((x) => fase.append(new Option(x, x))); document.getElementById('c').append(fase);
+  const enderecos = fetch('/mapa-mundos/MapaDeMundos.html').then((r) => r.text()).then((t) => Object.fromEntries([...t.matchAll(/code: '(\d-\d)'[^\n]*?playableHref: '\.\.([^']+)'/g)].map((m) => [m[1], m[2]])));
+  fase.onchange = async () => { const e = await enderecos, n = todas(25).indexOf(fase.value); jogo().localStorage.setItem('noe_progress', JSON.stringify({ completed: todas(n), ultimaFase: fase.value })); casca().carregando(); jogo().location.replace(e[fase.value]); };
   // Leva a partida ao ponto pedido, pelo mesmo caminho que a fase usa para salvar
   const casca = () => f.contentWindow.NoeCasca, jogo = () => f.contentWindow.document.getElementById('jogo').contentWindow;
-  const todas = (n) => { const l = []; for (let m = 1; m <= 5; m++) for (let s = 1; s <= 5; s++) l.push(`${m}-${s}`); return l.slice(0, n); };
+  function todas(n) { const l = []; for (let m = 1; m <= 5; m++) for (let s = 1; s <= 5; s++) l.push(`${m}-${s}`); return l.slice(0, n); }
   botao('c', '24 animais', () => { jogo().localStorage.setItem('noe_progress', JSON.stringify({ completed: todas(24), ultimaFase: '5-4' })); jogo().location.reload(); });
   botao('c', 'Vencer', () => { const d = jogo().document.getElementById('victoryModal'); d.showModal ? d.showModal() : (d.hidden = false); });
   botao('c', 'Final', () => { jogo().localStorage.setItem('noe_progress', JSON.stringify({ completed: todas(25) })); casca().faseConcluida(); });
