@@ -319,3 +319,10 @@ section[aria-label="Animais por Mundo"] :is(button, a, button span, a span):not(
 section[aria-label="Detalhes da Fase Selecionada"] a span { font-size: calc(11 * var(--u)) !important; line-height: 1.1 !important; }
 /* A janela de vitória cabe na moldura (o tamanho é medido em game_core.js) e os botões ficam sempre à vista */
 dialog > footer { position: sticky; bottom: 0; z-index: 2; background: #10212b; }
+/* Moldura de celular: a janela usa a largura toda, com os botões numa linha só */
+@media (max-height: 420px) {
+  dialog#victoryModal { max-width: calc(94vw / var(--z, 1)) !important; padding: 12px 18px 0 !important; }
+  dialog#victoryModal > header { margin-bottom: 4px !important; }
+  dialog#victoryModal > footer { flex-wrap: nowrap !important; padding: 8px 0 10px !important; }
+  dialog#victoryModal > div > p:last-child { display: none !important; }
+}
