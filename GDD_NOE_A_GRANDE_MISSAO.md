@@ -168,7 +168,7 @@ Conferido em 30/12/2026 na prévia, com Chrome de computador. Tamanhos de celula
 - [x] Desenho e letras na resolução da tela, até 4K (qualidade Automática, Alta ou Leve)
 - [x] Ritmo do jogo igual em telas de 60, 75, 120 e 144 Hz (teste automático)
 - [ ] 60 quadros por segundo medidos em PC e celular reais
-- [x] Nada cortado em 1920x1080, 1280x720, 844x390, 390x844 e 1180x820 (simulado)
+- [x] Nada cortado em 2560x1440, 1920x1080, 1280x720, 844x390, 390x844 e 1180x820 (simulado)
 
 ### Carcaça e controle
 - [x] Carcaça (`#101210` / `#107C10`) em pé, deitado e tablet, com multitoque, analógicos, LT, LB, RB e RT; botões de 48 px e A, B, X, Y de 56 px

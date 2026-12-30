@@ -36,6 +36,7 @@ button:disabled{opacity:.55;cursor:default}
 .aviso.baixo{bottom:max(20px,env(safe-area-inset-bottom))}
 .aviso.alto{top:max(14px,env(safe-area-inset-top))}
 @media (max-height:480px){.caixa{width:min(100%,680px);padding:12px;gap:8px}.lista.par{grid-template-columns:1fr 1fr}.marca{height:48px}.icone{width:56px;height:56px}}
+@media (min-width:2200px) and (min-height:1200px){.caixa{zoom:1.6}}
 `;
 export const PORTAL = 'https://gileadegames.vercel.app';
 export const LOGOMARCA = '/brand/logo-oficial-azul-transparente-v1.png';
