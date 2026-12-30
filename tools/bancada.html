@@ -60,7 +60,7 @@
     const w = f.contentWindow, r = [];
     const ver = (doc, nome) => { const L = doc.defaultView.innerWidth, A = doc.defaultView.innerHeight;
       if (doc.scrollingElement.scrollWidth > L) r.push(nome + ' rola para o lado');
-      doc.querySelectorAll('button, a[href], .bt, .analogico, h1, p, strong').forEach((x) => { const b = x.getBoundingClientRect(); if (!b.width) return;
+      doc.querySelectorAll('button, a[href], header span, [id*=oast], .bt, .analogico, h1, p, strong').forEach((x) => { const b = x.getBoundingClientRect(); if (!b.width) return;
         const n = nome + ' ' + (x.id || x.textContent.trim().slice(0, 18));
         if (b.left < -1 || b.top < -1 || b.right > L + 1 || b.bottom > A + 1) r.push('CORTADO ' + n);
         if (nome === 'casca' && x.matches('button, .bt') && (b.width < 47.5 || b.height < 47.5)) r.push(`PEQUENO ${n} ${b.width | 0}x${b.height | 0}`);

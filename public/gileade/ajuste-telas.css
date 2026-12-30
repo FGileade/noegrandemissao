@@ -275,3 +275,43 @@ dialog, div#victoryModal > div { font-size: calc(14 * var(--u)) !important; }
 .hud .plaque { font-size: calc(12 * var(--u)) !important; }
 #toastBanner { font-size: calc(11 * var(--u)) !important; line-height: 1.2 !important; }
 body > header [data-design-text-token="label-sm"] { font-size: calc(10 * var(--u)) !important; }
+
+/* Mundos 3, 4 e 5: a barra do alto tem mais contadores e o aviso fica em outra caixa. Tudo na mesma medida das outras. */
+body:has(#gameCanvas) > header > div:last-child > div {
+  height: calc(28 * var(--u)) !important;
+  padding: calc(2 * var(--u)) calc(6 * var(--u)) !important;
+  gap: calc(5 * var(--u)) !important;
+  border-width: 1px !important;
+  flex: 0 0 auto !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+}
+body:has(#gameCanvas) > header > div:last-child > div .material-symbols-outlined { font-size: calc(15 * var(--u)) !important; line-height: 1 !important; }
+body:has(#gameCanvas) #heartsContainer { gap: calc(2 * var(--u)) !important; }
+#grainsCount, #scrollsCount, #leafCount { font-size: calc(9.5 * var(--u)) !important; line-height: 1 !important; }
+#animalTargetLabel, body:has(#gameCanvas) > header .wood-plaque > .text-label-sm:has(+ #worldProgressBadge) { display: none !important; }
+div:has(> #toastBanner):not(:has(canvas)) { position: static !important; transform: none !important; translate: none !important; }
+#toastBanner, #gameToast {
+  position: fixed !important;
+  z-index: 15 !important;
+  top: auto !important;
+  bottom: calc(8 * var(--u)) !important;
+  left: 50% !important;
+  translate: none !important;
+  transform: translateX(-50%) !important;
+  width: max-content !important;
+  max-width: 94vw !important;
+  padding: calc(3 * var(--u)) calc(12 * var(--u)) !important;
+  border-width: 1.5px !important;
+  border-radius: calc(14 * var(--u)) !important;
+  font-size: calc(11 * var(--u)) !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+}
+#toastBanner, #toastBanner #toastText, #gameToast #toastText { white-space: normal !important; font-size: max(11px, calc(11 * var(--u))) !important; line-height: 1.25 !important; }
+
+/* Janelas de vitória e da Arca: botões com altura de dedo, barra de rolagem escura e letras na medida da moldura */
+:is(dialog, #victoryModal, #winOverlay) :is(button, a[href]) { min-height: 44px !important; align-items: center !important; }
+section[aria-label="Animais por Mundo"], dialog { scrollbar-width: thin; scrollbar-color: #8fb3c9 #10212b; }
+section[aria-label="Animais por Mundo"] button, section[aria-label="Animais por Mundo"] a { padding: calc(3 * var(--u)) calc(7 * var(--u)) !important; }
+section[aria-label="Animais por Mundo"] :is(button, a, button span, a span):not(.material-symbols-outlined) { font-size: calc(9.5 * var(--u)) !important; line-height: 1.25 !important; }

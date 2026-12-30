@@ -124,8 +124,10 @@ const topo = () => pilha[pilha.length - 1];
 function itens(no = topo()?.no) {
   return Array.from(no?.querySelectorAll('button:not(:disabled), a[href]') ?? []).filter((x) => x.getClientRects().length);
 }
+let focado = null; // o navegador solta o foco quando a janela perde a vez; o controle continua de onde estava
 function focar(x) {
   if (!x) return;
+  focado = x;
   itens().forEach((o) => o.classList.toggle('foco', o === x && entrada !== 'toque'));
   x.focus({ preventScroll: true });
   x.scrollIntoView({ block: 'nearest' });
@@ -166,7 +168,8 @@ function dicas(voltar = true) {
 }
 function tela(classe, titulo, miolo, rodape, opc = {}) {
   return el('section', { class: `tela-menu ${classe}`, 'aria-label': titulo || JOGO },
-    el('header', { class: 'cabeca' }, el('img', { class: 'marca', src: LOGO, alt: 'Gileade Games' }), titulo ? el('h1', {}, titulo) : null),
+    el('header', { class: 'cabeca' }, el('img', { class: 'marca', src: LOGO, alt: 'Gileade Games' }), titulo ? el('h1', {}, titulo) : null,
+      opc.voltar !== false && titulo ? el('button', { type: 'button', class: 'voltar', 'data-id': 'voltar', click: teclaDeVoltar }, 'Voltar') : null),
     el('div', { class: 'miolo' }, ...[].concat(miolo)),
     el('footer', { class: 'pe' }, rodape || null, dicas(opc.voltar !== false)));
 }
@@ -483,6 +486,7 @@ function usou(e) {
 function mudarEntrada(nova) {
   if (nova === entrada) return;
   entrada = nova;
+  document.documentElement.dataset.entrada = nova;
   desenhar();
   padrao()?.mudouEntrada();
   const t = topo();
@@ -538,11 +542,11 @@ function navegar(acao) {
   const t = topo();
   if (['up', 'down', 'left', 'right'].includes(acao)) {
     const l = itens();
-    const agora = l.includes(document.activeElement) ? document.activeElement : null;
+    const agora = [document.activeElement, focado].find((x) => l.includes(x));
     if (!agora) { focar(l[0]); return; }
     const i = vizinho(l.map((x) => x.getBoundingClientRect()), l.indexOf(agora), acao);
     focar(l[i]);
-  } else if (acao === 'a') { const x = document.activeElement; if (itens().includes(x)) x.click(); else focar(itens()[0]); }
+  } else if (acao === 'a') { const l = itens(); const x = [document.activeElement, focado].find((y) => l.includes(y)); if (x) x.click(); else focar(l[0]); }
   else if (acao === 'b') { if (pilha.length > 1 || emJogo) t.voltar(); }
   else if (acao === 'pause') { if (emJogo) t.montar === telaPausa ? continuar() : t.voltar(); else if (t.montar === telaTitulo) passarTitulo(); }
   else if ((acao === 'lb' || acao === 'rb') && t.montar === telaConfig) mudarAba(aba + (acao === 'rb' ? 1 : -1));
@@ -640,6 +644,7 @@ function lerPad(agora) {
 }
 
 // ------------------------------------------------------------------ início
+document.documentElement.dataset.entrada = entrada;
 iniciarNucleo();
 iniciarVibracao({ modo: () => prefs.haptics, toque: () => deToque() && !comControle(), controle: () => controles()[0] });
 iniciarTela({ pausar: abrirPausa, pausado: () => emJogo && pausado });

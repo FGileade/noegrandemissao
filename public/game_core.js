@@ -273,7 +273,7 @@
     const observar = (no, f, op) => { if (no) new MutationObserver(f).observe(no, op); };
     const tudo = { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] };
     observar(document.getElementById('heartsContainer') || document.getElementById('hpText') || (document.getElementById('heart-1') || {}).parentNode, conferirVida, tudo);
-    for (const id of ['toastBanner', 'mapToast', 'objectiveText']) {
+    for (const id of ['toastBanner', 'gameToast', 'mapToast', 'objectiveText']) {
       const no = document.getElementById(id);
       if (!no) continue;
       trocarDica(no);
@@ -298,7 +298,7 @@
       if (global.NoeCore) global.NoeCore.pausarSom(pausado);
     },
     mudouImagem: () => { reducao = 0; envelhecer(); },
-    mudouEntrada: () => { for (const id of ['toastBanner', 'mapToast', 'objectiveText']) { const n = document.getElementById(id); if (n) trocarDica(n); } },
+    mudouEntrada: () => { for (const id of ['toastBanner', 'gameToast', 'mapToast', 'objectiveText']) { const n = document.getElementById(id); if (n) trocarDica(n); } },
     dano: () => { ultimoDano = performance.now(); },
     vitoriaHa: () => Date.now() - ultimaVitoria
   };

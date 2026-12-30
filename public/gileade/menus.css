@@ -19,7 +19,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #101210; col
 .cabeca { display: flex; align-items: center; gap: .7em; min-height: 48px; }
 .cabeca .marca { height: clamp(34px, 2.6em, 84px); width: auto; flex: none; }
 .cabeca h1 { margin: 0; font: 400 1.7em/1.1 "Boogaloo", "Capriola", system-ui, sans-serif; color: #fcd34d; letter-spacing: .02em; }
-.miolo { display: grid; align-content: safe center; justify-items: center; gap: .7em; min-height: 0; overflow: auto; scrollbar-width: thin; padding: 4px; }
+.miolo { display: grid; align-content: safe center; justify-items: center; gap: .7em; min-height: 0; overflow: auto; scrollbar-width: thin; padding: 8px; margin: 0 -8px; }
 .pe { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .2em 1.2em; font-size: max(13px, .78em); color: #dbeafe; min-height: 1.6em; }
 .pe a { color: #93c5fd; font-weight: 700; display: inline-block; padding: 4px 2px; }
 .pe .dicas { display: flex; gap: 1em; margin-left: auto; }
@@ -31,6 +31,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #101210; col
 .titulo span { display: block; margin-top: .15em; font: 400 2.1em/1 "Boogaloo", "Capriola", system-ui, sans-serif; color: #fff; text-shadow: 0 .08em 0 #04151f, 0 0 .4em #000; }
 .arca { display: block; width: min(38vw, 34vh, 480px); aspect-ratio: 178 / 141; background: url('/src/assets/images/overworld_map_atlas.png') no-repeat; image-rendering: pixelated;
   background-size: calc(100% * 1075 / 178) auto; background-position: calc(860 / (1075 - 178) * 100%) calc(573 / (730 - 141) * 100%); }
+.miolo { scrollbar-color: #8fb3c9 transparent; }
+@media (max-height: 480px) { .fim .arca { width: 17vh; } .fim .miolo { gap: .35em; } .fim .titulo span { font-size: 1.7em; } }
 .titulo-tela .miolo { grid-template-columns: auto; }
 @media (orientation: landscape) { .titulo-tela .miolo { grid-template-columns: auto auto; align-items: center; justify-content: center; column-gap: 2em; } .titulo-tela .miolo .comecar { grid-column: 1 / -1; } }
 .comecar { min-width: 14em; }
@@ -45,6 +47,9 @@ button.op.principal { background: #15803d; border-color: #86efac; }
 button.op.simples { background: #10212b; border-color: #8fb3c9; }
 button.op:disabled { background: #1b2c36; border-color: #7a929f; color: #b9cad5; cursor: default; }
 .op:focus, .op:focus-visible, .aba:focus, .pe a:focus, .op.foco, .aba.foco, .pe a.foco { outline: 4px solid #fcd34d; outline-offset: 3px; }
+html[data-entrada=toque] :is(.op, .aba, .pe a):focus { outline: none; }
+.voltar { display: none; margin-left: auto; min-width: 48px; min-height: 48px; padding: 0 1em; border: 3px solid #8fb3c9; border-radius: .6em; background: #10212b; color: #fff; font: 400 1em "Capriola", system-ui, sans-serif; touch-action: manipulation; }
+html[data-entrada=toque] .voltar { display: block; }
 .lista { display: grid; gap: .55em; width: min(100%, 24em); }
 .lista.larga { width: min(100%, 44em); }
 @media (orientation: landscape) { .lista.duas { width: min(100%, 44em); grid-template-columns: 1fr 1fr; } .lista.duas .toda { grid-column: 1 / -1; } }
@@ -64,7 +69,7 @@ button.op:disabled { background: #1b2c36; border-color: #7a929f; color: #b9cad5;
 .linha .op { width: auto; flex: 1 1 5.2em; min-height: 48px; padding: .2em .5em; background: #1b2c36; border-color: #8fb3c9; }
 .linha .op[aria-pressed=true] { background: #15803d; border-color: #bbf7d0; }
 .linha .nota { flex: 1 1 100%; margin: 0; font-size: .85em; color: #dbeafe; }
-@media (orientation: portrait) { .linha { grid-template-columns: 1fr; } .aba { padding: 0 .55em; flex: 1; } }
+@media (orientation: portrait) { .linha { grid-template-columns: 1fr; } .linha > div:has(> .op:nth-child(4):not(:nth-child(5))) .op { flex-basis: 40%; } .aba { padding: 0 .55em; flex: 1; } }
 
 .carregando { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; align-content: center; gap: 12px; background: #04151f; color: #fff; font: 400 clamp(15px, 4cqh, 34px) "Capriola", system-ui, sans-serif; }
 .carregando i { width: clamp(28px, 10cqh, 72px); aspect-ratio: 1; border-radius: 50%; border: .28em solid #33566b; border-top-color: #fcd34d; animation: girar .9s linear infinite; }
