@@ -1,3 +1,309 @@
+/* Padrão Gileade Games nas telas do jogo (30/12/2026).
+ * Roda antes do código de cada fase e liga a fase à casca (window.NoeCasca, em /gileade/casca.js):
+ * pausa de verdade, 60 quadros por segundo em qualquer tela, imagem nítida em Full HD e 4K,
+ * progresso guardado pela casca (convidado não grava no aparelho), dicas conforme o controle em uso. */
+(function (global) {
+  'use strict';
+  const CHAVE = 'noe_progress';
+  let casca = null;
+  try { if (global.parent && global.parent !== global) casca = global.parent.NoeCasca || null; } catch { casca = null; }
+
+  // ------------------------------------------------------------------ progresso
+  const listas = ['completed', 'unlocked', 'rescued', 'secretsDiscovered', 'secretsCompleted'];
+  const objeto = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+  function ler(texto) {
+    try { return objeto(JSON.parse(texto || '{}')); } catch { return {}; }
+  }
+  /** Junta o que a fase gravou ao que já existia: nada conquistado se perde quando a fase regrava só uma parte. */
+  function juntar(antes, novo) {
+    const r = { ...antes, ...novo };
+    for (const l of listas) {
+      const a = Array.isArray(antes[l]) ? antes[l] : [];
+      const b = Array.isArray(novo[l]) ? novo[l] : [];
+      if (a.length || b.length) r[l] = Array.from(new Set([...a, ...b]));
+    }
+    const sa = objeto(antes.stageStats), sb = objeto(novo.stageStats);
+    const stats = {};
+    for (const c of new Set([...Object.keys(sa), ...Object.keys(sb)])) {
+      const x = objeto(sa[c]), y = objeto(sb[c]);
+      stats[c] = { ...x, ...y };
+      for (const n of ['stars', 'scrolls', 'leaf']) stats[c][n] = Math.max(Number(x[n]) || 0, Number(y[n]) || 0);
+    }
+    if (Object.keys(stats).length) r.stageStats = stats;
+    return r;
+  }
+  let avulso = '{}'; // tela aberta fora da casca: fica só na memória
+  const lerTexto = () => (casca ? casca.lerProgresso() : avulso);
+  const gravarTexto = (t) => { if (casca) casca.gravarProgresso(t); else avulso = t; };
+  if (global.Storage) {
+    const p = global.Storage.prototype;
+    const { getItem, setItem, removeItem } = p;
+    p.getItem = function (k) { return k === CHAVE ? lerTexto() : getItem.call(this, k); };
+    p.setItem = function (k, v) {
+      if (k !== CHAVE) return setItem.call(this, k, v);
+      gravarTexto(JSON.stringify(juntar(ler(lerTexto()), ler(v))));
+    };
+    p.removeItem = function (k) { if (k === CHAVE) gravarTexto('{}'); else removeItem.call(this, k); };
+  }
+
+  // ------------------------------------------------------------------ quadros e pausa
+  const quadroNativo = global.requestAnimationFrame.bind(global);
+  let fila = new Map();
+  let proximoId = 1;
+  let proximo = 0;
+  let pausado = !!(casca && casca.pausado());
+  let lentos = 0, medidos = 0, ultimoQuadro = 0;
+  const ajudaAberta = () => { const d = document.getElementById('helpModal'); return !!(d && d.open); };
+  global.requestAnimationFrame = (f) => { const id = proximoId++; fila.set(id, f); return id; };
+  global.cancelAnimationFrame = (id) => { fila.delete(id); };
+  function bater(t) {
+    quadroNativo(bater);
+    if (pausado || ajudaAberta()) { ultimoQuadro = 0; return; }
+    // As fases contam o tempo em quadros: em telas de 90, 120 ou 144 Hz elas correriam rápido demais.
+    if (t < proximo - 2) return;
+    proximo = Math.max(proximo + 1000 / 60, t - 1000 / 60);
+    medir(t);
+    ajustarTelas();
+    const agora = fila;
+    fila = new Map();
+    for (const f of agora.values()) { try { f(t); } catch (e) { global.console && console.error(e); } }
+  }
+  quadroNativo(bater);
+
+  // ------------------------------------------------------------------ nitidez
+  const PRINCIPAIS = ['gameCanvas', 'mapCanvas', 'arkCanvas', 'blueprintCanvas'];
+  const telas = [];
+  let reducao = 0;
+  function medir(t) {
+    if (ultimoQuadro) {
+      const d = t - ultimoQuadro;
+      if (d < 250) { medidos++; if (d > 24) lentos++; }
+      if (medidos >= 180) {
+        // Qualidade Automática: se o aparelho não acompanha, a imagem fica mais leve.
+        if (lentos > 90 && reducao < 3 && qualidade() === 'auto') { reducao++; telas.forEach((x) => { x.velho = true; }); }
+        medidos = 0; lentos = 0;
+      }
+    }
+    ultimoQuadro = t;
+  }
+  const qualidade = () => (casca ? casca.qualidade() : 'auto');
+  function escalaPara(tela) {
+    const q = qualidade();
+    if (q === 'leve') return 1;
+    const r = tela.canvas.getBoundingClientRect();
+    const largura = Math.min(r.width, (r.height * tela.w) / tela.h) || tela.w;
+    const toque = !!(casca && casca.deToque());
+    const densidade = Math.min(global.devicePixelRatio || 1, toque ? 2 : 4);
+    const precisa = Math.ceil((largura * densidade) / tela.w - 0.12);
+    const teto = toque ? 2 : 4;
+    if (q === 'alta') return Math.max(2, Math.min(teto, precisa));
+    return Math.max(1, Math.min(teto, precisa) - reducao);
+  }
+  function ajustarTelas() {
+    for (const x of telas) {
+      if (!x.velho) continue;
+      x.velho = false;
+      const k = escalaPara(x);
+      if (k !== x.k) {
+        const suave = x.ctx.imageSmoothingEnabled;
+        x.k = k;
+        x.largura.set.call(x.canvas, x.w * k);
+        x.altura.set.call(x.canvas, x.h * k);
+        x.ctx.scale(k, k);
+        x.ctx.imageSmoothingEnabled = suave;
+      }
+      const real = x.canvas.getBoundingClientRect().width * (global.devicePixelRatio || 1) / (x.w * k);
+      const inteiro = real >= 0.98 && Math.abs(real - Math.round(real)) < 0.02;
+      x.canvas.style.setProperty('image-rendering', inteiro ? 'pixelated' : 'auto', 'important');
+    }
+  }
+  if (global.HTMLCanvasElement) {
+    const p = global.HTMLCanvasElement.prototype;
+    const { getContext } = p;
+    const largura = Object.getOwnPropertyDescriptor(p, 'width');
+    const altura = Object.getOwnPropertyDescriptor(p, 'height');
+    p.getContext = function (tipo, ...resto) {
+      const ctx = getContext.call(this, tipo, ...resto);
+      if (tipo === '2d' && ctx && PRINCIPAIS.includes(this.id) && !telas.some((x) => x.canvas === this)) {
+        // Para a fase, a tela continua com 960x540; por baixo ela tem os pontos que o monitor pede.
+        const w = this.width, h = this.height;
+        telas.push({ canvas: this, ctx, w, h, k: 1, velho: true, largura, altura });
+        Object.defineProperty(this, 'width', { configurable: true, get: () => w, set: () => {} });
+        Object.defineProperty(this, 'height', { configurable: true, get: () => h, set: () => {} });
+        for (const nome of ['fillText', 'strokeText']) {
+          const original = ctx[nome];
+          ctx[nome] = function (texto, ...r) { return original.call(this, dica(texto), ...r); };
+        }
+      }
+      return ctx;
+    };
+  }
+  const envelhecer = () => telas.forEach((x) => { x.velho = true; });
+  global.addEventListener('resize', envelhecer);
+  global.addEventListener('load', envelhecer);
+
+  // ------------------------------------------------------------------ dicas conforme o que está em uso
+  const entrada = () => (casca ? casca.entrada() : 'teclado');
+  function dica(texto) {
+    if (typeof texto !== 'string' || entrada() === 'teclado' || !/[EQ]|Shift|Espaço/.test(texto)) return texto;
+    const n = casca.nomes();
+    return texto
+      .replace(/\bE\s?\/\s?Q\b/g, `${n.x}/${n.y}`)
+      .replace(/^E$/, n.x).replace(/^Q$/, n.y)
+      .replace(/AÇÃO \(E\)/g, n.x)
+      .replace(/\(E\)/g, `(${n.x})`).replace(/\(Q\)/g, `(${n.y})`).replace(/\(Shift\)/g, `(${n.b})`)
+      .replace(/\b([Uu]se|[Pp]ressione|[Aa]perte|[Cc]om)( o| a)? E\b/g, `$1$2 ${n.x}`)
+      .replace(/\b([Uu]se|[Pp]ressione|[Aa]perte|[Cc]om)( o| a)? Q\b/g, `$1$2 ${n.y}`)
+      .replace(/Espaço/g, n.a);
+  }
+  function trocarDica(no) {
+    for (const t of Array.from(no.childNodes)) {
+      if (t.nodeType === 3) { const novo = dica(t.data); if (novo !== t.data) t.data = novo; }
+      else if (t.nodeType === 1) trocarDica(t);
+    }
+  }
+
+  // ------------------------------------------------------------------ troca de tela sem encher o histórico
+  function ir(endereco) {
+    if (casca) casca.carregando();
+    global.location.replace(endereco);
+  }
+  global.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button) return;
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.target === '_blank' || a.origin !== global.location.origin) return;
+    e.preventDefault();
+    if (a.getAttribute('href') !== '#') ir(a.href);
+  });
+  // Recomeçar do zero apaga tudo: pergunta antes.
+  let confirmado = false;
+  global.addEventListener('click', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('#btnResetProgress') : null;
+    if (!b || confirmado || !casca) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    casca.confirmar('Recomeçar a jornada?', 'Os animais resgatados e as estrelas desta partida serão apagados.', 'Recomeçar', () => {
+      confirmado = true;
+      b.click();
+      confirmado = false;
+    });
+  }, true);
+
+  // ------------------------------------------------------------------ vida, derrota e fase concluída
+  const vibrar = (nome) => { try { if (casca) casca.vibrar(nome); else if (global.NoeCore) global.NoeCore.haptic(nome); } catch { /* sem vibração */ } };
+  let ultimoDano = -1e9;
+  let vida = null;
+  function contarVida() {
+    const hp = document.getElementById('hpText');
+    if (hp) { const m = /(\d+)/.exec(hp.textContent); return m ? Number(m[1]) : null; }
+    const caixa = document.getElementById('heartsContainer');
+    const c = caixa ? Array.from(caixa.children).slice(0, 3) : [1, 2, 3].map((i) => document.getElementById('heart-' + i)).filter(Boolean);
+    if (!c.length) return null;
+    return c.filter((x) => !(x.style.opacity && Number(x.style.opacity) < 0.5) && !/text-dark-outline/.test(x.className)).length;
+  }
+  function conferirVida() {
+    const agora = contarVida();
+    if (agora === null) return;
+    const antes = vida;
+    vida = agora;
+    if (antes === null || agora === antes) return;
+    const recente = performance.now() - ultimoDano < 120;
+    if (agora === 0 || (antes === 1 && agora === 3 && recente)) {
+      vibrar('damage');
+      if (casca) setTimeout(() => casca.derrota(), agora === 0 ? 750 : 350);
+    } else if (agora < antes) vibrar('damage');
+  }
+  setInterval(() => { if (vida === 1 && !pausado && !document.hidden && !document.querySelector('dialog[open]')) vibrar('lowhp'); }, 2000);
+
+  function codigoDaFase() {
+    const h = document.querySelector('#stageTitle, #stageTitleText, #stageHeaderTitle, body > header h1');
+    const m = h && document.getElementById('gameCanvas') ? /([1-5])\s*-\s*([1-5S])/.exec(h.textContent) : null;
+    return m ? `${m[1]}-${m[2]}` : null;
+  }
+  function numero(...ids) {
+    for (const id of ids) {
+      const no = document.getElementById(id);
+      const m = no && /(\d+)\s*\/\s*\d+/.exec(no.textContent);
+      if (m) return Number(m[1]);
+    }
+    return 0;
+  }
+  const estrelas = (frag, folha) => (frag >= 3 && folha >= 1 ? 3 : frag >= 3 ? 2 : 1);
+  let ultimaVitoria = 0;
+  function faseConcluida() {
+    if (Date.now() - ultimaVitoria < 600) return;
+    ultimaVitoria = Date.now();
+    const codigo = codigoDaFase();
+    vibrar('victory');
+    if (codigo && !codigo.endsWith('S')) {
+      const frag = numero('scrollsCount', 'scrollCountText', 'sumScrolls');
+      const folha = numero('leafCount', 'leafCountText', 'sumLeaf');
+      const mostradas = ((document.getElementById('victoryStars') || {}).textContent || '').split('⭐').length - 1;
+      const total = mostradas > 0 ? mostradas : estrelas(frag, folha);
+      global.localStorage.setItem(CHAVE, JSON.stringify({ stageStats: { [codigo]: { stars: total, scrolls: frag, leaf: folha } } }));
+      const texto = document.getElementById('victoryDesc');
+      if (texto && !document.getElementById('victoryStars') && !/★/.test(texto.textContent)) texto.textContent += ` ${'★'.repeat(total)}${'☆'.repeat(3 - total)}`;
+    }
+    if (casca) casca.faseConcluida(codigo);
+    // Quem joga com controle ou teclado já encontra o botão principal em foco.
+    setTimeout(() => {
+      const raiz = document.querySelector('#victoryModal, #winOverlay');
+      const b = raiz && Array.from(raiz.querySelectorAll('#btnNextStageLink, #btnNextStageModal, #btnVictoryNext, #btnNextWorldLink, #btnGoBoss, [data-component-variant="primary"]'))
+        .find((x) => !x.hidden && x.getClientRects().length);
+      if (b) { b.focus({ preventScroll: true }); if (entrada() !== 'toque' && global.NoeCore) global.NoeCore.focar(b); }
+    }, 60);
+  }
+  if (global.HTMLDialogElement) {
+    const { showModal } = global.HTMLDialogElement.prototype;
+    global.HTMLDialogElement.prototype.showModal = function () {
+      if (this.open) return;
+      showModal.call(this);
+      if (this.id === 'victoryModal') faseConcluida();
+    };
+  }
+
+  if (casca && document.head) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/gileade/ajuste-telas.css';
+    document.head.append(css);
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    vida = contarVida();
+    const observar = (no, f, op) => { if (no) new MutationObserver(f).observe(no, op); };
+    const tudo = { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] };
+    observar(document.getElementById('heartsContainer') || document.getElementById('hpText') || (document.getElementById('heart-1') || {}).parentNode, conferirVida, tudo);
+    for (const id of ['toastBanner', 'mapToast', 'objectiveText']) {
+      const no = document.getElementById(id);
+      if (!no) continue;
+      trocarDica(no);
+      observar(no, () => trocarDica(no), { subtree: true, childList: true, characterData: true });
+    }
+    const v = document.getElementById('victoryModal');
+    if (v && v.tagName !== 'DIALOG') observar(v, () => { if (!v.hidden) faseConcluida(); }, { attributes: true, attributeFilter: ['hidden'] });
+    const w = document.getElementById('winOverlay');
+    if (w) observar(w, () => { if (w.classList.contains('show')) faseConcluida(); }, { attributes: true, attributeFilter: ['class'] });
+    const avisar = () => { const c = codigoDaFase(); if (c && casca) casca.faseAtual(c); };
+    avisar();
+    observar(document.querySelector('#stageTitle, #stageTitleText, #stageHeaderTitle, body > header h1'), avisar, { subtree: true, childList: true, characterData: true });
+  });
+
+  global.NoePadrao = {
+    casca,
+    juntar, dica, estrelas, ir,
+    quadroNativo,
+    pausado: () => pausado,
+    pausar(sim) {
+      pausado = !!sim;
+      if (global.NoeCore) global.NoeCore.pausarSom(pausado);
+    },
+    mudouImagem: () => { reducao = 0; envelhecer(); },
+    mudouEntrada: () => { for (const id of ['toastBanner', 'mapToast', 'objectiveText']) { const n = document.getElementById(id); if (n) trocarDica(n); } },
+    dano: () => { ultimoDano = performance.now(); },
+    vitoriaHa: () => Date.now() - ultimaVitoria
+  };
+})(window);
+
 /* Shared physics, stomp, hitstop, boss telegraph/FSM, secret progress,
  * multi-voice per-stage Web Audio soundtrack, rich SFX & haptics core
  * for Noé: A Grande Missão (all 25 main stages + 5 secret sub-stages + menus). */
@@ -15,6 +321,13 @@
   let _sfxGain = null;
   let _noiseBuf = null;
   let _hitstopFrames = 0;
+
+  const Padrao = global.NoePadrao;
+  const NativeAudio = global.AudioContext || global.webkitAudioContext;
+  let _soundPaused = !!(Padrao && Padrao.pausado());
+  // Volumes de Configurações (0 a 1), separados para música e efeitos
+  let _volMusic = 1, _volSfx = 1;
+  try { if (Padrao && Padrao.casca) { const v = Padrao.casca.volumes(); _volMusic = v.musica; _volSfx = v.efeitos; } } catch {}
 
   let _muted = false;
   try { _muted = localStorage.getItem(MUTE_KEY) === '1'; } catch {}
@@ -179,9 +492,8 @@
   function ensureAudio() {
     try {
       if (!_audioCtx) {
-        const AC = global.AudioContext || global.webkitAudioContext;
-        if (!AC) return null;
-        _audioCtx = new AC();
+        if (!NativeAudio) return null;
+        _audioCtx = new NativeAudio();
 
         _musicFilter = _audioCtx.createBiquadFilter();
         _musicFilter.type = 'lowpass';
@@ -189,10 +501,10 @@
         _musicFilter.Q.value = 0.7;
 
         _musicGain = _audioCtx.createGain();
-        _musicGain.gain.value = _muted ? 0 : 0.16;
+        _musicGain.gain.value = _muted ? 0 : 0.16 * _volMusic;
 
         _sfxGain = _audioCtx.createGain();
-        _sfxGain.gain.value = _muted ? 0 : 0.85;
+        _sfxGain.gain.value = _muted ? 0 : 0.85 * _volSfx;
 
         _musicFilter.connect(_musicGain);
         _musicGain.connect(_audioCtx.destination);
@@ -204,7 +516,7 @@
         const data = _noiseBuf.getChannelData(0);
         for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
       }
-      if (_audioCtx.state === 'suspended') {
+      if (_audioCtx.state === 'suspended' && !_soundPaused) {
         _audioCtx.resume().catch(() => {});
       }
     } catch {}
@@ -345,7 +657,7 @@
 
     const track = TRACKS[key];
     if (_musicFilter) _musicFilter.frequency.setTargetAtTime(track.cutoff, ctx.currentTime, 0.08);
-    if (_musicGain) _musicGain.gain.setTargetAtTime(track.vol, ctx.currentTime, 0.12);
+    if (_musicGain) _musicGain.gain.setTargetAtTime(track.vol * _volMusic, ctx.currentTime, 0.12);
 
     _activeTrackId = key;
     _bgmStep = 0;
@@ -359,8 +671,8 @@
     try { localStorage.setItem(MUTE_KEY, _muted ? '1' : '0'); } catch {}
     if (_audioCtx && _musicGain && _sfxGain) {
       const track = _wantedTrackId ? (TRACKS[_wantedTrackId] || TRACKS.menu) : TRACKS.menu;
-      _musicGain.gain.setTargetAtTime(_muted ? 0 : track.vol, _audioCtx.currentTime, 0.05);
-      _sfxGain.gain.setTargetAtTime(_muted ? 0 : 0.85, _audioCtx.currentTime, 0.03);
+      _musicGain.gain.setTargetAtTime(_muted ? 0 : track.vol * _volMusic, _audioCtx.currentTime, 0.05);
+      _sfxGain.gain.setTargetAtTime(_muted ? 0 : 0.85 * _volSfx, _audioCtx.currentTime, 0.03);
     }
     if (_muted) {
       stopMusic();
@@ -379,6 +691,45 @@
   }
 
   function isMuted() { return _muted; }
+
+  function setVolumes(music, effects) {
+    _volMusic = Math.max(0, Math.min(1, Number(music)));
+    _volSfx = Math.max(0, Math.min(1, Number(effects)));
+    if (!_audioCtx || !_musicGain || !_sfxGain) return;
+    const track = _wantedTrackId ? (TRACKS[_wantedTrackId] || TRACKS.menu) : TRACKS.menu;
+    _musicGain.gain.setTargetAtTime(_muted ? 0 : track.vol * _volMusic, _audioCtx.currentTime, 0.05);
+    _sfxGain.gain.setTargetAtTime(_muted ? 0 : 0.85 * _volSfx, _audioCtx.currentTime, 0.03);
+  }
+
+  // Pausa da casca: música e efeitos param juntos com a fase
+  function pausarSom(sim) {
+    _soundPaused = !!sim;
+    if (!_audioCtx) return;
+    if (_soundPaused) _audioCtx.suspend().catch(() => {});
+    else if (!document.hidden) _audioCtx.resume().catch(() => {});
+  }
+
+  // As fases criam o próprio AudioContext para alguns toques. Aqui elas recebem o deste arquivo,
+  // com saída no volume de efeitos: mudo, volume e pausa passam a valer para tudo.
+  if (NativeAudio) {
+    let facade = null;
+    const Shared = function AudioContext() {
+      const ctx = ensureAudio();
+      if (!ctx) throw new Error('sem audio');
+      if (!facade) {
+        facade = new Proxy(ctx, {
+          get(alvo, nome) {
+            if (nome === 'destination') return _sfxGain;
+            const v = alvo[nome];
+            return typeof v === 'function' ? v.bind(alvo) : v;
+          }
+        });
+      }
+      return facade;
+    };
+    global.AudioContext = Shared;
+    if (global.webkitAudioContext) global.webkitAudioContext = Shared;
+  }
 
   function unlockAudio() {
     if (_muted) return;
@@ -415,8 +766,14 @@
   // ---------------------------------------------------------------------------
   // Rich SFX Library
   // ---------------------------------------------------------------------------
+  const SFX_HAPTIC = {
+    coin: 'item', wheat: 'item', scroll: 'item', leaf: 'item', fruit: 'item', rescue: 'item', checkpoint: 'item', secret: 'item',
+    stomp: 'hit', web: 'hit', bossHit: 'boss', hurt: 'damage', bossCalm: 'victory', victory: 'victory'
+  };
   function sfx(kind) {
-    if (_muted) return;
+    if (kind === 'hurt' && Padrao) Padrao.dano();
+    if (SFX_HAPTIC[kind]) haptic(SFX_HAPTIC[kind]);
+    if (_muted || _volSfx === 0) return;
     const ctx = ensureAudio();
     if (!ctx || !_sfxGain) return;
     const now = ctx.currentTime;
@@ -527,14 +884,6 @@
         break;
       default: break;
     }
-  }
-
-  function haptic(event) {
-    try {
-      if (global.parent && global.parent !== global) {
-        global.parent.postMessage({ type: 'gileade-haptic', event: event || 'hit' }, '*');
-      }
-    } catch {}
   }
 
   function triggerHitstop(frames) {
@@ -999,6 +1348,9 @@
     if (sec) return sec;
     const openDlg = document.querySelector('dialog[open]');
     if (openDlg) return openDlg;
+    // Mundo 3 e sub-fases mostram a vitória em uma caixa comum, não em <dialog>
+    const win = document.querySelector('div#victoryModal:not([hidden]), #winOverlay.show');
+    if (win) return win;
     return null;
   }
 
@@ -1073,6 +1425,21 @@
     sfx('click');
   }
 
+  function irPara(url) {
+    if (Padrao) Padrao.ir(url);
+    else global.location.href = url;
+  }
+
+  // Mapa de Mundos pelo controle: View troca entre trilha e mapa geral; Y abre a Arca
+  function handleMapAction(action) {
+    if (!document.getElementById('mapCanvas') || getActiveOverlayRoot()) return false;
+    const id = action === 'view' ? 'btnToggleOverview' : action === 'y' ? 'btnOpenArk' : null;
+    const b = id && document.getElementById(id);
+    if (!b) return false;
+    b.click();
+    return true;
+  }
+
   function handleMenuAction(action) {
     const overlay = getActiveOverlayRoot();
     const inMenu = !!overlay || isMenuScreen();
@@ -1093,6 +1460,8 @@
       return true;
     }
     if (action === 'a') {
+      // Quem estava apertando A na hora da vitória não pula a tela sem querer
+      if (overlay && Padrao && Padrao.vitoriaHa() < 500) return true;
       if (_gpFocusedEl && document.contains(_gpFocusedEl)) {
         _gpFocusedEl.click();
       } else {
@@ -1108,7 +1477,7 @@
         if (closeBtn) { closeBtn.click(); clearGpFocus(); return true; }
         if (typeof overlay.close === 'function') { overlay.close(); clearGpFocus(); return true; }
       } else if (global.location.pathname.includes('mundo-') || global.location.pathname.includes('arca-hub')) {
-        global.location.href = '/mapa-mundos/MapaDeMundos.html';
+        irPara('/mapa-mundos/MapaDeMundos.html');
         return true;
       }
       return true;
@@ -1154,6 +1523,7 @@
     if (down) unlockAudio();
     if (fromShell) _gpOwnedByShell = true;
 
+    if (down && handleMapAction(action)) return;
     const overlay = getActiveOverlayRoot();
     if (overlay || isMenuScreen()) {
       if (down) handleMenuAction(action);
@@ -1164,7 +1534,7 @@
     // Only emit synthetic keys if polling standalone (shell.html already sends keys during gameplay/map trail!)
     if (!fromShell) {
       if (action === 'view' && down) {
-        global.location.href = '/mapa-mundos/MapaDeMundos.html';
+        irPara('/mapa-mundos/MapaDeMundos.html');
         return;
       }
       if (down && !_gpHeld.has(action)) {
@@ -1236,7 +1606,7 @@
       _gpState.id = '';
       for (const a of Array.from(_gpHeld)) { _gpHeld.delete(a); dispatchSyntheticKey('keyup', a); }
     }
-    _gpRaf = requestAnimationFrame(pollStandaloneGamepad);
+    _gpRaf = (Padrao ? Padrao.quadroNativo : requestAnimationFrame)(pollStandaloneGamepad);
   }
 
   function getGamepadState() {
@@ -1268,16 +1638,17 @@
     }
   });
 
-  if (!_gpRaf) _gpRaf = requestAnimationFrame(pollStandaloneGamepad);
+  if (!_gpRaf) _gpRaf = (Padrao ? Padrao.quadroNativo : requestAnimationFrame)(pollStandaloneGamepad);
 
   // Pause scheduling cleanly when tab is hidden
   document.addEventListener('visibilitychange', () => {
     if (!_audioCtx || !_musicGain) return;
+    if (_soundPaused) return;
     if (document.hidden) {
       _musicGain.gain.setTargetAtTime(0, _audioCtx.currentTime, 0.05);
     } else if (!_muted && _wantedTrackId) {
       const tr = TRACKS[_wantedTrackId] || TRACKS.menu;
-      _musicGain.gain.setTargetAtTime(tr.vol, _audioCtx.currentTime, 0.08);
+      _musicGain.gain.setTargetAtTime(tr.vol * _volMusic, _audioCtx.currentTime, 0.08);
     }
   });
 
@@ -1292,6 +1663,9 @@
     setMuted,
     toggleMute,
     isMuted,
+    setVolumes,
+    pausarSom,
+    focar: setGpFocus,
     unlockAudio,
     getTrackForLocation,
     getGamepadState,

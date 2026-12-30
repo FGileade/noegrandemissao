@@ -1281,7 +1281,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const secCode = `${currentWorldIndex + 1}-S`;
           const secPos = getSecretNodePos(w);
           if (getSecretProgress().discovered.has(secCode) && Math.hypot(cx - secPos.x, cy - secPos.y) <= 30) {
-            window.location.href = `/sub-fase/${secCode}`;
+            NoePadrao.ir(`/sub-fase/${secCode}`);
             return;
           }
           for (let i = 0; i < w.stages.length; i++) {
@@ -1407,7 +1407,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('btnCloseHelp').addEventListener('click', () => helpModal.close());
       document.getElementById('btnOkHelp').addEventListener('click', () => helpModal.close());
 
-      selectWorld(0, true);
+      // Abre no mundo da última fase jogada
+      let mundoInicial = 0;
+      try {
+        const m = /^([1-5])-/.exec(JSON.parse(localStorage.getItem('noe_progress') || '{}').ultimaFase || '');
+        if (m && isWorldUnlocked(Number(m[1]) - 1)) mundoInicial = Number(m[1]) - 1;
+        if (completedStages.has(WORLDS[mundoInicial].stages[4].code) && mundoInicial < 4) mundoInicial++;
+      } catch (e) {}
+      selectWorld(mundoInicial, true);
       requestAnimationFrame(loop);
     })();
   </script>

@@ -48,6 +48,19 @@ const ROUTES = {
 const app = express();
 app.disable('x-powered-by');
 
+// Versão publicada, para "Procurar atualizações". No build, scripts/gerar-versao.mjs grava public/versao.json.
+app.get('/versao.json', (_req, res) => {
+  const arquivo = path.join(__dirname, 'public', 'versao.json');
+  res.setHeader('Cache-Control', 'no-store');
+  if (fs.existsSync(arquivo)) res.sendFile(arquivo);
+  else res.json({ versao: 'local', data: null, ambiente: 'local' });
+});
+
+// Bancada de teste (tamanhos de tela, toque e controle simulados): nunca em produção.
+if (process.env.VERCEL_ENV !== 'production') {
+  app.get('/bancada', (_req, res) => res.sendFile(path.join(__dirname, 'tools', 'bancada.html')));
+}
+
 app.get('/manifest.webmanifest', (_req, res) => {
   res.type('application/manifest+json');
   res.sendFile(path.join(__dirname, 'public', 'manifest.webmanifest'));
