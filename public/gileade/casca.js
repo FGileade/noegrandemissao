@@ -4,9 +4,10 @@
 import { cabecalho, el, abrirTela, iniciarNucleo, controleOcupado } from './nucleo.js';
 import {
   abrirCarregar, abrirInstalador, abrirSalvar, abrirSuporte, controles, emTelaCheia, entrarTelaCheia, iniciarTela, iniciarVoltar,
-  irParaPlataforma, jogoInstalado, mostrarAviso, observarControle, pausaMudou, telaAberta, temTelaCheia
+  irParaPlataforma, jogoInstalado, mostrarAviso, observarControle, pausaMudou, telaAberta, temTelaCheia, voltarTela
 } from './index.js';
-import { abrirConta, conta } from './conta.js';
+import { abrirConta, conta, contaReal, iniciarConta } from './conta.js';
+import { PASSO } from './sso.js';
 import { iniciarVibracao, pararVibracao, temVibracao, vibrar } from './vibracao.js';
 import { direcoesDoAnalogico, trocarBotao, vizinho } from './regras.js';
 
@@ -43,6 +44,7 @@ let slot = null;        // slot em uso na conta
 let sessao = null;      // 'conta' | 'convidado'
 let faseAberta = null;
 let gravacao = 0;
+let partida = 0;        // muda a cada partida aberta, para um envio antigo não mexer na nova
 let versao = { versao: 'local', data: null, ambiente: 'local' };
 
 const noJogo = () => { try { return quadro.contentWindow; } catch { return null; } };
@@ -50,29 +52,53 @@ const padrao = () => { try { return noJogo()?.NoePadrao; } catch { return null; 
 const lido = () => { try { return JSON.parse(progresso) || {}; } catch { return {}; } };
 const animais = (p) => new Set((p.completed || []).filter((c) => /^[1-5]-[1-5]$/.test(c))).size;
 const temPartida = () => { const p = lido(); return animais(p) > 0 || !!p.ultimaFase; };
-export const resumo = (p) => `${p.ultimaFase ? `Fase ${p.ultimaFase}` : 'Começo'} · ${animais(p)} de 25 animais`;
+export const resumo = (p) => `${p.ultimaFase ? `Fase ${p.ultimaFase} · ` : animais(p) ? '' : 'Começo · '}${animais(p)} de 25 animais`;
 const coarse = () => matchMedia('(pointer: coarse)').matches;
 const deToque = () => coarse() || toqueVisto;
 const comControle = () => controles().length > 0;
 
 // ------------------------------------------------------------------ save
+let mudancas = 0; // conta as mudanças, para saber se algo mudou durante um envio
+let enviadas = 0;
+const pendente = () => sessao === 'conta' && !!slot && mudancas !== enviadas;
 async function gravarConta(id) {
-  const p = lido();
-  await conta.gravar(id, { dados: progresso, resumo: resumo(p) });
+  const n = mudancas, dona = partida;
+  await conta.gravar(id, progresso);
+  if (dona !== partida) return; // trocou de partida ou saiu da conta enquanto gravava
   slot = id;
+  enviadas = n;
+  if (pendente()) agendar(1500); // o jogo andou durante o envio
+}
+function agendar(ms) {
+  clearTimeout(gravacao);
+  gravacao = setTimeout(() => {
+    gravarConta(slot).catch(() => {
+      if (!pendente()) return;
+      mostrarAviso('save', 'Não deu para salvar agora. Vou tentar de novo.', 3000);
+      agendar(20000);
+    });
+  }, ms);
 }
 function agendarGravacao() {
-  if (sessao !== 'conta' || !slot) return;
-  clearTimeout(gravacao);
-  gravacao = setTimeout(() => { gravacao = 0; gravarConta(slot).catch(() => mostrarAviso('save', 'Não deu para salvar agora. Vou tentar de novo.', 3000)); }, 1500);
+  mudancas++;
+  if (pendente()) agendar(1500);
 }
 function gravarJa() {
-  if (!gravacao) return;
+  if (!pendente()) return Promise.resolve();
   clearTimeout(gravacao);
-  gravacao = 0;
-  void gravarConta(slot).catch(() => undefined);
+  return gravarConta(slot);
 }
-addEventListener('online', agendarGravacao);
+const enviarQuieto = () => { gravarJa().catch(() => { if (pendente()) agendar(20000); }); };
+const ate = (ms, tarefa) => Promise.race([tarefa, new Promise((_, falhar) => setTimeout(() => falhar(new Error('tempo')), ms))]);
+/** Troca a partida em uso. O que falta enviar da anterior já saiu por enviarQuieto(). */
+function usarPartida(dados, id) {
+  clearTimeout(gravacao);
+  partida++;
+  progresso = dados;
+  slot = id;
+  enviadas = mudancas;
+}
+addEventListener('online', enviarQuieto);
 
 // ------------------------------------------------------------------ moldura do jogo
 let tempoEspera = 0;
@@ -115,7 +141,7 @@ function pausar(sim) {
   soltarTudo();
   padrao()?.pausar(sim);
   pausaMudou();
-  if (sim) gravarJa(); else focarJogo();
+  if (sim) enviarQuieto(); else focarJogo();
 }
 
 // ------------------------------------------------------------------ telas de menu
@@ -193,7 +219,17 @@ function telaTitulo() {
     op(convite, passarTitulo, { classe: 'principal comecar', id: 'comecar', foco: true })
   ], el('span', {}, 'Inspirado em Gênesis 6 a 9'), { voltar: false });
 }
-function passarTitulo() { abrir(sessao ? telaMenu : telaEntrada); }
+let contaPronta = Promise.resolve();
+async function passarTitulo() {
+  if (!sessao) {
+    // Quem já entrou antes volta direto para a conta; sem resposta em 5 s, a escolha aparece
+    const aviso = setTimeout(() => mostrarAviso('conta', 'Abrindo a sua conta…', 5000), 400);
+    await ate(5000, contaPronta).catch(() => undefined);
+    clearTimeout(aviso);
+    if (topo()?.montar !== telaTitulo) return;
+  }
+  abrir(sessao ? telaMenu : telaEntrada);
+}
 
 // ---- entrada
 let recado = '';
@@ -204,18 +240,50 @@ function telaEntrada() {
     recado ? P(recado, 'fraco') : null
   ]);
 }
+const EM_CURSO = 'Abrindo a sua conta…';
 async function entrarComConta() {
-  const r = await abrirConta(versao);
-  if (r.ok) { recado = ''; entrar('conta'); return; }
-  recado = r.motivo;
+  if (recado === EM_CURSO) return;
+  recado = EM_CURSO;
   pintar(true);
+  try {
+    if (!await ate(12000, abrirConta(resumo))) return; // a página está indo ao portal
+    await ate(12000, entrarNaConta());
+  } catch {
+    recado = navigator.onLine === false ? 'Você está sem internet. Entre quando ela voltar, ou jogue como convidado.' : 'Não deu para entrar agora. Tente de novo, ou jogue como convidado.';
+    if (topo()?.montar === telaEntrada) pintar(true);
+  }
 }
-function entrar(como) {
+/** Lê os slots e deixa a partida mais recente pronta para continuar. */
+async function entrarNaConta() {
+  const antes = sessao;
+  let lidos = await conta.listar();
+  let trazido = null;
+  if (contaReal()) trazido = await trazerDoAparelho(lidos);
+  if (trazido) lidos = await conta.listar();
+  const recente = lidos.filter((x) => x.resumo !== null).sort((a, b) => (b.quando || 0) - (a.quando || 0))[0];
+  const dados = recente ? await conta.ler(recente.id).catch(() => null) : null;
+  if (sessao !== antes) return; // demorou, e a pessoa já escolheu jogar como convidado
+  entrar('conta', dados ? { dados, id: recente.id } : null);
+  if (trazido) mostrarAviso('save', `O progresso deste aparelho foi para o slot ${trazido}.`, 5000);
+}
+/** O jogo antigo salvava no aparelho. No primeiro login isso vai para um slot vazio, e só sai daqui depois de gravado. */
+async function trazerDoAparelho(lidos) {
+  let antigo = null;
+  try { antigo = localStorage.getItem('noe_progress'); } catch { return null; }
+  if (!antigo) return null;
+  let p = null;
+  try { p = JSON.parse(antigo); } catch { return null; }
+  const vazio = lidos.find((x) => x.resumo === null);
+  if (!p || !Array.isArray(p.completed) || !p.completed.length || !vazio) return null;
+  try { await conta.gravar(vazio.id, antigo); } catch { return null; }
+  try { localStorage.removeItem('noe_progress'); } catch { /* fica no aparelho */ }
+  return vazio.numero;
+}
+function entrar(como, salva = null) {
   sessao = como;
   recado = '';
   try { sessionStorage.setItem('gge_entrada', como === 'convidado' ? 'convidado' : 'conta'); } catch { /* só nesta aba */ }
-  progresso = '{}';
-  slot = null;
+  usarPartida(salva?.dados ?? '{}', salva?.id ?? null);
   limpar();
   abrir(telaTitulo);
   abrir(telaMenu);
@@ -233,7 +301,7 @@ function telaMenu() {
       op('Créditos', () => abrir(telaCreditos)),
       jogoInstalado() ? null : op('Instalar o jogo', () => abrirInstalador({ nome: JOGO, icone: '/pwa-192x192.png' })),
       op(convidado ? 'Entrar com a conta' : 'Sair da conta', convidado ? trocarParaConta : sairDaConta),
-      op('Ir para a Gileade Games', irParaPlataforma, { classe: 'simples toda' })),
+      op('Ir para a Gileade Games', () => { ate(4000, gravarJa()).catch(() => undefined).then(irParaPlataforma); }, { classe: 'simples toda' })),
     P(convidado ? 'Convidado: o progresso não é salvo.' : `Conta: ${conta.nome} · progresso salvo na conta`, 'fraco')
   ], assinatura());
 }
@@ -242,10 +310,14 @@ function trocarParaConta() {
   if (temPartida()) confirmar('Entrar com a conta?', 'A partida de convidado recomeça quando você entra.', 'Entrar', ir);
   else ir();
 }
-function sairDaConta() { gravarJa(); conta.sair(); sessao = null; progresso = '{}'; slot = null; limpar(); abrir(telaTitulo); }
+async function sairDaConta() {
+  const sair = () => { sessao = null; usarPartida('{}', null); void conta.sair().catch(() => undefined); limpar(); abrir(telaTitulo); };
+  try { await ate(4000, gravarJa()); } catch { confirmar('Sair sem salvar?', 'A sua conta não confirmou a última gravação. O que falta salvar será perdido.', 'Sair', sair); return; }
+  sair();
+}
 
 function novoJogo() {
-  const comecar = () => { progresso = '{}'; slot = null; abrir(telaHistoria); };
+  const comecar = () => { enviarQuieto(); usarPartida('{}', null); abrir(telaHistoria); };
   if (sessao !== 'conta' && temPartida()) confirmar('Começar de novo?', 'A partida de convidado atual será perdida.', 'Novo jogo', comecar);
   else comecar();
 }
@@ -253,7 +325,7 @@ async function escolherSlotVazio() {
   if (sessao !== 'conta') return;
   try {
     const vazio = (await conta.listar()).find((s) => s.resumo === null);
-    if (vazio) { slot = vazio.id; await gravarConta(slot); mostrarAviso('save', `Salvando no slot ${vazio.numero}`, 2500); }
+    if (vazio) { await gravarConta(vazio.id); mostrarAviso('save', `Salvando no slot ${vazio.numero}`, 2500); }
     else mostrarAviso('save', 'Os 3 slots estão ocupados. Escolha um em Pausa, Salvar.', 4000);
   } catch { mostrarAviso('save', 'Não deu para abrir os slots da conta.', 3000); }
 }
@@ -261,8 +333,8 @@ function carregarPartida() {
   let escolhido = null;
   abrirCarregar({
     listar: conta.listar,
-    carregar: async (id) => { const d = await conta.ler(id); escolhido = { id, d }; },
-    aoCarregar: () => { progresso = escolhido.d; slot = escolhido.id; jogar(MAPA); }
+    carregar: async (id) => { await gravarJa(); const d = await conta.ler(id); escolhido = { id, d }; },
+    aoCarregar: () => { usarPartida(escolhido.d, escolhido.id); jogar(MAPA); }
   });
 }
 
@@ -315,7 +387,7 @@ function salvar() {
     aoContinuar: continuar,
     aoSair: sairParaInicio,
     nota: 'A fase em andamento recomeça do início.',
-    aoEntrar: () => { emJogo = false; sessao = null; progresso = '{}'; limpar(); abrir(telaTitulo); abrir(telaEntrada); desenhar(); }
+    aoEntrar: () => { voltarTela(); emJogo = false; sessao = null; usarPartida('{}', null); limpar(); abrir(telaTitulo); abrir(telaEntrada); desenhar(); }
   });
 }
 
@@ -401,7 +473,7 @@ async function procurarAtualizacoes() {
     await reg?.update().catch(() => undefined);
     if (nova.versao === versao.versao && nova.data === versao.data) { mostrarAviso('atualizar', 'O jogo já está na versão mais recente', 2500); return; }
     mostrarAviso('atualizar', 'Atualizando…', 0);
-    gravarJa();
+    enviarQuieto();
     for (const c of await caches.keys()) if (c.startsWith('noe-missao')) await caches.delete(c);
     location.reload();
   } catch { mostrarAviso('atualizar', 'Sem internet para procurar atualizações', 3000); }
@@ -650,8 +722,8 @@ iniciarVibracao({ modo: () => prefs.haptics, toque: () => deToque() && !comContr
 iniciarTela({ pausar: abrirPausa, pausado: () => emJogo && pausado });
 observarControle(() => { if (comControle()) mudarEntrada('xbox'); else if (coarse()) mudarEntrada('toque'); desenhar(); if (topo()?.montar === telaConfig) pintar(true); });
 document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) navigator.keyboard?.lock?.(['Escape']).catch(() => undefined); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { pararVibracao(); soltarTudo(); gravarJa(); abrirPausa(); } });
-addEventListener('pagehide', gravarJa);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pararVibracao(); soltarTudo(); enviarQuieto(); abrirPausa(); } });
+addEventListener('pagehide', enviarQuieto);
 addEventListener('blur', () => { if (!document.hasFocus()) soltarTudo(); });
 for (const t of ['resize', 'orientationchange']) addEventListener(t, desenhar);
 addEventListener('contextmenu', (e) => e.preventDefault());
@@ -667,6 +739,12 @@ buscarVersao().then((v) => { versao = v; if (topo()?.montar === telaConfig) pint
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => undefined);
 
 abrir(telaTitulo);
-try { if (sessionStorage.getItem('gge_entrada') === 'convidado') sessao = 'convidado'; } catch { /* só nesta aba */ }
+try { if (sessionStorage.getItem('gge_entrada') === 'convidado' && !PASSO) sessao = 'convidado'; } catch { /* só nesta aba */ }
+if (!sessao) {
+  contaPronta = iniciarConta(resumo).then(async (r) => {
+    if (r === 'conta' && !sessao) await entrarNaConta();
+    else if (r === 'falhou') { recado = 'O login não deu certo. Tente de novo, ou jogue como convidado.'; if (topo()?.montar === telaTitulo) abrir(telaEntrada); }
+  }).catch(() => undefined);
+}
 desenhar();
 requestAnimationFrame(lerPad);

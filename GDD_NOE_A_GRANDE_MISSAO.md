@@ -144,13 +144,15 @@ Aplicam-se integralmente a **Noé: A Grande Missão**:
 - **O que vai no save:** `completed` (códigos das fases concluídas), `stageStats` (estrelas, grãos, fragmentos, folhas por fase), último mundo/fase visitado e data/hora do slot (3 slots quando logado; nada persistido em modo convidado).
 - **Repositório e endereço:** `https://github.com/FGileade/noegrandemissao`
 - **Casca:** `public/gileade/` (menus, carcaça, vibração, regras e a biblioteca comum dos jogos) e o início de `public/game_core.js` (pausa, quadros, nitidez, dicas e progresso das fases). Teste automático: `bun run test`. Bancada de tamanhos e controle simulado: `/bancada`, que não existe em produção.
-- **Login e save hoje:** a conta real ainda não está ligada. Em produção, Login avisa isso; na prévia há uma conta de teste. Convidado não grava nada. O progresso antigo (`noe_progress`) fica guardado no aparelho, sem uso, para ser importado no primeiro login.
+- **Login e save:** conta única da Gileade Games (PKCE S256, `public/gileade/sso.js`), ligada só no endereço oficial `noeagrandemissao.vercel.app`; em qualquer outro endereço há uma conta de teste, só na aba. Save em `jogadores/{uid}/jogos/noe-a-grande-missao/slots/{main|2|3}` (texto JSON, até 20 mil caracteres), enviado 1,5 s depois de cada mudança, na pausa, ao esconder a página e quando a internet volta. Convidado não grava nada. O progresso antigo do aparelho (`noe_progress`) vai para um slot vazio no primeiro login.
+- **Para o login funcionar no ar, nesta ordem:** regra do save publicada no gileadegameshub, jogo cadastrado no portal, documento `jogos/noe-a-grande-missao` no Firestore e, por último, o jogo publicado.
+- **Biblioteca do Firebase:** `public/gileade/vendor/firebase-13.5.1.js`, baixada só quando a conta é usada. Refazer: `npx esbuild scripts/firebase-entrada.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=public/gileade/vendor/firebase-<versão>.js`, com o pacote `firebase` instalado.
 - **Volta de versão:** commit `9af1b69`.
 - **Custos previstos:** R$ 0,00 (artes próprias + áudio Web Audio API + hospedagem gratuita/local).
 
 ### B10. Etapas
 
-1. **Etapa 1 (pronta na prévia, 30/12/2026):** casca no padrão (entrada, menus de jogo, 3 slots, pausa que para a fase, Configurações em 4 abas, carcaça completa ou compacta), Gamepad API, vibração no controle e no celular, 60 quadros por segundo em qualquer tela, imagem nítida em Full HD e 4K, PWA e as 25 fases. Falta ligar o login real.
+1. **Etapa 1 (pronta na prévia, 30/12/2026):** casca no padrão (entrada, menus de jogo, 3 slots, pausa que para a fase, Configurações em 4 abas, carcaça completa ou compacta), Gamepad API, vibração no controle e no celular, 60 quadros por segundo em qualquer tela, imagem nítida em Full HD e 4K, PWA e as 25 fases. O login real está escrito e testado em simulação.
 2. **Etapa 2:** Aprovação da sensação de jogo (controles, física e vibração em PC e celular real).
 3. **Etapa 3:** Arte definitiva da primeira fase (`1-1`) em resolução `3840x2160` exportada para `1920x1080` e `1280x720`, e aprovação do estilo.
 4. **Etapa 4:** Revisão e polimento das fases restantes, uma por vez.
@@ -187,7 +189,8 @@ Conferido em 30/12/2026 na prévia, com Chrome de computador. Tamanhos de celula
 
 ### Plataforma
 - [x] Abertura de 4 s sem som, Login ou convidado, 3 slots com aviso antes de sobrepor, pausa, Configurações em 4 abas, voltar, Procurar atualizações com versão e data, instalação
-- [ ] Login ligado à conta Gileade Games e regras do Firestore (projeto compartilhado gileadegameshub)
+- [x] Login da conta Gileade Games e os 3 slots escritos; testados em simulação, com o Firestore em emulador e a regra proposta
+- [ ] Regra publicada, jogo cadastrado no portal e login com conta real no endereço oficial
 - [ ] Entrada do jogo no portal: capa 600x800, banner 1600x900, imagem de compartilhar 1200x630 e telas
 - [x] Contraste das cores dos menus e da carcaça medido (teste automático: 4,5:1 em textos e 3:1 em bordas)
 - [ ] Créditos e licenças finais de arte e som

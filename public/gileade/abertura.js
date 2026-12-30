@@ -1,7 +1,7 @@
 // Abertura Gileade Games: vídeo sem som, 4 s, uma vez por sessão, sem pular. Se não começar em 6 s, sai sozinha.
 (() => {
   try {
-    if (sessionStorage.getItem('gg-abertura') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (location.pathname.startsWith('/sso/') || sessionStorage.getItem('gg-abertura') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     sessionStorage.setItem('gg-abertura', '1');
   } catch { return; }
   const no = document.createElement('div');

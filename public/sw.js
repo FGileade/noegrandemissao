@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noe-missao-v2';
+const CACHE_NAME = 'noe-missao-v3';
 const PRECACHE_URLS = [
   '/',
   '/shell.html',
@@ -9,6 +9,8 @@ const PRECACHE_URLS = [
   '/gileade/menus.css',
   '/gileade/casca.js',
   '/gileade/conta.js',
+  '/gileade/slots.js',
+  '/gileade/sso.js',
   '/gileade/regras.js',
   '/gileade/vibracao.js',
   '/gileade/index.js',
@@ -52,7 +54,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   // A versão vem sempre da rede, e o vídeo da abertura toca direto do site
-  if (url.pathname === '/versao.json' || url.pathname.startsWith('/abertura/')) return;
+  // As voltas do login trazem um código de uso único: nunca ficam guardadas
+  if (url.pathname === '/versao.json' || url.pathname.startsWith('/sso/') || url.pathname.startsWith('/abertura/')) return;
   if (url.origin !== self.location.origin) {
     // Cache Google Fonts opportunistically for offline playback
     if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com' || url.hostname === 'cdn.tailwindcss.com') {

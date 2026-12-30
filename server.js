@@ -78,6 +78,13 @@ app.get('/', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'shell.html'));
 });
 
+// Ida e volta do login da conta Gileade Games: a mesma casca, que lê o endereço (public/gileade/conta.js)
+app.get(['/sso/iniciar', '/sso/retorno'], (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.sendFile(path.join(__dirname, 'public', 'shell.html'));
+});
+
 for (const [routePath, relativeFile] of Object.entries(ROUTES)) {
   const fullPath = path.join(STITCH_DIR, relativeFile);
   if (fs.existsSync(fullPath)) {
