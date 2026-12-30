@@ -32,7 +32,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #101210; col
 .arca { display: block; width: min(38vw, 34vh, 480px); aspect-ratio: 178 / 141; background: url('/src/assets/images/overworld_map_atlas.png') no-repeat; image-rendering: pixelated;
   background-size: calc(100% * 1075 / 178) auto; background-position: calc(860 / (1075 - 178) * 100%) calc(573 / (730 - 141) * 100%); }
 .miolo { scrollbar-color: #8fb3c9 transparent; }
-@media (max-height: 480px) { .fim .arca { width: 17vh; } .fim .miolo { gap: .35em; } .fim .titulo span { font-size: 1.7em; } }
+@media (max-height: 480px) { .miolo { padding-block: 6px; } .lista { gap: .4em; } .fim .arca { width: 17vh; } .fim .miolo { gap: .35em; } .fim .titulo span { font-size: 1.7em; } }
 .titulo-tela .miolo { grid-template-columns: auto; }
 @media (orientation: landscape) { .titulo-tela .miolo { grid-template-columns: auto auto; align-items: center; justify-content: center; column-gap: 2em; } .titulo-tela .miolo .comecar { grid-column: 1 / -1; } }
 .comecar { min-width: 14em; }

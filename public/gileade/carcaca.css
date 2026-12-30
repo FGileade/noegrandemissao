@@ -33,7 +33,7 @@
 .so-jogo .moldura { border: 0; outline: 0; border-radius: 0; }
 
 /* Celular ou tablet deitado: jogo no centro, controles nas laterais */
-.deitado { grid-template-columns: var(--lado) minmax(0, 1fr) var(--lado); grid-template-rows: 48px minmax(0, 1fr); column-gap: 4px; }
+.deitado { grid-template-columns: var(--lado) minmax(0, 1fr) var(--lado); grid-template-rows: var(--dir) minmax(0, 1fr); column-gap: 4px; }
 .deitado .barra { grid-column: 2; grid-row: 1; }
 .deitado .tela { grid-column: 2; grid-row: 2; }
 .deitado .lado { grid-row: 1 / -1; }
@@ -41,7 +41,7 @@
 .deitado .dir { grid-column: 3; }
 
 /* Celular ou tablet em pé: jogo em cima, controles embaixo */
-.em-pe { grid-template-columns: 1fr 1fr; grid-template-rows: min(calc((100vw - 8px) * 0.5625), 58dvh) 56px minmax(0, 1fr); column-gap: 6px; }
+.em-pe { grid-template-columns: 1fr 1fr; grid-template-rows: min(calc((100vw - 8px) * 0.5625), 58dvh) max(56px, var(--dir)) minmax(0, 1fr); column-gap: 6px; }
 .em-pe .tela { grid-column: 1 / -1; grid-row: 1; }
 .em-pe .barra { grid-column: 1 / -1; grid-row: 2; }
 .em-pe .lado { grid-row: 3; }

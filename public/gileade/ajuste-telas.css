@@ -180,8 +180,6 @@ nav[aria-label="Mundos"] {
   right: calc(6 * var(--u)) !important;
   z-index: 15 !important;
   pointer-events: none !important;
-  transform: scale(0.82);
-  transform-origin: top left;
 }
 nav[aria-label="Mundos"] button,
 nav[aria-label="Mundos"] a {
@@ -262,7 +260,7 @@ section[aria-label="Animais por Mundo"] {
 }
 dialog {
   z-index: 50 !important;
-  max-height: 92vh !important;
+  max-height: calc(92vh / var(--z, 1)) !important;
   overflow-y: auto !important;
 }
 
@@ -271,13 +269,13 @@ body:has(#gameCanvas) > header a,
 body:has(#gameCanvas) .hud a.hud-btn,
 #btnSound, #btnHelp, #btnRestart, #btnToggleTouch { display: none !important; }
 /* As telas usam unidades fixas do Tailwind nas janelas: aqui elas acompanham a moldura. */
-dialog, div#victoryModal > div { font-size: calc(14 * var(--u)) !important; }
+div#victoryModal > div { font-size: calc(14 * var(--u)) !important; }
 .hud .plaque { font-size: calc(12 * var(--u)) !important; }
 #toastBanner { font-size: calc(11 * var(--u)) !important; line-height: 1.2 !important; }
 body > header [data-design-text-token="label-sm"] { font-size: calc(10 * var(--u)) !important; }
 
 /* Mundos 3, 4 e 5: a barra do alto tem mais contadores e o aviso fica em outra caixa. Tudo na mesma medida das outras. */
-body:has(#gameCanvas) > header > div:last-child > div {
+body:has(#gameCanvas) > header > div:last-child > :is(#heartsContainer, .wood-plaque, div:has(> #grainsCount)) {
   height: calc(28 * var(--u)) !important;
   padding: calc(2 * var(--u)) calc(6 * var(--u)) !important;
   gap: calc(5 * var(--u)) !important;
@@ -311,7 +309,13 @@ div:has(> #toastBanner):not(:has(canvas)) { position: static !important; transfo
 #toastBanner, #toastBanner #toastText, #gameToast #toastText { white-space: normal !important; font-size: max(11px, calc(11 * var(--u))) !important; line-height: 1.25 !important; }
 
 /* Janelas de vitória e da Arca: botões com altura de dedo, barra de rolagem escura e letras na medida da moldura */
-:is(dialog, #victoryModal, #winOverlay) :is(button, a[href]) { min-height: 44px !important; align-items: center !important; }
+:is(dialog, #victoryModal, #winOverlay) :is(button, a[href]) { min-height: calc(44px / var(--z, 1)) !important; align-items: center !important; }
 section[aria-label="Animais por Mundo"], dialog { scrollbar-width: thin; scrollbar-color: #8fb3c9 #10212b; }
 section[aria-label="Animais por Mundo"] button, section[aria-label="Animais por Mundo"] a { padding: calc(3 * var(--u)) calc(7 * var(--u)) !important; }
 section[aria-label="Animais por Mundo"] :is(button, a, button span, a span):not(.material-symbols-outlined) { font-size: calc(9.5 * var(--u)) !important; line-height: 1.25 !important; }
+#worldTabs { gap: calc(3 * var(--u)) !important; padding: calc(2 * var(--u)) !important; }
+#worldTabs button { padding: calc(3 * var(--u)) calc(6 * var(--u)) !important; min-height: 0 !important; }
+#worldTabs button span { font-size: calc(9 * var(--u)) !important; line-height: 1.2 !important; }
+section[aria-label="Detalhes da Fase Selecionada"] a span { font-size: calc(11 * var(--u)) !important; line-height: 1.1 !important; }
+/* A janela de vitória cabe na moldura (o tamanho é medido em game_core.js) e os botões ficam sempre à vista */
+dialog > footer { position: sticky; bottom: 0; z-index: 2; background: #10212b; }

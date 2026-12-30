@@ -258,6 +258,14 @@
     global.HTMLDialogElement.prototype.showModal = function () {
       if (this.open) return;
       showModal.call(this);
+      // Encolhe até caber na moldura do celular e cresce em Full HD e 4K
+      if (casca) {
+        this.style.zoom = '';
+        this.style.removeProperty('--z');
+        const z = Math.min((global.innerHeight * 0.92) / this.scrollHeight, (global.innerWidth * 0.94) / this.offsetWidth, global.innerHeight / 540 > 1 ? global.innerHeight / 540 : 1);
+        if (z > 0) { this.style.setProperty('--z', String(Math.max(0.66, z))); this.style.zoom = String(Math.max(0.66, z)); }
+        this.scrollTop = 0;
+      }
       if (this.id === 'victoryModal') faseConcluida();
     };
   }
