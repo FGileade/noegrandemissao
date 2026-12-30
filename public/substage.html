@@ -373,7 +373,7 @@
           const jJust = jHeld && !_prevJump;
           _prevJump = jHeld;
           player._jc.vy = player.vy;
-          if (NoeCore.updateJumpState(player._jc, player.onGround, jHeld, jJust, 0.56, -12.6, { maxFall: 13.5 })) {
+          if (NoeCore.updateJumpState(player._jc, player.onGround, jHeld, jJust, 0.54, -11.4, { maxFall: 13 })) {
             player.onGround = false;
             spawn(player.x + player.w / 2, player.y + player.h, '#fef08a', 5);
           }

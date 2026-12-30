@@ -588,7 +588,7 @@
     return { vx, vy };
   }
 
-  // Variable jump height + coyote time + jump buffer
+  // Normal classic parabolic jump + forgiving coyote time + jump buffer
   function updateJumpState(state, onGround, jumpPressed, jumpJustPressed, gravity, jumpVel, opts) {
     opts = opts || {};
     state.coyote = state.coyote || 0;
@@ -609,8 +609,8 @@
       sfx('jump');
     }
 
-    const holdMult = state.vy < 0 ? (jumpPressed ? 0.82 : 1.65) : 1.12;
-    const maxFall = opts.maxFall || 13.5;
+    const holdMult = state.vy < 0 ? 1.0 : 1.08;
+    const maxFall = opts.maxFall || 13.0;
     state.vy = Math.min(maxFall, state.vy + gravity * holdMult);
     if (onGround && state.vy >= 0) state.jumping = false;
     return jumped;
@@ -631,7 +631,7 @@
   }
 
   function bouncePlayer(p, holdJump) {
-    p.vy = holdJump ? -11.4 : -8.2;
+    p.vy = holdJump ? -10.2 : -8.2;
     p.onGround = false;
     if (p._jc) { p._jc.coyote = 0; p._jc.buffer = 0; }
     sfx('stomp');

@@ -164,7 +164,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="wood-plaque flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-md border-2 border-dark-surface-container-lowest">
       <span class="material-symbols-outlined text-gold" aria-hidden="true">wb_sunny</span>
       <h1 id="stageHeaderTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-gold tracking-wide">
-        FASE 2-1 — O CAMELO E O OÁSIS
+        FASE 2-2 — O ESCORPIÃO NA CAVERNA
       </h1>
     </div>
 
@@ -1204,10 +1204,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (window.NoeCore) {
           noah._jc = noah._jc || { coyote: 0, buffer: 0, vy: noah.vy };
           noah._jc.vy = noah.vy;
-          if (NoeCore.updateJumpState(noah._jc, noah.onGround, keys.up, jumpJustPressed, 0.52, inQuicksand ? -8.8 : -11.2, { maxFall: 12 })) {
-            noah.onGround = false;
-            sfxJump();
-          }
+          if (NoeCore.updateJumpState(noah._jc, noah.onGround, keys.up, jumpJustPressed, 0.54, inQuicksand ? -9.0 : -11.4, { maxFall: 13 })) { noah.onGround = false; }
           noah.vy = noah._jc.vy;
         } else {
           if (jumpJustPressed && noah.onGround) { noah.vy = inQuicksand ? -8.4 : -10.8; noah.onGround = false; sfxJump(); }

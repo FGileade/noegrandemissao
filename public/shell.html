@@ -514,15 +514,102 @@
           top: 4px !important;
           left: 6px !important;
           right: 6px !important;
+          width: auto !important;
           max-width: none !important;
           margin: 0 !important;
           padding: 0 !important;
           z-index: 20 !important;
           pointer-events: none !important;
+          display: flex !important;
+          flex-wrap: nowrap !important;
+          align-items: center !important;
+          justify-content: space-between !important;
           gap: 4px !important;
-          transform: scale(0.84);
-          transform-origin: top left;
-          width: calc((100vw - 12px) / 0.84) !important;
+          transform: none !important;
+        }
+        body > header > div:first-child {
+          flex: 1 1 auto !important;
+          min-width: 0 !important;
+          height: 28px !important;
+          padding: 2px 7px !important;
+          gap: 4px !important;
+          border-width: 1px !important;
+          overflow: hidden !important;
+          white-space: nowrap !important;
+          flex-wrap: nowrap !important;
+        }
+        body > header > div:first-child .material-symbols-outlined {
+          font-size: 15px !important;
+          flex-shrink: 0 !important;
+        }
+        body > header > div:first-child h1 {
+          font-size: 11px !important;
+          line-height: 1.1 !important;
+          white-space: nowrap !important;
+          overflow: hidden !important;
+          text-overflow: ellipsis !important;
+          margin: 0 !important;
+        }
+        body > header > div:last-child {
+          flex: 0 0 auto !important;
+          display: flex !important;
+          flex-wrap: nowrap !important;
+          align-items: center !important;
+          gap: 3px !important;
+        }
+        body > header > div:last-child .wood-plaque {
+          height: 28px !important;
+          padding: 2px 6px !important;
+          gap: 3px !important;
+          border-width: 1px !important;
+          flex-wrap: nowrap !important;
+          white-space: nowrap !important;
+        }
+        body > header > div:last-child .wood-plaque .material-symbols-outlined {
+          font-size: 15px !important;
+          line-height: 1 !important;
+        }
+        body > header > div:last-child .wood-plaque [data-design-text-token="label-lg"] {
+          font-size: 10px !important;
+          line-height: 1 !important;
+        }
+        body > header [data-component-variant="badge"],
+        body > header [data-component-type="badge"] {
+          padding: 1px 5px !important;
+          border-width: 1px !important;
+          line-height: 1.1 !important;
+        }
+        body > header [data-component-type="badge"] span {
+          font-size: 10px !important;
+          line-height: 1 !important;
+        }
+        body > header [data-component-variant="icon"] {
+          width: 26px !important;
+          height: 26px !important;
+          min-width: 26px !important;
+          min-height: 26px !important;
+          padding: 0 !important;
+          border-width: 1px !important;
+          border-radius: 6px !important;
+          flex-shrink: 0 !important;
+        }
+        body > header [data-component-variant="icon"] .material-symbols-outlined {
+          font-size: 15px !important;
+          line-height: 1 !important;
+        }
+        body > header #btnToggleTouch {
+          display: none !important;
+        }
+        body > header > div:last-child > div:has([id^="chip-"]) {
+          display: none !important;
+        }
+        @media (max-width: 720px) {
+          body > header > div:last-child .wood-plaque [data-design-text-token="label-lg"] {
+            display: none !important;
+          }
+          body > header #btnHelp {
+            display: none !important;
+          }
         }
         body > header button,
         body > header a {
@@ -562,10 +649,23 @@
           background: #04151f !important;
         }
         #toastBanner {
-          z-index: 10 !important;
-          top: 40px !important;
-          transform: translateX(-50%) scale(0.84) !important;
-          transform-origin: top center !important;
+          z-index: 15 !important;
+          top: auto !important;
+          bottom: 8px !important;
+          left: 50% !important;
+          transform: translateX(-50%) !important;
+          transform-origin: bottom center !important;
+          max-width: 92vw !important;
+          padding: 3px 12px !important;
+          border-width: 1.5px !important;
+          white-space: nowrap !important;
+          overflow: hidden !important;
+          text-overflow: ellipsis !important;
+        }
+        #toastBanner #toastText {
+          font-size: 11px !important;
+          line-height: 1.2 !important;
+          white-space: nowrap !important;
         }
         /* Hide duplicate on-canvas touch buttons & stage switcher bar inside the Xbox shell */
         #floatingTouch,
